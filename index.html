@@ -41,13 +41,13 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#063f35">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#04231d">
 <meta name="format-detection" content="telephone=no">
-<link rel="manifest" href="/manifest.webmanifest">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Imperatriz Conecta">
-<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <title>Imperatriz Conecta — lojas, restaurantes, empregos e serviços em Imperatriz – MA</title>
 <meta name="description" content="Imperatriz Conecta: tudo de Imperatriz – MA num só lugar. Guia de lojas, restaurantes, oficinas, salões, farmácias e serviços com WhatsApp e como chegar, ofertas do dia, empregos e vagas, classificados, telefones úteis e cadastro grátis pra sua empresa aparecer na hora.">
 <meta name="keywords" content="Imperatriz MA, lojas em Imperatriz, restaurantes Imperatriz, empregos Imperatriz, vagas Imperatriz, classificados Imperatriz, serviços Imperatriz, guia comercial Imperatriz, Imperatriz Conecta">
@@ -4572,9 +4572,9 @@ travaAntiRobo.mem={};
   /* Service worker: registra somente se /sw.js existir de verdade */
   try{
     if("serviceWorker" in navigator && window.isSecureContext){
-      fetch("/sw.js",{method:"HEAD"}).then(function(res){
+      fetch("sw.js",{method:"HEAD"}).then(function(res){
         if(res && res.ok){
-          return navigator.serviceWorker.register("/sw.js");
+          return navigator.serviceWorker.register("sw.js");
         }
       }).catch(function(){ /* sem service worker aqui: segue sem ele */ });
     }
