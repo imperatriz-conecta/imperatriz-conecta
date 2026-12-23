@@ -1487,6 +1487,46 @@ html.tv-mode .mini-grid,html[data-hatch-target="tv"] .mini-grid,html.tv-mode .te
 .vaga-cargos li small{display:block;margin-top:3px;color:var(--muted);font-weight:600;line-height:1.35}
 .vaga-desc{background:color-mix(in srgb,#0ea5e9 9%,var(--surface));border:1.5px dashed color-mix(in srgb,#2563eb 42%,var(--surface));border-radius:15px;padding:11px 14px}
 @media print{ .oferta-cta,.oferta-form-wrap,.indica-btn{display:none!important} .indica-card{box-shadow:none} }
+/* ===== Carrossel das seções: ofertas, empregos, classificados e shows =====
+   Os cards ficam numa fileira só, arrastando pro lado (com a pontinha
+   do próximo aparecendo pra pessoa perceber). Empresa nova nas vagas
+   entra como card novo no carrossel; vaga nova da mesma empresa
+   continua juntando no card dela. Setas, bolinhas e contador entram
+   pelo script no fim da página, só quando tem card escondido. */
+.portal-carrossel{position:relative;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;gap:18px;padding:10px 4px 22px;margin:-4px -4px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-padding-inline:4px}
+.portal-carrossel::-webkit-scrollbar{display:none}
+.portal-carrossel>article{flex:0 0 30%;min-width:0;scroll-snap-align:start}
+.portal-carrossel>.ofertas-vazio,.portal-carrossel>.portal-vazio{flex:1 1 100%}
+/* card sozinho na seção ocupa a largura toda (centralizado); entrou
+   o segundo, ele encolhe e o carrossel aparece com a pontinha do próximo */
+.portal-carrossel>article:only-child{flex-basis:min(100%,620px);margin-inline:auto}
+#vagasGrid>article:only-child{flex-basis:100%}
+@media (min-width:921px){ #vagasGrid .vaga-grupo-wide{flex-basis:calc(60% + 18px)} }
+@media (max-width:920px){ .portal-carrossel>article{flex-basis:44%} }
+@media (max-width:600px){
+  .portal-carrossel{gap:14px;padding-bottom:20px}
+  .portal-carrossel>article{flex-basis:86%}
+  #vagasGrid .vaga-grupo-wide{flex-basis:86%}
+}
+.carrossel-controles{display:flex;align-items:center;gap:12px;margin-top:2px}
+.carrossel-controles[hidden]{display:none}
+.carrossel-btn{flex:none;width:50px;height:50px;border-radius:50%;border:2px solid rgba(255,255,255,.65);background:linear-gradient(140deg,var(--sec2,var(--amber)),var(--sec,var(--orange)) 68%);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 26px color-mix(in srgb,var(--sec,var(--orange)) 48%,transparent);transition:filter .15s,transform .15s}
+.carrossel-btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.carrossel-btn:focus-visible{outline:3px solid color-mix(in srgb,var(--sec,var(--orange)) 70%,#fff);outline-offset:2px}
+.carrossel-btn:active{transform:translateY(1px)}
+.carrossel-dots{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.carrossel-dot{width:22px;height:32px;min-height:32px;border:0;padding:0;background:transparent;cursor:pointer;position:relative;transition:width .3s}
+.carrossel-dot::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:11px;height:11px;border-radius:999px;background:color-mix(in srgb,var(--muted) 45%,var(--surface));transition:width .3s,background .3s}
+.carrossel-dot[aria-current=true]{width:46px}
+.carrossel-dot[aria-current=true]::after{width:36px;background:linear-gradient(90deg,var(--sec2,var(--amber)),var(--sec,var(--orange)))}
+.carrossel-dot:focus-visible{outline:3px solid color-mix(in srgb,var(--sec,var(--orange)) 70%,#fff);outline-offset:1px;border-radius:999px}
+.carrossel-hint{color:var(--muted);font-weight:700;font-size:.92rem}
+.carrossel-count{margin-left:auto;color:var(--muted);font-weight:800;font-size:.92rem;white-space:nowrap}
+@media (max-width:600px){ .carrossel-hint{display:none} .carrossel-btn{width:52px;height:52px} }
+@media (prefers-reduced-motion:reduce){ .carrossel-btn:hover{transform:none} }
+html.tv-mode .carrossel-btn,html[data-hatch-target="tv"] .carrossel-btn{width:60px;height:60px}
+@media print{ .portal-carrossel{flex-wrap:wrap;overflow:visible} .portal-carrossel>article{flex-basis:46%} .carrossel-controles{display:none!important} }
+
 
 </style>
 </head>
@@ -1701,7 +1741,7 @@ html.tv-mode .mini-grid,html[data-hatch-target="tv"] .mini-grid,html.tv-mode .te
     <span class="ofertas-badge">⏱ somem em 24h</span>
   </div>
   <p class="ofertas-sub">Promoção de hoje das lojas da cidade: viu, gostou, chama no WhatsApp da loja antes que acabe.</p>
-  <div class="ofertas-grid" id="ofertasGrid" aria-live="polite"></div>
+  <div class="ofertas-grid portal-carrossel" id="ofertasGrid" aria-live="polite" role="region" aria-roledescription="carrossel" aria-label="Ofertas do dia, arraste pro lado pra ver mais"></div>
   <button type="button" class="oferta-cta" id="ofertaCta" aria-expanded="false" aria-controls="ofertaFormWrap">🏷️ Sou lojista: publicar minha oferta grátis</button>
   <div class="oferta-form-wrap" id="ofertaFormWrap" hidden>
     <h3>Publicar oferta do dia</h3>
@@ -1740,7 +1780,7 @@ html.tv-mode .mini-grid,html[data-hatch-target="tv"] .mini-grid,html.tv-mode .te
     <span class="portal-badge emp-badge">💼 somem em 24h</span>
   </div>
   <p class="portal-sub">Vaga aberta na cidade — empresa com várias vagas fica num card só, com todos os cargos juntos. Viu uma que combina contigo, chama direto no WhatsApp. Tem loja? Anuncia a vaga grátis.</p>
-  <div class="mini-grid" id="vagasGrid" aria-live="polite"></div>
+  <div class="mini-grid portal-carrossel" id="vagasGrid" aria-live="polite" role="region" aria-roledescription="carrossel" aria-label="Empregos e vagas, arraste pro lado pra ver as outras empresas"></div>
   <button type="button" class="oferta-cta emp-cta" id="vagaCta" aria-expanded="false" aria-controls="vagaFormWrap">💼 Sou empresa: anunciar vaga grátis</button>
   <div class="oferta-form-wrap" id="vagaFormWrap" hidden>
     <h3>Anunciar vaga de emprego</h3>
@@ -1779,7 +1819,7 @@ html.tv-mode .mini-grid,html[data-hatch-target="tv"] .mini-grid,html.tv-mode .te
     <span class="portal-badge cla-badge">🛵 somem em 24h</span>
   </div>
   <p class="portal-sub">Moto, celular, móvel e o que mais o povo de Imperatriz quer vender — achados e perdidos também entram aqui. Gostou? Chama o dono no WhatsApp.</p>
-  <div class="mini-grid" id="classificadosGrid" aria-live="polite"></div>
+  <div class="mini-grid portal-carrossel" id="classificadosGrid" aria-live="polite" role="region" aria-roledescription="carrossel" aria-label="Classificados da cidade, arraste pro lado pra ver mais"></div>
   <button type="button" class="oferta-cta cla-cta" id="classificadoCta" aria-expanded="false" aria-controls="classificadoFormWrap">🛵 Quero anunciar grátis</button>
   <div class="oferta-form-wrap" id="classificadoFormWrap" hidden>
     <h3>Anunciar nos classificados</h3>
@@ -1822,7 +1862,7 @@ html.tv-mode .mini-grid,html[data-hatch-target="tv"] .mini-grid,html.tv-mode .te
     <span class="portal-badge show-badge">🎤 próximos shows</span>
   </div>
   <p class="portal-sub">Onde tem música ao vivo na cidade: dia, hora e lugar de cada show. Quer contratar o artista? Chama no WhatsApp dele. Canta ou toca? Anuncia teu show grátis.</p>
-  <div class="mini-grid" id="showsGrid" aria-live="polite"></div>
+  <div class="mini-grid portal-carrossel" id="showsGrid" aria-live="polite" role="region" aria-roledescription="carrossel" aria-label="Agenda de shows, arraste pro lado pra ver mais"></div>
   <button type="button" class="oferta-cta show-cta" id="showCta" aria-expanded="false" aria-controls="showFormWrap">🎤 Anunciar meu show grátis</button>
   <div class="oferta-form-wrap" id="showFormWrap" hidden>
     <h3>Anunciar meu show</h3>
@@ -6275,6 +6315,123 @@ travaAntiRobo.mem={};
     catch(e){window.scrollTo(0,0);}
   });
   atualizar();
+})();
+</script>
+
+<script>
+/* Carrossel das seções (ofertas, empregos, classificados e shows):
+   os cards já nascem numa fileira que arrasta pro lado; aqui entram
+   as setas, as bolinhas e o contador "1 de N", só quando tem card
+   escondido fora da tela. Card novo (outra empresa nas vagas, outra
+   oferta...) entra no carrossel sozinho, porque a gente observa a
+   fileira e remonta os controles a cada publicação. */
+(function(){
+  var secoes=[
+    {id:"ofertasGrid",nome:"Ofertas do dia"},
+    {id:"vagasGrid",nome:"Empregos e vagas"},
+    {id:"classificadosGrid",nome:"Classificados da cidade"},
+    {id:"showsGrid",nome:"Agenda de shows"}
+  ];
+  var reduzMovimento=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function seta(dir){
+    return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(dir<0?"M15 5l-7 7 7 7":"M9 5l7 7-7 7")+'"/></svg>';
+  }
+  secoes.forEach(function(cfg){
+    var grid=document.getElementById(cfg.id);
+    if(!grid)return;
+    var controles=document.createElement("div");
+    controles.className="carrossel-controles";
+    controles.hidden=true;
+    controles.innerHTML=
+      '<button type="button" class="carrossel-btn" data-dir="-1" aria-label="Anterior em '+cfg.nome+'">'+seta(-1)+'</button>'
+      +'<div class="carrossel-dots" role="group" aria-label="Escolher card em '+cfg.nome+'"></div>'
+      +'<span class="carrossel-hint">Arraste pro lado pra ver mais</span>'
+      +'<span class="carrossel-count" aria-live="polite"></span>'
+      +'<button type="button" class="carrossel-btn" data-dir="1" aria-label="Próximo em '+cfg.nome+'">'+seta(1)+'</button>';
+    grid.parentNode.insertBefore(controles,grid.nextSibling);
+    var dotsBox=controles.querySelector(".carrossel-dots");
+    var count=controles.querySelector(".carrossel-count");
+    var cards=[], atual=0, ultimoScroll=0, agendado=false;
+
+    function listar(){
+      cards=Array.prototype.filter.call(grid.children,function(el){
+        return el.tagName==="ARTICLE";
+      });
+    }
+    function posicao(card){return Math.max(0,card.offsetLeft-4);}
+    function irPara(i){
+      if(!cards.length)return;
+      var destino=Math.max(0,Math.min(i,cards.length-1));
+      try{grid.scrollTo({left:posicao(cards[destino]),behavior:reduzMovimento?"auto":"smooth"});}
+      catch(e){grid.scrollLeft=posicao(cards[destino]);}
+    }
+    function marcar(){
+      agendado=false;
+      if(!cards.length)return;
+      var melhor=0, menor=Infinity;
+      cards.forEach(function(card,i){
+        var d=Math.abs(posicao(card)-grid.scrollLeft);
+        if(d<menor){menor=d;melhor=i;}
+      });
+      atual=melhor;
+      ultimoScroll=grid.scrollLeft;
+      Array.prototype.forEach.call(dotsBox.children,function(dot,i){
+        dot.setAttribute("aria-current",i===atual?"true":"false");
+      });
+      count.textContent=(atual+1)+" de "+cards.length;
+    }
+    function agendarMarcar(){
+      if(agendado)return;
+      agendado=true;
+      if(window.requestAnimationFrame)requestAnimationFrame(marcar);
+      else marcar();
+    }
+    function montar(){
+      var qtdAntes=cards.length;
+      listar();
+      var temEscondido=cards.length>1&&grid.scrollWidth>grid.clientWidth+8;
+      controles.hidden=!temEscondido;
+      dotsBox.innerHTML="";
+      /* bolinha pra cada card até 8; passou disso, o contador conta */
+      if(cards.length<=8){
+        cards.forEach(function(_,i){
+          var dot=document.createElement("button");
+          dot.type="button";
+          dot.className="carrossel-dot";
+          dot.setAttribute("aria-label","Ver card "+(i+1)+" de "+cards.length+" em "+cfg.nome);
+          dot.addEventListener("click",function(){irPara(i);});
+          dotsBox.appendChild(dot);
+        });
+      }
+      if(cards.length!==qtdAntes){
+        /* publicação nova ou card que sumiu: volta pro começo pra
+           pessoa ver o card que acabou de entrar */
+        grid.scrollLeft=0;
+        ultimoScroll=0;
+      }else if(ultimoScroll){
+        /* republicação igual (relógio das 24h): fica onde estava */
+        grid.scrollLeft=ultimoScroll;
+      }
+      marcar();
+    }
+    controles.addEventListener("click",function(e){
+      var btn=e.target;
+      while(btn&&btn!==controles&&!(btn.classList&&btn.classList.contains("carrossel-btn")))btn=btn.parentNode;
+      if(!btn||btn===controles||!cards.length)return;
+      var dir=+btn.getAttribute("data-dir")||1;
+      var noFim=grid.scrollLeft>=grid.scrollWidth-grid.clientWidth-8;
+      var noComeco=grid.scrollLeft<=8;
+      if(dir>0&&noFim)irPara(0);            /* chegou no fim: volta pro 1º */
+      else if(dir<0&&noComeco)irPara(cards.length-1);
+      else irPara(atual+dir);
+    });
+    grid.addEventListener("scroll",agendarMarcar,{passive:true});
+    window.addEventListener("resize",function(){montar();},{passive:true});
+    if(window.MutationObserver){
+      new MutationObserver(montar).observe(grid,{childList:true});
+    }
+    montar();
+  });
 })();
 </script>
 </body>
