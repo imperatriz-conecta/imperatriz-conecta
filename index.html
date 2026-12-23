@@ -1661,7 +1661,7 @@ html.tv-mode .carrossel-btn,html[data-hatch-target="tv"] .carrossel-btn{width:60
       </div>
     </div>
     <div class="stats">
-      <div><b id="statCats">41</b><span>categorias da cidade</span></div>
+      <div><b id="statCats">44</b><span>categorias da cidade</span></div>
       <div><b id="statPlaces">—</b><span>lugares e serviços listados</span></div>
       <div><b>1 toque</b><span>pra chamar quem tem WhatsApp</span></div>
     </div>
@@ -2008,7 +2008,7 @@ html.tv-mode .carrossel-btn,html[data-hatch-target="tv"] .carrossel-btn{width:60
   <div class="grid" id="grid"></div>
   <div class="empty" id="empty" hidden>
     <h3 id="emptyTitle">Nada por aqui com esse nome</h3>
-    <p id="emptyText">Tente outra palavra — “cantor”, “show”, “gás”, “botijão”, “tatuagem”, “piercing”, “delegacia”, “boletim”, “padaria”, “pão”, “conveniência”, “gelo”, “aluguel”, “verduras”, “posto”, “gasolina”, “academia”, “personal”, “treino”, “borracharia”, “pneu”, “insulfilm”, “som automotivo”, “lavanderia”, “gesseiro”, “pvc”, “forro”, “frete”, “carreto”, “mudança”, “transporte particular”, “advogado”, “advocacia”, “auto escola”, “CNH”, “garagem”, “estacionamento”, “ótica”, “óculos”, “supermercado”, “bar”, “farmácia”, “pet”, “aliança”, “banco”, “freio”, “unha” — ou limpe o filtro pra ver o guia inteiro.</p>
+    <p id="emptyText">Tente outra palavra — “cantor”, “show”, “gás”, “botijão”, “tatuagem”, “piercing”, “delegacia”, “boletim”, “padaria”, “pão”, “conveniência”, “gelo”, “aluguel”, “verduras”, “posto”, “gasolina”, “academia”, “personal”, “treino”, “borracharia”, “pneu”, “insulfilm”, “som automotivo”, “lavanderia”, “gesseiro”, “pvc”, “forro”, “frete”, “carreto”, “mudança”, “transporte particular”, “advogado”, “advocacia”, “auto escola”, “CNH”, “garagem”, “estacionamento”, “ótica”, “óculos”, “decoração de festa”, “balões”, “vendedores de veículos”, “material de construção”, “cimento”, “supermercado”, “bar”, “farmácia”, “pet”, “aliança”, “banco”, “freio”, “unha” — ou limpe o filtro pra ver o guia inteiro.</p>
     <a class="chip empty-cta" id="emptyCta" href="#anuncie" hidden>Cadastrar grátis como artista</a>
     <button class="chip" id="clearBtn">Ver tudo</button>
   </div>
@@ -2376,6 +2376,15 @@ var CATS = [
  {id:"otica", nome:"Ótica", curto:"Ótica", desc:"Óculos de grau e de sol, lente, armação e exame de vista", cor:"#155e75",
   aliases:["otica","oticas","oculos","oculos de grau","lentes","armacao"],
   ic:'<circle cx="6.5" cy="14" r="3.5"/><circle cx="17.5" cy="14" r="3.5"/><path d="M10 14h4M3 14 4.5 7h3M21 14l-1.5-7h-3"/>'},
+ {id:"decoracao-festa", nome:"Decoração de festa", curto:"Decoração de festa", desc:"Balões, painel, mesa posta e enfeite pra aniversário, casamento e formatura", cor:"#c026d3",
+  aliases:["decoracao de festa","decoracao de festas","decoracao","decoradora","decorador","decoracao de aniversario","balao","baloes","festa infantil","enfeite de festa","pegue e monte"],
+  ic:'<path d="M12 3a5 5 0 0 1 5 5c0 3.5-3 6-5 6s-5-2.5-5-6a5 5 0 0 1 5-5z"/><path d="M10.6 14h2.8L12 16.2 10.6 14zM12 16.2c-1.6 1.6 1.6 2.6 0 4.8M5.5 5.5l.01 0M18.5 5.5l.01 0"/>'},
+ {id:"vendedores-veiculos", nome:"Vendedores de veículos", curto:"Vendedores de veículos", desc:"Vendedor de carro e moto pra comprar, trocar e financiar com atendimento direto", cor:"#9a3412",
+  aliases:["vendedores de veiculos","vendedor de veiculos","vendedora de veiculos","venda de veiculos","venda de carros","vendedor de carros","vendedor de carro","loja de veiculos"],
+  ic:'<path d="M5 15.5 6.6 9.8A2 2 0 0 1 8.5 8.3h7a2 2 0 0 1 1.9 1.5L19 15.5M4 15.5h16V19h-2.2M4 19h2.2M8.8 19h6.4"/><circle cx="7.5" cy="17.8" r="1.7"/><circle cx="16.5" cy="17.8" r="1.7"/>'},
+ {id:"material-construcao", nome:"Material de construção", curto:"Material de construção", desc:"Cimento, tijolo, areia, telha, tinta e ferragem pra sua obra e reforma", cor:"#713f12",
+  aliases:["material de construcao","materiais de construcao","construcao","loja de construcao","casa de construcao","deposito de construcao","deposito","cimento","tijolo","ferragem"],
+  ic:'<path d="M3.5 5.5h17M3.5 10h17M3.5 14.5h17M3.5 19h17M8 5.5V10M14.5 5.5V10M11 10v4.5M17 10v4.5M8 14.5V19M14.5 14.5V19"/>'},
  {id:"profissionais", nome:"Profissionais autônomos", curto:"Autônomos", desc:"Eletricista, pedreiro, pintor, encanador e mais", cor:"#15803d",
   ic:'<path d="M14.5 6.5a4 4 0 0 1 5.6-3.6l-3 3 1.4 2.6 3-1A4 4 0 0 1 17 12L7.5 21.5a2.1 2.1 0 0 1-3-3L14.5 8.5"/>'}
 ];
@@ -3071,7 +3080,7 @@ function render(){
     if(filtro!=="todas"&&x.cat!==filtro)return false;
     if(bairroFiltro&&norm(bairroDoItem(x))!==norm(bairroFiltro))return false;
     if(!t)return true;
-    var hay=norm(x.nome+" "+x.desc+" "+x.end+" "+(x.bairro||"")+" "+x.tags.join(" ")+" "+catById[x.cat].nome+(x.comunidade?" cadastro da comunidade":"")+(x.insta?" instagram @"+x.insta:"")+(x.cat==="personal"?" personal trainer academia treino":"")+(x.cat==="pelicula"?" insulfilm fume vidro de carro":"")+(x.cat==="lavanderia"?" lavar roupa lavagem a seco passar roupa":"")+(x.cat==="som"?" som alto-falante modulo caixa paredao instalacao":"")+(x.cat==="gesseiro-pvc"?" gesseiro gesso pvc forro sanca divisoria acabamento":"")+(x.cat==="frete-transporte"?" frete carreto mudanca transporte particular corrida encomenda levar movel material":"")+(x.cat==="advocacia"?" advocacia advogado advogada juridico causa contrato":"")+(x.cat==="autoescola"?" auto escola autoescola cnh habilitacao carteira motorista":"")+(x.cat==="garagem"?" garagem garagem de carro estacionamento guardar carro":"")+(x.cat==="otica"?" otica oculos oculos de grau lente armacao exame de vista":""));
+    var hay=norm(x.nome+" "+x.desc+" "+x.end+" "+(x.bairro||"")+" "+x.tags.join(" ")+" "+catById[x.cat].nome+(x.comunidade?" cadastro da comunidade":"")+(x.insta?" instagram @"+x.insta:"")+(x.cat==="personal"?" personal trainer academia treino":"")+(x.cat==="pelicula"?" insulfilm fume vidro de carro":"")+(x.cat==="lavanderia"?" lavar roupa lavagem a seco passar roupa":"")+(x.cat==="som"?" som alto-falante modulo caixa paredao instalacao":"")+(x.cat==="gesseiro-pvc"?" gesseiro gesso pvc forro sanca divisoria acabamento":"")+(x.cat==="frete-transporte"?" frete carreto mudanca transporte particular corrida encomenda levar movel material":"")+(x.cat==="advocacia"?" advocacia advogado advogada juridico causa contrato":"")+(x.cat==="autoescola"?" auto escola autoescola cnh habilitacao carteira motorista":"")+(x.cat==="garagem"?" garagem garagem de carro estacionamento guardar carro":"")+(x.cat==="otica"?" otica oculos oculos de grau lente armacao exame de vista":"")+(x.cat==="decoracao-festa"?" decoracao festa balao baloes painel aniversario casamento formatura enfeite pegue e monte":"")+(x.cat==="vendedores-veiculos"?" vendedor vendedores veiculo veiculos carro moto seminovo financiamento troca venda de carros":"")+(x.cat==="material-construcao"?" material construcao cimento tijolo areia brita telha tinta ferragem obra reforma deposito":""));
     return t.split(/\s+/).every(function(w){return hay.indexOf(w)>-1;});
   });
   /* ordenação: perto de mim manda na distância; senão, bem avaliadas
@@ -3127,6 +3136,9 @@ function render(){
     var autoescolaVazia=filtro==="autoescola"&&!t;
     var garagemVazia=filtro==="garagem"&&!t;
     var oticaVazia=filtro==="otica"&&!t;
+    var decoracaoVazia=filtro==="decoracao-festa"&&!t;
+    var vendedoresVazia=filtro==="vendedores-veiculos"&&!t;
+    var materialVazia=filtro==="material-construcao"&&!t;
     document.getElementById("emptyTitle").textContent=abertoAgora
       ? ABERTO_TIPOS[abertoAgora].vazioTitulo
       : artistasVazia
@@ -3151,6 +3163,12 @@ function render(){
       ? "Ainda não tem garagem de carro aqui — seja a 1ª!"
       : oticaVazia
       ? "Ainda não tem ótica aqui — seja a 1ª!"
+      : decoracaoVazia
+      ? "Ainda não tem decoração de festa aqui — seja o 1º!"
+      : vendedoresVazia
+      ? "Ainda não tem vendedor de veículos aqui — seja o 1º!"
+      : materialVazia
+      ? "Ainda não tem material de construção aqui — seja o 1º!"
       : EMPTY_TITULO_PADRAO;
     document.getElementById("emptyText").textContent=abertoAgora
       ? ABERTO_TIPOS[abertoAgora].vazioTexto(bairroFiltro?" no bairro "+bairroFiltro:"")
@@ -3176,9 +3194,15 @@ function render(){
       ? "Você tem garagem ou estacionamento em Imperatriz? Cadastra grátis na categoria Garagem de carro: seu espaço entra no guia na hora, com endereço, horário, WhatsApp e botão do Instagram, pra quem precisa guardar o carro te achar."
       : oticaVazia
       ? "Você tem ótica em Imperatriz? Cadastra grátis na categoria Ótica: sua loja entra no guia na hora, com endereço, horário, WhatsApp e botão do Instagram, pra cliente te achar."
+      : decoracaoVazia
+      ? "Você decora festa em Imperatriz? Cadastra grátis na categoria Decoração de festa: seu nome entra no guia na hora, com endereço ou bairro onde atende, horário, WhatsApp e botão do Instagram, pra quem vai fazer aniversário, casamento ou formatura te achar."
+      : vendedoresVazia
+      ? "Você vende carro ou moto em Imperatriz? Cadastra grátis na categoria Vendedores de veículos: seu nome entra no guia na hora, com endereço, horário, WhatsApp e botão do Instagram, pra quem quer comprar, trocar ou financiar te achar."
+      : materialVazia
+      ? "Você tem loja ou depósito de material de construção em Imperatriz? Cadastra grátis na categoria Material de construção: sua loja entra no guia na hora, com endereço, horário, WhatsApp e botão do Instagram, pra quem está construindo ou reformando te achar."
       : EMPTY_TEXTO_PADRAO;
     var emptyCta=document.getElementById("emptyCta");
-    emptyCta.hidden=abertoAgora||!(artistasVazia||personalVazia||peliculaVazia||lavanderiaVazia||somVazia||gesseiroVazia||freteVazia||advocaciaVazia||autoescolaVazia||garagemVazia||oticaVazia);
+    emptyCta.hidden=abertoAgora||!(artistasVazia||personalVazia||peliculaVazia||lavanderiaVazia||somVazia||gesseiroVazia||freteVazia||advocaciaVazia||autoescolaVazia||garagemVazia||oticaVazia||decoracaoVazia||vendedoresVazia||materialVazia);
     emptyCta.textContent=personalVazia?"Cadastrar grátis como personal"
       :peliculaVazia?"Cadastrar grátis minha loja de película"
       :lavanderiaVazia?"Cadastrar grátis minha lavanderia"
@@ -3189,8 +3213,11 @@ function render(){
       :autoescolaVazia?"Cadastrar grátis minha auto escola"
       :garagemVazia?"Cadastrar grátis minha garagem"
       :oticaVazia?"Cadastrar grátis minha ótica"
+      :decoracaoVazia?"Cadastrar grátis minha decoração de festa"
+      :vendedoresVazia?"Cadastrar grátis como vendedor de veículos"
+      :materialVazia?"Cadastrar grátis meu material de construção"
       :"Cadastrar grátis como artista";
-    emptyCta.dataset.cat=personalVazia?"personal":peliculaVazia?"pelicula":lavanderiaVazia?"lavanderia":somVazia?"som":gesseiroVazia?"gesseiro-pvc":freteVazia?"frete-transporte":advocaciaVazia?"advocacia":autoescolaVazia?"autoescola":garagemVazia?"garagem":oticaVazia?"otica":"artistas";
+    emptyCta.dataset.cat=personalVazia?"personal":peliculaVazia?"pelicula":lavanderiaVazia?"lavanderia":somVazia?"som":gesseiroVazia?"gesseiro-pvc":freteVazia?"frete-transporte":advocaciaVazia?"advocacia":autoescolaVazia?"autoescola":garagemVazia?"garagem":oticaVazia?"otica":decoracaoVazia?"decoracao-festa":vendedoresVazia?"vendedores-veiculos":materialVazia?"material-construcao":"artistas";
   }
   document.getElementById("grid").innerHTML=items.map(function(x){
     var c=catById[x.cat];
@@ -4788,7 +4815,7 @@ travaAntiRobo.mem={};
 /* Aplicativo na tela inicial (PWA): manifesto + service worker + botões na capa e no rodapé.
    Caminhos RELATIVOS de propósito: o portal publicado mora numa subpasta
    (imperatriz-conecta.github.io/imperatriz-conecta/), então "sw.js" e
-   "manifest.webmanifest" davam 404 e o Android nunca oferecia instalar.
+   "/manifest.webmanifest" davam 404 e o Android nunca oferecia instalar.
    Tudo protegido: se o sw.js ou o manifesto não existirem neste endereço
    (ex.: prévia interna), a página segue funcionando igual. */
 (function(){
