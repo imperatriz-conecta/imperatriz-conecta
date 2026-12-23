@@ -1281,7 +1281,18 @@ form.oferta button[type=submit][disabled]{opacity:.65;cursor:wait}
 @media (pointer:coarse){ .perto-btn{min-height:62px} .dir-tools select.bairro-select{min-height:56px} .avaliacao .estrela{min-height:46px;min-width:40px} }
 html.tv-mode .perto-btn,html[data-hatch-target="tv"] .perto-btn,html.tv-mode .perto-hero-btn,html[data-hatch-target="tv"] .perto-hero-btn{display:none!important}
 html.tv-mode .ofertas-grid,html[data-hatch-target="tv"] .ofertas-grid{grid-template-columns:repeat(3,1fr)}
-@media print{ section#ofertas,.portal-toast,.perto-status,.perto-hero-btn{display:none!important} }
+/* Botão flutuante "voltar pro início": aparece no canto de baixo
+   quando a pessoa já rolou bastante, pra não precisar arrastar a
+   página inteira de volta. Dourado igual ao Perto de mim. */
+.voltar-inicio{position:fixed;z-index:60;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:inline-flex;align-items:center;gap:8px;border:2.5px solid #b97d04;border-radius:999px;padding:14px 22px;min-height:60px;background:linear-gradient(120deg,#ffec8a 0%,#ffd60a 36%,#f5a400 70%,#e08a00 100%);color:#3a2400;font-family:"Bricolage Grotesque","Public Sans",sans-serif;font-weight:800;font-size:1.08rem;line-height:1;cursor:pointer;box-shadow:0 16px 34px rgba(90,55,0,.45),0 0 26px rgba(255,214,10,.35),inset 0 2px 0 rgba(255,255,255,.65);opacity:0;visibility:hidden;transform:translateY(16px);pointer-events:none;transition:opacity .25s,transform .25s,visibility .25s,filter .15s}
+.voltar-inicio svg{flex:none}
+.voltar-inicio.mostrar{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+.voltar-inicio:hover{filter:brightness(1.08)}
+.voltar-inicio:active{transform:translateY(1px)}
+.voltar-inicio:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (max-width:600px){ .voltar-inicio{right:max(14px,env(safe-area-inset-right,0px));padding:13px 19px;font-size:1.02rem} }
+html.tv-mode .voltar-inicio,html[data-hatch-target="tv"] .voltar-inicio{min-height:64px;padding:16px 26px;font-size:1.15rem}
+@media print{ section#ofertas,.portal-toast,.perto-status,.perto-hero-btn,.voltar-inicio{display:none!important} }
 
 /* EMERGÊNCIA: botão grande vermelho na capa, logo abaixo do Perto
    de mim (reaproveita o formato dele). Apertou, cai direto nos
@@ -2060,6 +2071,11 @@ html.tv-mode .mini-grid,html[data-hatch-target="tv"] .mini-grid,html.tv-mode .te
     <a href="https://revendas.ultragaz.com.br/revenda-ultragaz-uniao-imperatriz-ma" target="_blank" rel="noopener">Revendas Ultragaz (gás de cozinha)</a>
   </div>
 </div></footer>
+
+<button type="button" class="voltar-inicio" id="voltarInicio" aria-label="Voltar pro início da página" aria-hidden="true" tabindex="-1">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+  Início
+</button>
 
 <div class="story-viewer" id="storyViewer" hidden role="dialog" aria-modal="true" aria-label="Story da empresa">
   <button type="button" class="story-arrow prev" id="storyPrev" aria-label="Story anterior">
@@ -6026,6 +6042,45 @@ travaAntiRobo.mem={};
     focarPlay();
     window.addEventListener("load",focarPlay);
   }
+})();
+</script>
+<script>
+/* Botão flutuante de voltar pro início: aparece depois de rolar
+   um bom pedaço da página e some perto do topo (e com o painel
+   da rádio aberto, pra não cobrir a lista de estações) */
+(function(){
+  var btn=document.getElementById("voltarInicio");
+  if(!btn)return;
+  var painel=document.getElementById("radioPanel");
+  var visivel=false, agendado=false;
+  function atualizar(){
+    agendado=false;
+    var y=window.scrollY||document.documentElement.scrollTop||0;
+    var mostrar=y>700&&!(painel&&!painel.hidden);
+    if(mostrar===visivel)return;
+    visivel=mostrar;
+    btn.classList.toggle("mostrar",mostrar);
+    btn.setAttribute("aria-hidden",mostrar?"false":"true");
+    btn.tabIndex=mostrar?0:-1;
+    if(!mostrar&&document.activeElement===btn)btn.blur();
+  }
+  function agendar(){
+    if(agendado)return;
+    agendado=true;
+    if(window.requestAnimationFrame)requestAnimationFrame(atualizar);
+    else atualizar();
+  }
+  window.addEventListener("scroll",agendar,{passive:true});
+  window.addEventListener("resize",agendar,{passive:true});
+  if(painel&&window.MutationObserver){
+    new MutationObserver(agendar).observe(painel,{attributes:true,attributeFilter:["hidden"]});
+  }
+  btn.addEventListener("click",function(){
+    var suave=!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    try{window.scrollTo({top:0,left:0,behavior:suave?"smooth":"auto"});}
+    catch(e){window.scrollTo(0,0);}
+  });
+  atualizar();
 })();
 </script>
 </body>
