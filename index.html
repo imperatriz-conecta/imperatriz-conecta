@@ -1488,6 +1488,11 @@ html.tv-mode .mini-grid,html[data-hatch-target="tv"] .mini-grid,html.tv-mode .te
 #stories .stories-head h2::after{content:"";display:block;width:110px;height:8px;margin-top:8px;border-radius:999px;background:linear-gradient(90deg,var(--sec),var(--sec2),transparent);box-shadow:0 6px 16px color-mix(in srgb,var(--sec) 55%,transparent)}
 #ofertas .ofertas-head h2::after,#empregos .portal-head h2::after,
 #classificados .portal-head h2::after,#shows .portal-head h2::after{width:110px;height:8px;margin-top:8px}
+/* Destaque também em "O que você procura?" (pedido do Cello) */
+#categorias .sec-head h2{font-size:clamp(2.2rem,7vw,3.25rem);line-height:1.02;letter-spacing:-.025em;font-style:italic}
+#categorias .procura-word{background:linear-gradient(90deg,#0fb5a6,#f5a400);-webkit-background-clip:text;background-clip:text;color:transparent;filter:saturate(1.3) brightness(1.1) drop-shadow(0 .05em .16em rgba(245,164,0,.45))}
+#categorias .sec-head h2::after{content:"";display:block;width:110px;height:8px;margin-top:8px;border-radius:999px;background:linear-gradient(90deg,#0fb5a6,#f5a400,transparent);box-shadow:0 6px 16px rgba(245,164,0,.5)}
+
 .ofertas-grid,.mini-grid{gap:18px}
 #ofertas .oferta-card,#empregos .mini-card,#classificados .mini-card,#shows .mini-card{
   border:2.5px solid color-mix(in srgb,var(--sec) 62%,var(--surface));
@@ -1977,7 +1982,7 @@ html.tv-mode .carrossel-btn,html[data-hatch-target="tv"] .carrossel-btn{width:60
 
 <section id="categorias">
   <div class="sec-head"><div>
-    <h2>O que você <span class="hl">procura?</span></h2>
+    <h2>O que você <span class="procura-word">procura?</span></h2>
     <p>Toque numa categoria e veja quem atende em Imperatriz, com endereço e, quando disponível, horário e contato direto.</p>
   </div></div>
   <div class="cats" id="cats"></div>
