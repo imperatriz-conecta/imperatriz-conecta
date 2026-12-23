@@ -2,6 +2,7 @@
   "name": "Imperatriz Conecta",
   "short_name": "Imperatriz Conecta",
   "description": "Tudo de Imperatriz num só lugar: lojas, restaurantes e serviços.",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -9,6 +10,7 @@
   "background_color": "#063f35",
   "theme_color": "#063f35",
   "lang": "pt-BR",
+  "prefer_related_applications": false,
   "icons": [
     {
       "src": "icon-192.png",
