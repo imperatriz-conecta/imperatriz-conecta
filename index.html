@@ -1475,24 +1475,25 @@ html.tv-mode .mini-grid,html[data-hatch-target="tv"] .mini-grid,html.tv-mode .te
 .ofertas-sub,.portal-sub{max-width:62ch;font-size:1.02rem}
 /* Destaque maior SÓ nos nomes destas seções (pedido do Cello):
    Stories das empresas, Ofertas do dia, Empregos e vagas,
-   Quer vender? Anuncia aqui e Agenda de shows — título bem maior,
+   Quer vender? Anuncia aqui, Agenda de shows e
+   O que você procura? — título bem maior,
    palavra colorida mais viva e risquinho embaixo mais grosso.
    Telefones úteis e o resto ficam como estavam. */
 #stories{--sec:#b8860b;--sec2:#e8b33d}
+#categorias{--sec:#0b7a5c;--sec2:#f5a400}
+#categorias .procura-word{background:linear-gradient(94deg,#0b7a5c,#0ea47a 48%,#f5a400);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media (prefers-color-scheme: dark){ #categorias .procura-word{background:linear-gradient(94deg,#2bb59b,#5eead4 48%,#ffc233);-webkit-background-clip:text;background-clip:text;color:transparent} }
 #stories .stories-head h2,#ofertas .ofertas-head h2,
-#empregos .portal-head h2,#classificados .portal-head h2,#shows .portal-head h2{
+#empregos .portal-head h2,#classificados .portal-head h2,#shows .portal-head h2,
+#categorias .sec-head h2{
   font-size:clamp(2.2rem,7vw,3.25rem);line-height:1.02;letter-spacing:-.025em}
+#categorias .sec-head h2{font-style:italic}
 #stories .st-word,#ofertas .of-word,#empregos .emp-word,
-#classificados .cla-word,#shows .show-word{
+#classificados .cla-word,#shows .show-word,#categorias .procura-word{
   filter:saturate(1.3) brightness(1.1) drop-shadow(0 .05em .16em color-mix(in srgb,var(--sec) 45%,transparent))}
-#stories .stories-head h2::after{content:"";display:block;width:110px;height:8px;margin-top:8px;border-radius:999px;background:linear-gradient(90deg,var(--sec),var(--sec2),transparent);box-shadow:0 6px 16px color-mix(in srgb,var(--sec) 55%,transparent)}
+#stories .stories-head h2::after,#categorias .sec-head h2::after{content:"";display:block;width:110px;height:8px;margin-top:8px;border-radius:999px;background:linear-gradient(90deg,var(--sec),var(--sec2),transparent);box-shadow:0 6px 16px color-mix(in srgb,var(--sec) 55%,transparent)}
 #ofertas .ofertas-head h2::after,#empregos .portal-head h2::after,
 #classificados .portal-head h2::after,#shows .portal-head h2::after{width:110px;height:8px;margin-top:8px}
-/* Destaque também em "O que você procura?" (pedido do Cello) */
-#categorias .sec-head h2{font-size:clamp(2.2rem,7vw,3.25rem);line-height:1.02;letter-spacing:-.025em;font-style:italic}
-#categorias .procura-word{background:linear-gradient(90deg,#0fb5a6,#f5a400);-webkit-background-clip:text;background-clip:text;color:transparent;filter:saturate(1.3) brightness(1.1) drop-shadow(0 .05em .16em rgba(245,164,0,.45))}
-#categorias .sec-head h2::after{content:"";display:block;width:110px;height:8px;margin-top:8px;border-radius:999px;background:linear-gradient(90deg,#0fb5a6,#f5a400,transparent);box-shadow:0 6px 16px rgba(245,164,0,.5)}
-
 .ofertas-grid,.mini-grid{gap:18px}
 #ofertas .oferta-card,#empregos .mini-card,#classificados .mini-card,#shows .mini-card{
   border:2.5px solid color-mix(in srgb,var(--sec) 62%,var(--surface));
@@ -1541,17 +1542,45 @@ html.tv-mode .mini-grid,html[data-hatch-target="tv"] .mini-grid,html.tv-mode .te
 #empregos .oferta-form-wrap,#classificados .oferta-form-wrap,#shows .oferta-form-wrap{border-color:color-mix(in srgb,var(--sec) 55%,var(--surface))}
 @media (max-width:600px){ .oferta-cta{width:100%;justify-content:center} }
 /* Empregos: vagas da mesma empresa num card só ("uma aba") —
-   cargos em lista, requisitos uma vez, um botão de WhatsApp */
+   título curto, requisitos em itens curtos, bairro e prazo bem
+   visíveis e um botão claro de candidatura. Nada repetido:
+   a quantidade de vagas vai no selo, não no título nem no texto. */
 #vagasGrid{grid-auto-flow:dense}
 @media (min-width:601px){ #vagasGrid .vaga-grupo-wide{grid-column:span 2} }
 .vaga-card .mn-tag{font-size:.92rem}
+#empregos .vaga-card .mn-bd{gap:10px;padding:16px 18px 18px}
+.vaga-card h3{font-size:1.38rem;line-height:1.12}
 .vaga-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .vaga-qtd{flex:none;background:linear-gradient(120deg,#2563eb,#0ea5e9);color:#fff;font-weight:800;font-size:.84rem;border:1.5px solid rgba(255,255,255,.65);border-radius:999px;padding:5px 13px;box-shadow:0 10px 22px rgba(37,99,235,.45);transform:rotate(-1.5deg)}
 .vaga-cargos{list-style:none;margin:2px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr));gap:8px}
 .vaga-cargos li{display:flex;gap:9px;align-items:flex-start;background:color-mix(in srgb,#2563eb 12%,var(--surface));border:1.5px solid color-mix(in srgb,#2563eb 40%,var(--surface));border-radius:15px;padding:10px 12px;font-weight:800;line-height:1.22}
 .vaga-cargos li::before{content:"✓";flex:none;display:grid;place-items:center;width:24px;height:24px;margin-top:1px;border-radius:50%;background:linear-gradient(140deg,#3b82f6,#1d4ed8);color:#fff;font-size:.85rem;font-weight:900;box-shadow:0 6px 14px rgba(37,99,235,.45)}
-.vaga-cargos li small{display:block;margin-top:3px;color:var(--muted);font-weight:600;line-height:1.35}
-.vaga-desc{background:color-mix(in srgb,#0ea5e9 9%,var(--surface));border:1.5px dashed color-mix(in srgb,#2563eb 42%,var(--surface));border-radius:15px;padding:11px 14px}
+.vaga-cargos li>span{flex:1;min-width:0}
+.vaga-cargo-req{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px}
+.vaga-cargo-req li{display:block;background:none;border:0;border-radius:0;padding:0;font-weight:600;font-size:.92rem;color:var(--muted);line-height:1.35}
+.vaga-cargo-req li::before{content:"•";display:inline;width:auto;height:auto;margin:0 6px 0 0;border-radius:0;background:none;box-shadow:none;color:#2563eb;font-size:.95rem}
+/* Requisitos/detalhes: listinha curta, um item por linha */
+.vaga-req{background:color-mix(in srgb,#0ea5e9 9%,var(--surface));border:1.5px dashed color-mix(in srgb,#2563eb 42%,var(--surface));border-radius:15px;padding:11px 14px 12px}
+.vaga-req-titulo{display:block;font-size:.78rem;font-weight:900;text-transform:uppercase;letter-spacing:.07em;color:#1d4ed8}
+@media (prefers-color-scheme:dark){ .vaga-req-titulo{color:#93c5fd} }
+.vaga-req ul{list-style:none;margin:7px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:5px 16px}
+.vaga-req li{display:flex;gap:8px;align-items:flex-start;font-weight:700;line-height:1.32;color:var(--ink)}
+.vaga-req li::before{content:"✓";flex:none;display:grid;place-items:center;width:20px;height:20px;margin-top:1px;border-radius:50%;background:linear-gradient(140deg,#3b82f6,#1d4ed8);color:#fff;font-size:.72rem;font-weight:900}
+/* Bairro e prazo: pílulas fortes, pra bater o olho e já saber */
+.vaga-meta{display:flex;flex-wrap:wrap;gap:8px}
+.vaga-local,.vaga-prazo{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:.94rem;line-height:1.2;border-radius:999px;padding:7px 13px}
+.vaga-local{background:color-mix(in srgb,#2563eb 16%,var(--surface));border:1.5px solid color-mix(in srgb,#2563eb 55%,var(--surface));color:var(--ink)}
+.vaga-prazo{background:color-mix(in srgb,#f5a400 22%,var(--surface));border:1.5px solid color-mix(in srgb,#f5a400 65%,var(--surface));color:#7c4a00}
+@media (prefers-color-scheme:dark){ .vaga-prazo{color:#ffd60a} }
+.vaga-prazo.urgente{background:color-mix(in srgb,#e02424 18%,var(--surface));border-color:color-mix(in srgb,#e02424 60%,var(--surface));color:#b91c1c}
+@media (prefers-color-scheme:dark){ .vaga-prazo.urgente{color:#fca5a5} }
+/* Botão de candidatura: grande, direto ao ponto */
+#empregos .vaga-card .vaga-wa{min-height:56px;font-size:1.06rem;border-radius:16px}
+.vaga-wa svg{flex:none}
+/* Card entra de leve, sem pular na frente de quem está lendo */
+@keyframes vaga-entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.vaga-card{animation:vaga-entra .38s ease-out}
+@media (prefers-reduced-motion:reduce){ .vaga-card{animation:none} }
 @media print{ .oferta-cta,.oferta-form-wrap,.indica-btn{display:none!important} .indica-card{box-shadow:none} }
 /* ===== Carrossel das seções: ofertas, empregos, classificados e shows =====
    Os cards ficam numa fileira só, arrastando pro lado (com a pontinha
@@ -1566,8 +1595,11 @@ html.tv-mode .mini-grid,html[data-hatch-target="tv"] .mini-grid,html.tv-mode .te
 /* card sozinho na seção ocupa a largura toda (centralizado); entrou
    o segundo, ele encolhe e o carrossel aparece com a pontinha do próximo */
 .portal-carrossel>article:only-child{flex-basis:min(100%,620px);margin-inline:auto}
-#vagasGrid>article:only-child{flex-basis:100%}
-@media (min-width:921px){ #vagasGrid .vaga-grupo-wide{flex-basis:calc(60% + 18px)} }
+/* Empregos: card sozinho não estica na largura toda (ficava gigante
+   no carrossel) e o encaixe é suave, sem puxar a leitura */
+#vagasGrid{scroll-snap-type:x proximity}
+#vagasGrid>article:only-child{flex-basis:min(100%,560px)}
+@media (min-width:921px){ #vagasGrid .vaga-grupo-wide{flex-basis:calc(52% + 18px)} }
 @media (max-width:920px){ .portal-carrossel>article{flex-basis:44%} }
 @media (max-width:600px){
   .portal-carrossel{gap:14px;padding-bottom:20px}
@@ -1843,7 +1875,7 @@ html.tv-mode .carrossel-btn,html[data-hatch-target="tv"] .carrossel-btn{width:60
     <h2><span class="emp-word">Empregos</span> e vagas</h2>
     <span class="portal-badge emp-badge">💼 somem em 24h</span>
   </div>
-  <p class="portal-sub">Vaga aberta na cidade — empresa com várias vagas fica num card só, com todos os cargos juntos. Viu uma que combina contigo, chama direto no WhatsApp. Tem loja? Anuncia a vaga grátis.</p>
+  <p class="portal-sub">Vaga aberta na cidade, com bairro e prazo bem visíveis — empresa com várias vagas fica num card só. Viu uma que combina contigo, candidata direto pelo WhatsApp. Tem loja? Anuncia a vaga grátis.</p>
   <div class="mini-grid portal-carrossel" id="vagasGrid" aria-live="polite" role="region" aria-roledescription="carrossel" aria-label="Empregos e vagas, arraste pro lado pra ver as outras empresas"></div>
   <button type="button" class="oferta-cta emp-cta" id="vagaCta" aria-expanded="false" aria-controls="vagaFormWrap">💼 Sou empresa: anunciar vaga grátis</button>
   <div class="oferta-form-wrap" id="vagaFormWrap" hidden>
@@ -1861,15 +1893,16 @@ html.tv-mode .carrossel-btn,html[data-hatch-target="tv"] .carrossel-btn{width:60
       </div>
       <div class="row">
         <label>Qual é o cargo? *
-          <input name="cargo" required maxlength="80" placeholder="Ex.: Atendente de loja">
+          <input name="cargo" required maxlength="80" placeholder="Ex.: Atendente de balcão">
+          <span class="hint">Título curto, só o cargo — se forem 2 vagas ou mais, escreve nos detalhes que o card mostra no selo.</span>
         </label>
         <label>Bairro onde trabalha *
           <input name="bairro" required maxlength="60" placeholder="Ex.: Centro">
         </label>
       </div>
       <label>Detalhes da vaga (opcional)
-        <textarea name="descricao" maxlength="240" placeholder="Ex.: seg a sáb, 8h às 18h. Precisa ter experiência com caixa."></textarea>
-        <span class="hint">Horário, experiência que precisa, salário se quiser contar — sem link, o candidato te chama pelo botão de WhatsApp.</span>
+        <textarea name="descricao" maxlength="240" placeholder="Ex.: experiência com caixa; seg a sáb, 8h às 18h; ensino médio"></textarea>
+        <span class="hint">Escreve em itens curtos separados por ponto e vírgula — no card eles viram uma listinha fácil de ler, sem repetir o cargo. Sem link: o candidato te chama pelo botão de WhatsApp.</span>
       </label>
       <button type="submit" id="vagaBtn">Anunciar minha vaga grátis</button>
     </form>
@@ -4836,8 +4869,8 @@ travaAntiRobo.mem={};
 <script>
 /* Aplicativo na tela inicial (PWA): manifesto + service worker + botões na capa e no rodapé.
    Caminhos RELATIVOS de propósito: o portal publicado mora numa subpasta
-   (imperatriz-conecta.github.io/imperatriz-conecta/), então "sw.js" e
-   "manifest.webmanifest" davam 404 e o Android nunca oferecia instalar.
+   (imperatriz-conecta.github.io/imperatriz-conecta/), então "/sw.js" e
+   "/manifest.webmanifest" davam 404 e o Android nunca oferecia instalar.
    Tudo protegido: se o sw.js ou o manifesto não existirem neste endereço
    (ex.: prévia interna), a página segue funcionando igual. */
 (function(){
@@ -5701,6 +5734,107 @@ travaAntiRobo.mem={};
     });
     return grupos;
   }
+  /* Título curto do cargo: tira "2 vagas para...", "(2 vagas)" e
+     rabo comprido depois de travessão/dois-pontos. A quantidade
+     vai pro selo do card, não fica repetida no título. */
+  function tituloCargo(cargo,bairros){
+    var t=String(cargo||"").replace(/\s+/g," ").trim();
+    t=t.replace(/^\d+\s+vagas?\s+(para|de)\s+/i,"");
+    t=t.replace(/^vagas?\s+(para|de)\s+/i,"");
+    t=t.replace(/\s*[-–—(:]?\s*\d+\s+vagas?\s*\)?\s*$/i,"");
+    /* "Atendente de balcão - Parque Santa Lúcia": o bairro já vai
+       na pílula de localização, não precisa repetir no título */
+    (bairros||[]).forEach(function(b){
+      var corte=t.search(/\s[-–—]\s|,\s/);
+      if(corte>=12&&chaveTexto(t.slice(corte)).indexOf(chaveTexto(b))>=0)t=t.slice(0,corte);
+    });
+    if(t.length>52){
+      var corte=t.search(/\s[-–—:;]\s|,\s/);
+      if(corte>=18)t=t.slice(0,corte);
+    }
+    t=t.replace(/[\s\-–—:;,]+$/,"");
+    if(t)t=t.charAt(0).toUpperCase()+t.slice(1);
+    return t||String(cargo||"").trim();
+  }
+  /* Quantas vagas são de verdade: cargos diferentes ou o número
+     escrito no anúncio ("2 vagas para balcão" num cargo só). */
+  function quantidadeVagas(g){
+    var qtd=g.cargos.length;
+    var textos=g.cargos.map(function(c){return c.cargo;}).concat(g.descricoes);
+    textos.forEach(function(t){
+      var m=String(t||"").match(/(\d{1,2})\s+vagas?\b/i);
+      if(m)qtd=Math.max(qtd,parseInt(m[1],10)||0);
+    });
+    return Math.min(qtd,99);
+  }
+  /* Descrição vira itens curtos de requisitos: quebra por linha,
+     ponto e vírgula, bolinha e frase; tira o pedaço que só repete
+     o título, a empresa ou a quantidade de vagas. */
+  function itensRequisitos(descricao,titulos,empresa){
+    var titulosNorm=titulos.map(chaveTexto).filter(Boolean);
+    var empresaNorm=chaveTexto(empresa);
+    var frases=[];
+    String(descricao||"").replace(/\r/g,"\n").split(/\n+|;|•|·/).forEach(function(parte){
+      var resto=parte.trim(), m;
+      while((m=resto.match(/^(.+?[.!])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9])([\s\S]*)$/))){
+        frases.push(m[1]); resto=m[2].trim();
+      }
+      if(resto)frases.push(resto);
+    });
+    var itens=[], vistos={};
+    frases.forEach(function(frase){
+      var t=frase.replace(/\s+/g," ").trim().replace(/\.+$/,"");
+      t=t.replace(/^(requisitos?|detalhes( da vaga)?|descri[cç][aã]o|o que precisa|precisa( de)?|necess[aá]rio)\s*:\s*/i,"");
+      if(!t)return;
+      var norm=chaveTexto(t);
+      /* "2 vagas para atendente de balcão, turno da manhã":
+         sobra só o que é informação nova */
+      if(/^\d+ vagas?\b/.test(norm)||/^vagas? (para|de)\b/.test(norm)||/^(sao|temos|ha) \d+ vagas?\b/.test(norm)){
+        var resto=t.replace(/^[^,;:–—-]+[,;:–—-]\s*/,"");
+        if(resto!==t&&chaveTexto(resto).length>=4)t=resto;
+        else if(titulosNorm.some(function(tn){return norm.indexOf(tn)>=0;})||norm.length<40)return;
+      }
+      /* frase que começa repetindo o título: corta o título */
+      titulos.forEach(function(titulo){
+        if(titulo&&chaveTexto(t).indexOf(chaveTexto(titulo))===0){
+          var sobra=t.slice(titulo.length).replace(/^[\s\-–—:;,]+/,"");
+          if(sobra.length>=4)t=sobra;
+        }
+      });
+      norm=chaveTexto(t);
+      if(!norm||norm===empresaNorm)return;
+      if(titulosNorm.indexOf(norm)>=0)return;
+      /* lista comprida separada por vírgula vira um item por pedaço */
+      var pedacos=(t.length>70||(t.match(/,/g)||[]).length>=2)
+        ? t.split(/\s*,\s*/) : [t];
+      pedacos.forEach(function(p){
+        p=p.trim().replace(/\.+$/,"");
+        if(p.length<3)return;
+        var pn=chaveTexto(p);
+        if(!pn||vistos[pn]||titulosNorm.indexOf(pn)>=0||pn===empresaNorm)return;
+        vistos[pn]=true;
+        itens.push(p.charAt(0).toUpperCase()+p.slice(1));
+      });
+    });
+    if(itens.length>8){
+      itens=itens.slice(0,7).concat([itens.slice(7).join(" · ")]);
+    }
+    return itens;
+  }
+  function listaRequisitos(itens){
+    if(!itens.length)return "";
+    return '<div class="vaga-req"><span class="vaga-req-titulo">Detalhes da vaga</span><ul>'
+      +itens.map(function(i){return '<li>'+esc(i)+'</li>';}).join("")
+      +'</ul></div>';
+  }
+  /* Prazo bem visível: quanto tempo a vaga ainda fica no portal */
+  function prazoVaga(criado){
+    var falta=new Date(criado).getTime()+VINTE_QUATRO_HORAS-Date.now();
+    if(falta<=0)return null;
+    var h=Math.floor(falta/3600000), m=Math.floor((falta%3600000)/60000);
+    if(h>=1)return {texto:"⏱ Válida por mais "+h+"h"+(h<6&&m?" "+m+"min":""),urgente:h<3};
+    return {texto:"⏱ Some em "+Math.max(1,m)+" min — corre!",urgente:true};
+  }
   function renderVagas(){
     if(!vagasGrid)return;
     vagas=vagas.filter(function(v){return vagaValida(v);});
@@ -5710,37 +5844,48 @@ travaAntiRobo.mem={};
     }
     vagasGrid.innerHTML=agruparVagas(vagas).map(function(g){
       var varias=g.cargos.length>1;
-      var nomes=g.cargos.map(function(c){return c.cargo;});
+      var nomes=g.cargos.map(function(c){return tituloCargo(c.cargo,g.bairros);});
+      var qtd=quantidadeVagas(g);
       var wa=g.whatsapp
-        ? '<a class="mn-wa" target="_blank" rel="noopener" href="https://wa.me/'+g.whatsapp+'?text='+encodeURIComponent(varias
+        ? '<a class="mn-wa vaga-wa" target="_blank" rel="noopener" aria-label="Candidatar pelo WhatsApp: '
+          +esc(nomes.join(", "))+' na '+esc(g.empresa)+'" href="https://wa.me/'+g.whatsapp+'?text='+encodeURIComponent(varias
             ? "Olá! Vi as vagas da "+g.empresa+" no Imperatriz Conecta ("+nomes.join(", ")+") e quero me candidatar."
-            : "Olá! Vi a vaga de "+nomes[0]+" na "+g.empresa+" no Imperatriz Conecta e quero me candidatar.")+'">Candidatar no WhatsApp</a>'
+            : "Olá! Vi a vaga de "+nomes[0]+" na "+g.empresa+" no Imperatriz Conecta e quero me candidatar.")
+          +'"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg>Candidatar pelo WhatsApp</a>'
         : "";
-      /* descrição igual em todas as vagas aparece uma vez; se cada
-         cargo tem a sua, ela vai embaixo do próprio cargo */
+      /* descrição igual em todas as vagas aparece uma vez, em itens
+         curtos; se cada cargo tem a sua, ela vai embaixo dele */
       var descComum=g.descricoes.length===1?g.descricoes[0]:"";
       var corpo;
       if(varias){
-        corpo='<h3>'+g.cargos.length+' vagas abertas</h3>'
-          +'<ul class="vaga-cargos">'+g.cargos.map(function(c){
-              return '<li><span>'+esc(c.cargo)
-                +(!descComum&&c.descricao?'<small>'+esc(c.descricao)+'</small>':"")
+        corpo='<h3>Vagas abertas</h3>'
+          +'<ul class="vaga-cargos">'+g.cargos.map(function(c,i){
+              var itens=(!descComum&&c.descricao)
+                ? itensRequisitos(c.descricao,[nomes[i]],g.empresa) : [];
+              return '<li><span>'+esc(nomes[i])
+                +(itens.length?'<ul class="vaga-cargo-req">'+itens.map(function(item){
+                    return '<li>'+esc(item)+'</li>';
+                  }).join("")+'</ul>':"")
                 +'</span></li>';
             }).join("")+'</ul>'
-          +(descComum?'<p class="vaga-desc">'+esc(descComum)+'</p>':"");
+          +(descComum?listaRequisitos(itensRequisitos(descComum,nomes,g.empresa)):"");
       }else{
         corpo='<h3>'+esc(nomes[0])+'</h3>'
-          +(descComum?'<p class="vaga-desc">'+esc(descComum)+'</p>':"");
+          +(descComum?listaRequisitos(itensRequisitos(descComum,nomes,g.empresa)):"");
       }
-      var onde=g.bairros.map(function(b){
-        return /imperatriz/i.test(b)?b:b+" – Imperatriz";
-      }).join(" · ");
+      var onde=g.bairros.length
+        ? g.bairros.map(function(b){
+            return /imperatriz/i.test(b)?b:b+" – Imperatriz";
+          }).join(" · ")
+        : "Imperatriz – MA";
+      var prazo=prazoVaga(g.criado_em);
       return '<article class="mini-card vaga-card'+(g.cargos.length>=3?" vaga-grupo-wide":"")+'"><div class="mn-bd">'
         +'<div class="vaga-top"><span class="mn-tag">💼 '+esc(g.empresa)+'</span>'
-        +(varias?'<span class="vaga-qtd">'+g.cargos.length+' vagas</span>':"")+'</div>'
+        +(qtd>1?'<span class="vaga-qtd">'+qtd+' vagas</span>':"")+'</div>'
         +corpo
-        +(onde?'<span class="mn-meta">📍 '+esc(onde)+'</span>':"")
-        +'<span class="mn-meta">'+esc(tempoRestante(g.criado_em))+'</span>'+wa+'</div></article>';
+        +'<div class="vaga-meta"><span class="vaga-local">📍 '+esc(onde)+'</span>'
+        +(prazo?'<span class="vaga-prazo'+(prazo.urgente?" urgente":"")+'">'+esc(prazo.texto)+'</span>':"")
+        +'</div>'+wa+'</div></article>';
     }).join("");
   }
   renderVagas();
@@ -6419,7 +6564,9 @@ travaAntiRobo.mem={};
 (function(){
   var secoes=[
     {id:"ofertasGrid",nome:"Ofertas do dia"},
-    {id:"vagasGrid",nome:"Empregos e vagas"},
+    /* Empregos: deslize macio nas setas/bolinhas, sem autoplay —
+       nada se mexe sozinho enquanto a pessoa lê a vaga */
+    {id:"vagasGrid",nome:"Empregos e vagas",suave:true},
     {id:"classificadosGrid",nome:"Quer vender? Anuncia aqui"},
     {id:"showsGrid",nome:"Agenda de shows"}
   ];
@@ -6442,7 +6589,7 @@ travaAntiRobo.mem={};
     grid.parentNode.insertBefore(controles,grid.nextSibling);
     var dotsBox=controles.querySelector(".carrossel-dots");
     var count=controles.querySelector(".carrossel-count");
-    var cards=[], atual=0, ultimoScroll=0, agendado=false;
+    var cards=[], atual=0, ultimoScroll=0, agendado=false, animacao=null;
 
     function listar(){
       cards=Array.prototype.filter.call(grid.children,function(el){
@@ -6450,11 +6597,40 @@ travaAntiRobo.mem={};
       });
     }
     function posicao(card){return Math.max(0,card.offsetLeft-4);}
+    function cancelarAnimacao(){
+      if(animacao){cancelAnimationFrame(animacao);animacao=null;grid.style.scrollSnapType="";}
+    }
     function irPara(i){
       if(!cards.length)return;
       var destino=Math.max(0,Math.min(i,cards.length-1));
-      try{grid.scrollTo({left:posicao(cards[destino]),behavior:reduzMovimento?"auto":"smooth"});}
-      catch(e){grid.scrollLeft=posicao(cards[destino]);}
+      var destinoPos=posicao(cards[destino]);
+      if(cfg.suave&&!reduzMovimento&&window.requestAnimationFrame){
+        /* deslize com freio no fim (ease-out): rápido no começo,
+           pousando devagar no card — e para na hora se a pessoa
+           arrastar, tocar ou rolar por conta própria */
+        cancelarAnimacao();
+        var inicio=grid.scrollLeft, distancia=destinoPos-inicio;
+        if(Math.abs(distancia)<2)return;
+        var duracao=Math.min(650,Math.max(320,Math.abs(distancia)*0.45));
+        var comeco=null;
+        grid.style.scrollSnapType="none";
+        var passo=function(agora){
+          if(comeco===null)comeco=agora;
+          var p=Math.min(1,(agora-comeco)/duracao);
+          grid.scrollLeft=inicio+distancia*(1-Math.pow(1-p,3));
+          if(p<1){animacao=requestAnimationFrame(passo);}
+          else{animacao=null;grid.style.scrollSnapType="";}
+        };
+        animacao=requestAnimationFrame(passo);
+        return;
+      }
+      try{grid.scrollTo({left:destinoPos,behavior:reduzMovimento?"auto":"smooth"});}
+      catch(e){grid.scrollLeft=destinoPos;}
+    }
+    if(cfg.suave){
+      ["pointerdown","touchstart","wheel"].forEach(function(ev){
+        grid.addEventListener(ev,cancelarAnimacao,{passive:true});
+      });
     }
     function marcar(){
       agendado=false;
@@ -6497,6 +6673,7 @@ travaAntiRobo.mem={};
       if(cards.length!==qtdAntes){
         /* publicação nova ou card que sumiu: volta pro começo pra
            pessoa ver o card que acabou de entrar */
+        cancelarAnimacao();
         grid.scrollLeft=0;
         ultimoScroll=0;
       }else if(ultimoScroll){
