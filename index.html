@@ -2001,11 +2001,7 @@ form.oferta select:focus{outline:3px solid rgba(245,164,0,.6);border-color:var(-
    empresário ainda é prévia (a proteção de verdade vem com a
    autenticação no servidor). ===== */
 .novidades{margin:18px 0 4px;background:radial-gradient(420px 160px at 88% -30%,rgba(255,196,64,.35),transparent 65%),linear-gradient(120deg,#071224,#0b1e3a 58%,#12295c);border:2px solid rgba(255,214,10,.55);border-radius:24px;padding:16px 18px 18px;color:#fff7e0;box-shadow:0 18px 40px rgba(3,10,30,.45)}
-.novidades .nov-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.novidades h2{margin:0;font-size:1.28rem;color:#ffd60a}
-.novidades .nov-selo{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,214,10,.16);border:1.5px solid rgba(255,214,10,.6);color:#ffe9a8;border-radius:999px;padding:3px 10px}
-.novidades p{margin:6px 0 12px;color:#dbe6ff;font-weight:600;font-size:.95rem}
-.nov-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.nov-btns{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .nov-btn{display:flex;align-items:center;gap:12px;text-align:left;cursor:pointer;border-radius:20px;padding:16px;min-height:84px;border:3px solid #fff3c4;color:#3a2400;background:linear-gradient(135deg,#ffe45c,#ffd60a 42%,#f5a400 78%,#e08a00);box-shadow:0 16px 34px rgba(245,164,0,.45),0 0 24px rgba(255,214,10,.45),inset 0 2px 0 rgba(255,255,255,.75);transition:filter .15s,transform .15s}
 .nov-btn:hover{filter:brightness(1.09);transform:translateY(-2px)}
 .nov-btn:active{transform:translateY(1px)}
@@ -2015,7 +2011,6 @@ form.oferta select:focus{outline:3px solid rgba(245,164,0,.6);border-color:var(-
 .nov-btn b{font-family:"Bricolage Grotesque","Public Sans",sans-serif;font-size:1.16rem;line-height:1.15;color:#2e1c00;display:block}
 .nov-btn .nov-txt span{font-size:.9rem;color:#5c3d00;font-weight:800;line-height:1.3;display:block;margin-top:3px}
 .nov-btn .nov-seta{flex:none;font-size:1.55rem;font-weight:900;color:#7a4d00}
-.nov-btn.destaque{background:linear-gradient(135deg,#fff3a0,#ffe45c 30%,#ffd60a 58%,#ff9d00);border-color:#fffbe0;box-shadow:0 18px 40px rgba(255,157,0,.55),0 0 34px rgba(255,214,10,.65),inset 0 2px 0 rgba(255,255,255,.9)}
 .nov-btn.mercado{background:linear-gradient(135deg,#ffe45c,#ffc400 38%,#ff8a00 78%,#f06400)}
 .nov-btn.mercado b{color:#331a00}.nov-btn.mercado .nov-txt span{color:#663300}
 .nov-btn.empresa{background:linear-gradient(135deg,#ffd60a,#f5a400 45%,#e07b00 80%,#c75b00)}
@@ -2132,10 +2127,6 @@ body.pv-aberto{overflow:hidden}
 .mkt-opcao input{width:20px;height:20px;accent-color:#f5a400;flex:none;margin-top:2px}
 .mkt-opcao small{display:block;color:#c9d6f2;font-weight:600}
 .mkt-opcao:has(input:checked){border-color:#ffd60a;background:rgba(255,214,10,.13)}
-/* chat aberto na própria página, logo depois da capa */
-.chat-inline{margin:4px 0 14px;background:rgba(3,10,30,.55);border:2px solid rgba(255,214,10,.5);border-radius:20px;padding:14px}
-.chat-inline .cia-msgs{max-height:520px;overflow-y:auto;padding-right:2px}
-.chat-inline .cia-chips{margin-top:12px}
 .hero-chat-btn{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;border:2.5px solid #fff3c4;border-radius:18px;padding:15px 18px;background:linear-gradient(130deg,#ffe45c,#ffd60a 45%,#f5a400 85%);color:#3a2400;cursor:pointer;text-align:left;box-shadow:0 14px 32px rgba(90,55,0,.45)}
 .hero-chat-btn b{font-family:"Bricolage Grotesque","Public Sans",sans-serif;font-size:1.18rem;display:block;line-height:1.15}
 .hero-chat-btn small{font-weight:700;color:#5c3d00;font-size:.88rem}
@@ -2200,7 +2191,6 @@ html[data-hatch-target="tv"] .conecta-fab{display:none}
     <p class="sub">Toque numa parte do portal e vai direto pra ela.</p>
     <ul class="menu-lista">
       <li><a class="menu-item" style="--i:0;--c:#0b7a5c" href="#inicio"><span class="mi-ic" aria-hidden="true">🏠</span><span class="mi-txt"><b>Início</b><span>a capa do portal</span></span><span class="mi-seta" aria-hidden="true">→</span></a></li>
-      <li><button type="button" class="menu-item pv-menu-item" style="--i:1;--c:#f5a400" data-pv-open="chat"><span class="mi-ic" aria-hidden="true">✦</span><span class="mi-txt"><b>Conecta IA</b><span>pergunte e ache a empresa certa</span></span><span class="mi-seta" aria-hidden="true">→</span></button></li>
       <li><button type="button" class="menu-item pv-menu-item" style="--i:2;--c:#12b76a" data-pv-open="marketplace"><span class="mi-ic" aria-hidden="true">🛒</span><span class="mi-txt"><b>Marketplace</b><span>produtos das lojas, pedido no WhatsApp</span></span><span class="mi-seta" aria-hidden="true">→</span></button></li>
       <li><button type="button" class="menu-item pv-menu-item" style="--i:3;--c:#7c3aed" data-pv-open="empresario"><span class="mi-ic" aria-hidden="true">🏪</span><span class="mi-txt"><b>Área do empresário</b><span>seu cadastro, produtos e ofertas</span></span><span class="mi-seta" aria-hidden="true">→</span></button></li>
       <li><a class="menu-item" style="--i:1;--c:#b8860b" href="#stories"><span class="mi-ic" aria-hidden="true">📸</span><span class="mi-txt"><b>Stories das empresas</b><span>somem em 48h</span></span><span class="mi-seta" aria-hidden="true">→</span></a></li>
@@ -2274,29 +2264,8 @@ html[data-hatch-target="tv"] .conecta-fab{display:none}
 
 <main class="wrap">
 
-<section class="novidades" id="conecta-ia" aria-label="Conecta IA: chat do Imperatriz Conecta">
-  <div class="nov-top">
-    <h2>💬 Conecta IA — o chat do portal</h2>
-    <span class="nov-selo">Prévia em teste</span>
-  </div>
-  <p>Converse com o portal aqui mesmo: escreva o que você procura em Imperatriz e eu respondo só com empresas reais do guia, com botão de WhatsApp.</p>
-  <div class="chat-inline">
-    <div class="cia-msgs" id="ciaMsgsInline" aria-live="polite"></div>
-    <div class="cia-chips" id="ciaChipsInline" aria-label="Sugestões rápidas"></div>
-    <form class="cia-form" id="ciaFormInline">
-      <label class="sr-only" for="ciaInputInline" hidden>O que você procura em Imperatriz?</label>
-      <input type="text" id="ciaInputInline" placeholder="Ex.: preciso de uma farmácia aberta agora" autocomplete="off" enterkeyhint="send" maxlength="160">
-      <button type="submit" class="cia-enviar" aria-label="Enviar pergunta ao Conecta IA">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
-      </button>
-    </form>
-  </div>
+<section class="novidades" id="conecta-ia" aria-label="Novidades do Imperatriz Conecta: Marketplace e Área do empresário">
   <div class="nov-btns">
-    <button type="button" class="nov-btn destaque" data-pv-open="chat" aria-label="Abrir o chat Conecta IA em tela cheia">
-      <span class="nov-ic" aria-hidden="true">💬</span>
-      <span class="nov-txt"><b>Conecta IA — abrir o chat</b><span>Pergunte do seu jeito e ache a empresa certa</span></span>
-      <span class="nov-seta" aria-hidden="true">→</span>
-    </button>
     <button type="button" class="nov-btn mercado" data-pv-open="marketplace" aria-label="Abrir o Marketplace do Imperatriz Conecta">
       <span class="nov-ic" aria-hidden="true">🛒</span>
       <span class="nov-txt"><b>Marketplace</b><span>Produtos das lojas, pedido pelo WhatsApp</span></span>
@@ -8413,41 +8382,12 @@ $("pvChat").addEventListener("click",function(ev){
   }
 });
 
-/* chat aberto na página (mesma inteligência da tela cheia) */
+/* botão flutuante some enquanto o botão dourado da capa está na tela */
 (function(){
-  var msgs=$("ciaMsgsInline"); if(!msgs)return;
-  function rolar(){msgs.scrollTop=msgs.scrollHeight;}
-  function eu(t){var d=document.createElement("div");d.className="cia-msg eu";d.textContent=t;msgs.appendChild(d);rolar();}
-  function ia(html){var d=document.createElement("div");d.className="cia-msg ia";d.innerHTML=html;msgs.appendChild(d);rolar();return d;}
-  function enviar(pergunta){
-    pergunta=String(pergunta||"").trim(); if(!pergunta)return;
-    eu(pergunta);
-    var digitando=ia('<span class="cia-digitando" aria-label="Conecta IA pesquisando no guia"><i></i><i></i><i></i></span>');
-    setTimeout(function(){digitando.innerHTML=responderChat(pergunta);rolar();},520);
-  }
   var fab=$("conectaFab"), heroBtn=document.querySelector(".hero-chat-btn");
   if(fab&&heroBtn&&"IntersectionObserver" in window){
     new IntersectionObserver(function(es){fab.classList.toggle("oculto",es[0].isIntersecting);},{threshold:.35}).observe(heroBtn);
   }
-  $("ciaChipsInline").innerHTML=SUGESTOES.map(function(s){
-    return '<button type="button" class="pv-chip" data-cia-sugestao-inline="'+esc(s)+'">'+esc(s)+'</button>';
-  }).join("");
-  ia('<p>Oi! Eu sou o <b>Conecta IA</b> ✦ Me conta o que você procura em Imperatriz — do seu jeito mesmo, tipo <i>“preciso de uma borracharia aberta agora”</i> ou <i>“onde tem pizza no Centro?”</i></p>');
-  $("ciaFormInline").addEventListener("submit",function(ev){
-    ev.preventDefault(); var inp=$("ciaInputInline"); enviar(inp.value); inp.value="";
-  });
-  document.querySelector(".chat-inline").addEventListener("click",function(ev){
-    var sug=ev.target.closest?ev.target.closest("[data-cia-sugestao-inline],[data-cia-sugestao]"):null;
-    if(sug){enviar(sug.getAttribute("data-cia-sugestao-inline")||sug.getAttribute("data-cia-sugestao"));return;}
-    var ir=ev.target.closest?ev.target.closest("[data-cia-ir]"):null;
-    if(ir){var el=document.querySelector(ir.getAttribute("data-cia-ir"));if(el)el.scrollIntoView({behavior:"smooth"});return;}
-    var guia=ev.target.closest?ev.target.closest("[data-cia-guia]"):null;
-    if(guia){
-      var cat=guia.getAttribute("data-cat"),termo=guia.getAttribute("data-termo");
-      if(cat&&typeof setFiltro==="function")setFiltro(cat,true);
-      else if(typeof busca==="function"){busca(termo||"");var g=$("guia");if(g)g.scrollIntoView({behavior:"smooth"});}
-    }
-  });
 })();
 
 /* ---------- Área do empresário (prévia navegável) ---------- */
