@@ -1994,6 +1994,158 @@ form.oferta select:focus{outline:3px solid rgba(245,164,0,.6);border-color:var(-
 }
 @media print{ #destaques .car-foot,.carrossel-controles{display:none!important} }
 
+/* ===== Prévia das novidades: Conecta IA, Marketplace e Área do
+   empresário. Telas em modelo, dentro do portal, no escuro/dourado
+   da casa. Nada aqui publica nem cobra: o chat só recomenda empresa
+   real do guia, o pedido fecha no WhatsApp da loja e o login do
+   empresário ainda é prévia (a proteção de verdade vem com a
+   autenticação no servidor). ===== */
+.novidades{margin:18px 0 4px;background:radial-gradient(420px 160px at 88% -30%,rgba(255,196,64,.35),transparent 65%),linear-gradient(120deg,#071224,#0b1e3a 58%,#12295c);border:2px solid rgba(255,214,10,.55);border-radius:24px;padding:16px 18px 18px;color:#fff7e0;box-shadow:0 18px 40px rgba(3,10,30,.45)}
+.novidades .nov-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.novidades h2{margin:0;font-size:1.28rem;color:#ffd60a}
+.novidades .nov-selo{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,214,10,.16);border:1.5px solid rgba(255,214,10,.6);color:#ffe9a8;border-radius:999px;padding:3px 10px}
+.novidades p{margin:6px 0 12px;color:#dbe6ff;font-weight:600;font-size:.95rem}
+.nov-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.nov-btn{display:flex;align-items:center;gap:12px;text-align:left;cursor:pointer;border-radius:20px;padding:16px;min-height:84px;border:3px solid #fff3c4;color:#3a2400;background:linear-gradient(135deg,#ffe45c,#ffd60a 42%,#f5a400 78%,#e08a00);box-shadow:0 16px 34px rgba(245,164,0,.45),0 0 24px rgba(255,214,10,.45),inset 0 2px 0 rgba(255,255,255,.75);transition:filter .15s,transform .15s}
+.nov-btn:hover{filter:brightness(1.09);transform:translateY(-2px)}
+.nov-btn:active{transform:translateY(1px)}
+.nov-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.nov-btn .nov-ic{flex:none;width:54px;height:54px;border-radius:50%;background:#071224;color:#ffd60a;display:grid;place-items:center;font-size:1.65rem;box-shadow:0 8px 18px rgba(3,10,30,.45),inset 0 0 0 2px rgba(255,214,10,.65)}
+.nov-btn .nov-txt{flex:1;min-width:0}
+.nov-btn b{font-family:"Bricolage Grotesque","Public Sans",sans-serif;font-size:1.16rem;line-height:1.15;color:#2e1c00;display:block}
+.nov-btn .nov-txt span{font-size:.9rem;color:#5c3d00;font-weight:800;line-height:1.3;display:block;margin-top:3px}
+.nov-btn .nov-seta{flex:none;font-size:1.55rem;font-weight:900;color:#7a4d00}
+.nov-btn.destaque{background:linear-gradient(135deg,#fff3a0,#ffe45c 30%,#ffd60a 58%,#ff9d00);border-color:#fffbe0;box-shadow:0 18px 40px rgba(255,157,0,.55),0 0 34px rgba(255,214,10,.65),inset 0 2px 0 rgba(255,255,255,.9)}
+.nov-btn.mercado{background:linear-gradient(135deg,#ffe45c,#ffc400 38%,#ff8a00 78%,#f06400)}
+.nov-btn.mercado b{color:#331a00}.nov-btn.mercado .nov-txt span{color:#663300}
+.nov-btn.empresa{background:linear-gradient(135deg,#ffd60a,#f5a400 45%,#e07b00 80%,#c75b00)}
+.nov-btn.empresa b{color:#2e1600}.nov-btn.empresa .nov-txt span{color:#5c2e00}
+@media (max-width:860px){ .nov-btns{grid-template-columns:1fr} .nov-btn{min-height:80px;padding:15px 16px} .nov-btn b{font-size:1.22rem} }
+@media (prefers-reduced-motion:reduce){ .nov-btn:hover{transform:none} }
+
+/* botão flutuante do Conecta IA: canto esquerdo, sem cobrir o
+   "Início" (direita) nem os botões de WhatsApp dos cards */
+.conecta-fab{position:fixed;z-index:60;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:inline-flex;align-items:center;gap:9px;border:2.5px solid #fff3c4;border-radius:999px;padding:12px 18px 12px 14px;min-height:56px;background:linear-gradient(130deg,#ffe45c,#ffd60a 45%,#f5a400 82%,#e08a00);color:#3a2400;font-family:"Bricolage Grotesque","Public Sans",sans-serif;font-weight:800;font-size:1.02rem;line-height:1;cursor:pointer;box-shadow:0 16px 34px rgba(90,55,0,.5),0 0 26px rgba(255,214,10,.4),inset 0 2px 0 rgba(255,255,255,.65);transition:filter .15s,transform .15s}
+.conecta-fab:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.conecta-fab:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.conecta-fab .fab-ic{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#071224;color:#ffd60a;flex:none}
+.conecta-fab small{display:block;font-family:"Public Sans",sans-serif;font-size:.68rem;font-weight:700;color:#5c3d00;margin-top:2px}
+@media (max-width:430px){ .conecta-fab{padding:10px 14px 10px 11px;min-height:52px;font-size:.95rem} .conecta-fab small{display:none} }
+
+/* telas da prévia (chat, empresário, marketplace) */
+.pv-overlay{position:fixed;inset:0;z-index:96;zoom:1.47;background:rgba(2,6,20,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:14px}
+.pv-overlay[hidden]{display:none!important}
+.pv-panel{display:flex;flex-direction:column;width:min(680px,100%);height:min(820px,calc(100dvh - 28px));background:radial-gradient(520px 220px at 90% -10%,rgba(255,196,64,.22),transparent 65%),linear-gradient(165deg,#071224,#0b1e3a 60%,#0e2650);border:2px solid rgba(255,214,10,.55);border-radius:26px;color:#fff7e0;box-shadow:0 30px 80px rgba(0,0,0,.65);overflow:hidden}
+.pv-panel.estreito{width:min(560px,100%)}
+.pv-head{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1.5px solid rgba(255,214,10,.3);flex:none}
+.pv-avatar{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,#ffe45c,#f5a400);color:#3a2400;font-size:1.3rem;box-shadow:0 8px 20px rgba(245,164,0,.45)}
+.pv-head-txt{flex:1;min-width:0;line-height:1.25}
+.pv-head-txt b{font-family:"Bricolage Grotesque","Public Sans",sans-serif;font-size:1.18rem;color:#ffd60a;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pv-head-txt span{display:block;font-size:.84rem;color:#c9d6f2;font-weight:600}
+.pv-selo{font-size:.64rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,214,10,.16);border:1.5px solid rgba(255,214,10,.6);color:#ffe9a8;border-radius:999px;padding:2px 8px;font-family:"Public Sans",sans-serif}
+.pv-fechar{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,214,10,.55);background:rgba(255,255,255,.07);color:#ffd60a;font-size:1.15rem;font-weight:800;cursor:pointer;display:grid;place-items:center}
+.pv-fechar:hover{filter:brightness(1.25)}
+.pv-fechar:focus-visible,.pv-btn:focus-visible,.pv-chip:focus-visible,.pv-tab:focus-visible{outline:3px solid #ffd60a;outline-offset:2px}
+.pv-corpo{flex:1;overflow-y:auto;padding:16px;overscroll-behavior:contain}
+.pv-rodape{flex:none;border-top:1.5px solid rgba(255,214,10,.3);padding:12px 14px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.pv-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:12px 18px;min-height:50px;font-weight:800;cursor:pointer;border:2px solid rgba(255,214,10,.55);background:rgba(255,255,255,.07);color:#ffe9a8;text-decoration:none;transition:filter .15s}
+.pv-btn:hover{filter:brightness(1.2)}
+.pv-btn.ouro{background:linear-gradient(140deg,#ffe45c,#ffd60a 45%,#f5a400);border-color:#fff3c4;color:#3a2400}
+.pv-btn.verde{background:linear-gradient(135deg,#25d366,#128c4a 70%);border-color:transparent;color:#fff}
+.pv-btn.bloco{display:flex;width:100%}
+.pv-btn[disabled]{opacity:.45;cursor:not-allowed}
+.pv-aviso{background:rgba(255,214,10,.12);border:1.5px solid rgba(255,214,10,.45);border-radius:16px;padding:12px 14px;font-size:.9rem;font-weight:600;color:#ffeec2;margin:0 0 14px;line-height:1.45}
+.pv-aviso b{color:#ffd60a}
+.pv-campo{display:block;margin:0 0 12px}
+.pv-campo span{display:block;font-size:.84rem;font-weight:800;color:#ffe9a8;margin-bottom:5px}
+.pv-campo input,.pv-campo select,.pv-campo textarea{width:100%;border:2px solid rgba(255,214,10,.4);background:rgba(255,255,255,.08);color:#fff7e0;border-radius:13px;padding:12px 14px;font-size:16px;min-height:50px}
+.pv-campo select option{color:#122b2a}
+.pv-campo input::placeholder,.pv-campo textarea::placeholder{color:#93a7cf}
+.pv-campo input:focus,.pv-campo select:focus,.pv-campo textarea:focus{outline:none;border-color:#ffd60a;box-shadow:0 0 0 4px rgba(255,214,10,.25)}
+.pv-grade{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:860px){ .pv-grade{grid-template-columns:1fr} .pv-overlay{padding:0} .pv-panel{width:100%;height:100dvh;border-radius:0;border:0} }
+html.tv-mode .pv-overlay,html[data-hatch-target="tv"] .pv-overlay{zoom:1}
+.pv-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.pv-tab{border-radius:999px;padding:9px 16px;min-height:44px;font-weight:800;cursor:pointer;border:2px solid rgba(255,214,10,.45);background:rgba(255,255,255,.06);color:#ffe9a8}
+.pv-tab[aria-selected=true]{background:linear-gradient(140deg,#ffe45c,#f5a400);color:#3a2400;border-color:#fff3c4}
+.pv-card{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,214,10,.3);border-radius:18px;padding:14px;margin:0 0 12px}
+.pv-card h3{margin:0 0 4px;font-size:1.08rem;color:#fff}
+.pv-card p{margin:0 0 8px;color:#dbe6ff;font-size:.92rem}
+.pv-meta{font-size:.86rem;color:#c9d6f2;font-weight:600;line-height:1.5}
+.pv-selos{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.pv-badge{font-size:.72rem;font-weight:800;border-radius:999px;padding:3px 10px;background:rgba(255,214,10,.16);border:1.5px solid rgba(255,214,10,.5);color:#ffe9a8}
+.pv-badge.aberto{background:rgba(37,211,102,.18);border-color:rgba(37,211,102,.65);color:#8ff5b4}
+.pv-badge.fechado{background:rgba(255,90,90,.14);border-color:rgba(255,120,120,.55);color:#ffb3b3}
+.pv-acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pv-acoes .pv-btn{flex:1 1 150px;padding:11px 12px;min-height:48px;font-size:.94rem}
+.pv-numero{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 12px}
+@media (max-width:700px){ .pv-numero{grid-template-columns:1fr} }
+.pv-numero .pv-card{margin:0;text-align:center}
+.pv-numero b{display:block;font-family:"Bricolage Grotesque","Public Sans",sans-serif;font-size:1.5rem;color:#ffd60a;line-height:1.15}
+.pv-numero span{font-size:.82rem;color:#c9d6f2;font-weight:700}
+.pv-vazio{text-align:center;padding:26px 16px;color:#dbe6ff}
+.pv-vazio b{display:block;font-family:"Bricolage Grotesque","Public Sans",sans-serif;font-size:1.15rem;color:#ffd60a;margin-bottom:6px}
+body.pv-aberto{overflow:hidden}
+.menu-item.pv-menu-item{width:100%;text-align:left;cursor:pointer;font:inherit}
+
+/* conversa do Conecta IA */
+.cia-msgs{display:flex;flex-direction:column;gap:12px}
+.cia-msg{max-width:92%;border-radius:20px;padding:12px 15px;line-height:1.5;font-size:.98rem;overflow-wrap:anywhere}
+.cia-msg.eu{align-self:flex-end;background:linear-gradient(140deg,#ffe45c,#f5a400);color:#3a2400;font-weight:700;border-bottom-right-radius:6px}
+.cia-msg.ia{align-self:flex-start;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,214,10,.3);color:#fff7e0;border-bottom-left-radius:6px;width:100%}
+.cia-msg.ia p{margin:0 0 10px}
+.cia-msg.ia p:last-child{margin-bottom:0}
+.cia-msg .pv-card{background:rgba(3,10,30,.45)}
+.cia-digitando{display:inline-flex;gap:5px;padding:4px 2px}
+.cia-digitando i{width:8px;height:8px;border-radius:50%;background:#ffd60a;animation:ciaPisca 1s infinite}
+.cia-digitando i:nth-child(2){animation-delay:.18s}
+.cia-digitando i:nth-child(3){animation-delay:.36s}
+@keyframes ciaPisca{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+.cia-chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.pv-chip{border-radius:999px;padding:8px 14px;min-height:42px;font-weight:800;font-size:.88rem;cursor:pointer;border:2px solid rgba(255,214,10,.5);background:rgba(255,214,10,.1);color:#ffe9a8}
+.pv-chip:hover{filter:brightness(1.3)}
+.cia-form{display:flex;gap:9px}
+.cia-form input{flex:1;min-width:0;border:2px solid rgba(255,214,10,.5);background:rgba(255,255,255,.09);color:#fff7e0;border-radius:999px;padding:12px 18px;font-size:16px;min-height:54px}
+.cia-form input::placeholder{color:#93a7cf}
+.cia-form input:focus{outline:none;border-color:#ffd60a;box-shadow:0 0 0 4px rgba(255,214,10,.25)}
+.cia-enviar{flex:none;width:54px;height:54px;border-radius:50%;border:2px solid #fff3c4;background:linear-gradient(140deg,#ffe45c,#f5a400);color:#3a2400;display:grid;place-items:center;cursor:pointer}
+.cia-enviar:hover{filter:brightness(1.08)}
+.cia-enviar:focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+/* marketplace da prévia */
+.mkt-produtos{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (max-width:700px){ .mkt-produtos{grid-template-columns:1fr} }
+.mkt-produto{display:flex;flex-direction:column;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,214,10,.3);border-radius:18px;padding:14px}
+.mkt-produto h3{margin:0 0 3px;font-size:1.05rem;color:#fff}
+.mkt-produto .loja{font-size:.84rem;color:#c9d6f2;font-weight:700;margin:0 0 6px}
+.mkt-produto .desc{font-size:.9rem;color:#dbe6ff;margin:0 0 10px;flex:1}
+.mkt-preco{font-family:"Bricolage Grotesque","Public Sans",sans-serif;font-size:1.35rem;color:#ffd60a}
+.mkt-linha{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}
+.mkt-qtd{display:inline-flex;align-items:center;gap:4px}
+.mkt-qtd button{width:40px;height:40px;border-radius:50%;border:2px solid rgba(255,214,10,.55);background:rgba(255,255,255,.07);color:#ffd60a;font-size:1.1rem;font-weight:800;cursor:pointer;display:grid;place-items:center}
+.mkt-qtd b{min-width:28px;text-align:center;font-size:1.05rem}
+.mkt-carrinho-bar{display:flex;align-items:center;gap:12px}
+.mkt-carrinho-bar .resumo{flex:1;min-width:0;font-weight:800;color:#ffe9a8;line-height:1.3}
+.mkt-carrinho-bar .resumo small{display:block;color:#c9d6f2;font-weight:600}
+.mkt-opcoes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.mkt-opcao{display:flex;gap:9px;align-items:flex-start;border:2px solid rgba(255,214,10,.4);border-radius:15px;padding:12px;cursor:pointer;background:rgba(255,255,255,.05);font-weight:700;color:#fff7e0}
+.mkt-opcao input{width:20px;height:20px;accent-color:#f5a400;flex:none;margin-top:2px}
+.mkt-opcao small{display:block;color:#c9d6f2;font-weight:600}
+.mkt-opcao:has(input:checked){border-color:#ffd60a;background:rgba(255,214,10,.13)}
+/* chat aberto na própria página, logo depois da capa */
+.chat-inline{margin:4px 0 14px;background:rgba(3,10,30,.55);border:2px solid rgba(255,214,10,.5);border-radius:20px;padding:14px}
+.chat-inline .cia-msgs{max-height:520px;overflow-y:auto;padding-right:2px}
+.chat-inline .cia-chips{margin-top:12px}
+.hero-chat-btn{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;border:2.5px solid #fff3c4;border-radius:18px;padding:15px 18px;background:linear-gradient(130deg,#ffe45c,#ffd60a 45%,#f5a400 85%);color:#3a2400;cursor:pointer;text-align:left;box-shadow:0 14px 32px rgba(90,55,0,.45)}
+.hero-chat-btn b{font-family:"Bricolage Grotesque","Public Sans",sans-serif;font-size:1.18rem;display:block;line-height:1.15}
+.hero-chat-btn small{font-weight:700;color:#5c3d00;font-size:.88rem}
+.hero-chat-btn .hc-ic{flex:none;width:46px;height:46px;border-radius:50%;background:#071224;color:#ffd60a;display:grid;place-items:center;font-size:1.35rem}
+.hero-chat-btn .hc-seta{margin-left:auto;font-size:1.4rem;font-weight:900}
+.conecta-fab{transition:filter .15s,transform .15s,opacity .25s}
+.conecta-fab.oculto{opacity:0;pointer-events:none;transform:translateY(14px)}
+@media print{ .novidades,.conecta-fab,.pv-overlay,.hero-chat-btn{display:none!important} }
+html[data-hatch-target="tv"] .conecta-fab{display:none}
+
 </style>
 </head>
 <body>
@@ -2048,6 +2200,9 @@ form.oferta select:focus{outline:3px solid rgba(245,164,0,.6);border-color:var(-
     <p class="sub">Toque numa parte do portal e vai direto pra ela.</p>
     <ul class="menu-lista">
       <li><a class="menu-item" style="--i:0;--c:#0b7a5c" href="#inicio"><span class="mi-ic" aria-hidden="true">🏠</span><span class="mi-txt"><b>Início</b><span>a capa do portal</span></span><span class="mi-seta" aria-hidden="true">→</span></a></li>
+      <li><button type="button" class="menu-item pv-menu-item" style="--i:1;--c:#f5a400" data-pv-open="chat"><span class="mi-ic" aria-hidden="true">✦</span><span class="mi-txt"><b>Conecta IA</b><span>pergunte e ache a empresa certa</span></span><span class="mi-seta" aria-hidden="true">→</span></button></li>
+      <li><button type="button" class="menu-item pv-menu-item" style="--i:2;--c:#12b76a" data-pv-open="marketplace"><span class="mi-ic" aria-hidden="true">🛒</span><span class="mi-txt"><b>Marketplace</b><span>produtos das lojas, pedido no WhatsApp</span></span><span class="mi-seta" aria-hidden="true">→</span></button></li>
+      <li><button type="button" class="menu-item pv-menu-item" style="--i:3;--c:#7c3aed" data-pv-open="empresario"><span class="mi-ic" aria-hidden="true">🏪</span><span class="mi-txt"><b>Área do empresário</b><span>seu cadastro, produtos e ofertas</span></span><span class="mi-seta" aria-hidden="true">→</span></button></li>
       <li><a class="menu-item" style="--i:1;--c:#b8860b" href="#stories"><span class="mi-ic" aria-hidden="true">📸</span><span class="mi-txt"><b>Stories das empresas</b><span>somem em 48h</span></span><span class="mi-seta" aria-hidden="true">→</span></a></li>
       <li><a class="menu-item" style="--i:2;--c:#e08a00" href="#destaques"><span class="mi-ic" aria-hidden="true">★</span><span class="mi-txt"><b>Destaques da cidade</b><span>quem tá em destaque</span></span><span class="mi-seta" aria-hidden="true">→</span></a></li>
       <li><a class="menu-item" style="--i:3;--c:#db2777" href="#shows"><span class="mi-ic" aria-hidden="true">🎉</span><span class="mi-txt"><b>Agenda ITZ</b><span>shows, festas e eventos</span></span><span class="mi-seta" aria-hidden="true">→</span></a></li>
@@ -2095,6 +2250,11 @@ form.oferta select:focus{outline:3px solid rgba(245,164,0,.6);border-color:var(-
             <span class="atalho-nome">Adicionar aplicativo</span>
           </button>
         </div>
+        <button type="button" class="hero-chat-btn" data-pv-open="chat" aria-label="Abrir o chat Conecta IA: pergunte e encontre empresas de Imperatriz">
+          <span class="hc-ic" aria-hidden="true">💬</span>
+          <span><b>Conecta IA — converse com o portal</b><small>Pergunte do seu jeito: “borracharia aberta agora”</small></span>
+          <span class="hc-seta" aria-hidden="true">→</span>
+        </button>
         <p class="install-hero-note" id="installHeroNote" role="status" hidden></p>
         <a class="perto-hero-btn emergencia-hero-btn" id="emergenciaHeroBtn" href="#telefones" aria-label="Emergência: abrir os telefones úteis — Polícia 190, SAMU 192, Bombeiros 193 — e ligar com um toque">
           <span class="perto-hero-ic" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></span>
@@ -2113,6 +2273,42 @@ form.oferta select:focus{outline:3px solid rgba(245,164,0,.6);border-color:var(-
 
 
 <main class="wrap">
+
+<section class="novidades" id="conecta-ia" aria-label="Conecta IA: chat do Imperatriz Conecta">
+  <div class="nov-top">
+    <h2>💬 Conecta IA — o chat do portal</h2>
+    <span class="nov-selo">Prévia em teste</span>
+  </div>
+  <p>Converse com o portal aqui mesmo: escreva o que você procura em Imperatriz e eu respondo só com empresas reais do guia, com botão de WhatsApp.</p>
+  <div class="chat-inline">
+    <div class="cia-msgs" id="ciaMsgsInline" aria-live="polite"></div>
+    <div class="cia-chips" id="ciaChipsInline" aria-label="Sugestões rápidas"></div>
+    <form class="cia-form" id="ciaFormInline">
+      <label class="sr-only" for="ciaInputInline" hidden>O que você procura em Imperatriz?</label>
+      <input type="text" id="ciaInputInline" placeholder="Ex.: preciso de uma farmácia aberta agora" autocomplete="off" enterkeyhint="send" maxlength="160">
+      <button type="submit" class="cia-enviar" aria-label="Enviar pergunta ao Conecta IA">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
+      </button>
+    </form>
+  </div>
+  <div class="nov-btns">
+    <button type="button" class="nov-btn destaque" data-pv-open="chat" aria-label="Abrir o chat Conecta IA em tela cheia">
+      <span class="nov-ic" aria-hidden="true">💬</span>
+      <span class="nov-txt"><b>Conecta IA — abrir o chat</b><span>Pergunte do seu jeito e ache a empresa certa</span></span>
+      <span class="nov-seta" aria-hidden="true">→</span>
+    </button>
+    <button type="button" class="nov-btn mercado" data-pv-open="marketplace" aria-label="Abrir o Marketplace do Imperatriz Conecta">
+      <span class="nov-ic" aria-hidden="true">🛒</span>
+      <span class="nov-txt"><b>Marketplace</b><span>Produtos das lojas, pedido pelo WhatsApp</span></span>
+      <span class="nov-seta" aria-hidden="true">→</span>
+    </button>
+    <button type="button" class="nov-btn empresa" data-pv-open="empresario" aria-label="Abrir a área do empresário">
+      <span class="nov-ic" aria-hidden="true">🏪</span>
+      <span class="nov-txt"><b>Área do empresário</b><span>Seu cadastro, produtos, ofertas e números</span></span>
+      <span class="nov-seta" aria-hidden="true">→</span>
+    </button>
+  </div>
+</section>
 
 <section id="stories" aria-label="Stories das empresas de Imperatriz">
   <div class="stories-head">
@@ -2743,6 +2939,66 @@ form.oferta select:focus{outline:3px solid rgba(245,164,0,.6);border-color:var(-
     <a href="https://revendas.ultragaz.com.br/revenda-ultragaz-uniao-imperatriz-ma" target="_blank" rel="noopener">Revendas Ultragaz (gás de cozinha)</a>
   </div>
 </div></footer>
+
+<button type="button" class="conecta-fab" id="conectaFab" data-pv-open="chat" aria-label="Abrir o Conecta IA: pergunte e encontre empresas de Imperatriz">
+  <span class="fab-ic" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.1 6.2L20 10l-5.9 1.8L12 18l-2.1-6.2L4 10l5.9-1.8L12 2zM19 15l.9 2.6L22.5 18.5l-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9L19 15zM5 15l.7 2L7.7 17.7 5.7 18.4 5 20.4l-.7-2-2-.7 2-.7L5 15z"/></svg></span>
+  <span>💬 Chat Conecta IA<small>pergunte e ache a empresa</small></span>
+</button>
+
+<div class="pv-overlay" id="pvChat" hidden role="dialog" aria-modal="true" aria-label="Conecta IA — converse e encontre empresas de Imperatriz">
+  <div class="pv-panel estreito">
+    <div class="pv-head">
+      <span class="pv-avatar" aria-hidden="true">✦</span>
+      <div class="pv-head-txt">
+        <b>Conecta IA <span class="pv-selo">Prévia</span></b>
+        <span>Pergunte do seu jeito — respondo só com empresas reais do guia</span>
+      </div>
+      <button type="button" class="pv-fechar" data-pv-fechar aria-label="Fechar o Conecta IA">✕</button>
+    </div>
+    <div class="pv-corpo" id="ciaCorpo">
+      <div class="cia-msgs" id="ciaMsgs" aria-live="polite"></div>
+    </div>
+    <div class="pv-rodape">
+      <div class="cia-chips" id="ciaChips" aria-label="Sugestões rápidas"></div>
+      <form class="cia-form" id="ciaForm">
+        <label class="sr-only" for="ciaInput" hidden>O que você procura em Imperatriz?</label>
+        <input type="text" id="ciaInput" placeholder="Ex.: preciso de uma farmácia aberta agora" autocomplete="off" enterkeyhint="send" maxlength="160">
+        <button type="submit" class="cia-enviar" aria-label="Enviar pergunta">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="pv-overlay" id="pvEmpresario" hidden role="dialog" aria-modal="true" aria-label="Área do empresário do Imperatriz Conecta">
+  <div class="pv-panel">
+    <div class="pv-head">
+      <span class="pv-avatar" aria-hidden="true">🏪</span>
+      <div class="pv-head-txt">
+        <b>Área do empresário <span class="pv-selo">Prévia</span></b>
+        <span id="empSubtitulo">Sua empresa administrada por você, dentro do portal</span>
+      </div>
+      <button type="button" class="pv-fechar" data-pv-fechar aria-label="Fechar a área do empresário">✕</button>
+    </div>
+    <div class="pv-corpo" id="empCorpo"></div>
+  </div>
+</div>
+
+<div class="pv-overlay" id="pvMarketplace" hidden role="dialog" aria-modal="true" aria-label="Marketplace do Imperatriz Conecta">
+  <div class="pv-panel">
+    <div class="pv-head">
+      <span class="pv-avatar" aria-hidden="true">🛒</span>
+      <div class="pv-head-txt">
+        <b>Marketplace <span class="pv-selo">Prévia</span></b>
+        <span>Compre das lojas de Imperatriz sem sair do portal</span>
+      </div>
+      <button type="button" class="pv-fechar" data-pv-fechar aria-label="Fechar o marketplace">✕</button>
+    </div>
+    <div class="pv-corpo" id="mktCorpo"></div>
+    <div class="pv-rodape" id="mktRodape"></div>
+  </div>
+</div>
 
 <button type="button" class="voltar-inicio" id="voltarInicio" aria-label="Voltar pro início da página" aria-hidden="true" tabindex="-1">
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
@@ -7848,6 +8104,653 @@ window.__corridaSuave=criarCorridaSuave;
   var trocar=document.getElementById("radioSwitch");
   if(trocar)trocar.addEventListener("click",function(){fechar(false);});
   window.__fecharMenuPortal=function(){fechar(true);};
+})();
+</script>
+<script>
+/* ===== Prévia das novidades do Imperatriz Conecta =====
+   Conecta IA: busca inteligente gratuita, no próprio portal, sem
+   serviço de IA pago e sem chave de API. Ela entende a frase da
+   pessoa (sinônimos, bairro e "aberto agora" pelo horário da ficha)
+   e só recomenda empresa que já está no guia ou no cadastro da
+   comunidade — nunca inventa empresa, telefone ou Instagram.
+   Área do empresário e Marketplace: telas navegáveis em modelo.
+   O login protegido e o pagamento dentro do portal dependem da
+   autenticação/permissões no servidor (fase de segurança), então
+   aqui nada finge proteger dado real, nenhum número é inventado e
+   o pedido fecha no WhatsApp da própria loja. Produtos e ofertas
+   criados nesta prévia vivem só nesta sessão, no aparelho. */
+(function(){
+"use strict";
+if(typeof LISTA==="undefined"||typeof CATS==="undefined")return;
+function $(id){return document.getElementById(id);}
+function dinheiro(v){return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});}
+function parsePreco(s){
+  s=String(s||"").replace(/[^\d.,]/g,"");
+  if(s.indexOf(",")>-1)s=s.replace(/\./g,"").replace(",",".");
+  var v=parseFloat(s);
+  return isNaN(v)||v<=0?null:Math.round(v*100)/100;
+}
+var produtosPrev=[], ofertasPrev=[], carrinho={}, seqProduto=0;
+var empRef=null, empAtual=null, empTab="cadastro", empAviso="";
+var mktView="catalogo", mktBusca="", ultimoFoco=null, chatIniciado=false;
+var overlays={chat:$("pvChat"),empresario:$("pvEmpresario"),marketplace:$("pvMarketplace")};
+function fecharPrevia(){
+  Object.keys(overlays).forEach(function(k){if(overlays[k])overlays[k].hidden=true;});
+  document.body.classList.remove("pv-aberto");
+  if(ultimoFoco&&ultimoFoco.focus)ultimoFoco.focus();
+}
+function abrirPrevia(nome,origem){
+  var alvo=overlays[nome]; if(!alvo)return;
+  if(window.__fecharMenuPortal)try{window.__fecharMenuPortal();}catch(e){}
+  Object.keys(overlays).forEach(function(k){if(overlays[k])overlays[k].hidden=overlays[k]!==alvo;});
+  ultimoFoco=origem||document.activeElement;
+  alvo.hidden=false;
+  document.body.classList.add("pv-aberto");
+  if(nome==="chat"){iniciarChat();var inp=$("ciaInput");if(inp)setTimeout(function(){inp.focus();},60);}
+  if(nome==="empresario")renderEmpresario();
+  if(nome==="marketplace")renderMarketplace();
+}
+document.addEventListener("click",function(ev){
+  var abre=ev.target.closest?ev.target.closest("[data-pv-open]"):null;
+  if(abre){abrirPrevia(abre.getAttribute("data-pv-open"),abre);return;}
+  var fecha=ev.target.closest?ev.target.closest("[data-pv-fechar]"):null;
+  if(fecha){fecharPrevia();return;}
+  if(ev.target.classList&&ev.target.classList.contains("pv-overlay"))fecharPrevia();
+});
+document.addEventListener("keydown",function(ev){
+  if(ev.key!=="Escape")return;
+  var aberto=Object.keys(overlays).some(function(k){return overlays[k]&&!overlays[k].hidden;});
+  if(aberto)fecharPrevia();
+});
+
+/* ---------- Conecta IA: entendimento da frase ---------- */
+var REGRAS=[
+ {termos:["farmacia","drogaria","remedio","remedios"],farmacia:true,rotulo:"farmácias"},
+ {termos:["pizza","pizzaria"],palavras:["pizza","pizzaria"],rotulo:"pizzarias e delivery de pizza"},
+ {termos:["hamburguer","hamburgueria","lanche","lanchonete","sanduiche"],palavras:["hamburguer","lanche","lanchonete"],cats:["restaurantes"],rotulo:"lanches e hambúrgueres"},
+ {termos:["espetinho","espetinhos","churrasquinho","jantinha","espeto"],cats:["espetinhos"],palavras:["espetinho","jantinha"],rotulo:"espetinhos e jantinha"},
+ {termos:["cortar o cabelo","corte de cabelo","cabelo","barbearia","barba","salao","beleza","manicure","unha","unhas","maquiagem","sobrancelha","cabeleireira","cabeleireiro"],cats:["saloes"],rotulo:"salões e barbearias"},
+ {termos:["borracharia","borracheiro","pneu furado","pneu","remendo"],cats:["borracharias"],rotulo:"borracharias"},
+ {termos:["oficina","mecanico","mecanica","freio","suspensao","carro quebrou","consertar o carro"],cats:["oficinas"],rotulo:"oficinas de carros"},
+ {termos:["oficina de moto","consertar a moto","moto quebrou","peca de moto"],cats:["motos"],rotulo:"oficinas de motos"},
+ {termos:["supermercado","atacarejo","mercado","feira do mes"],cats:["supermercados"],rotulo:"supermercados e atacarejos"},
+ {termos:["verdura","verduras","fruta","frutas","hortifruti","sacolao"],cats:["verduras"],rotulo:"verduras e hortifruti"},
+ {termos:["padaria","pao","bolo","confeitaria","cafe da manha"],cats:["padarias"],rotulo:"padarias e confeitarias"},
+ {termos:["gas de cozinha","botijao","gas"],cats:["gas"],rotulo:"gás de cozinha"},
+ {termos:["posto de gasolina","gasolina","combustivel","etanol","diesel","posto"],cats:["postos"],rotulo:"postos de combustível"},
+ {termos:["personal trainer","personal"],cats:["personal"],rotulo:"personal trainers"},
+ {termos:["academia","musculacao","treino","treinar","malhar"],cats:["academias","personal"],rotulo:"academias e treino"},
+ {termos:["dentista","dente","odontologia","aparelho nos dentes","implante"],cats:["odontologia"],rotulo:"clínicas odontológicas"},
+ {termos:["hospital","upa","posto de saude","clinica","medico","consulta"],cats:["saude"],rotulo:"saúde: hospitais, clínicas e postos"},
+ {termos:["roupa","roupas","calcado","calcados","tenis","vestido","loja de roupa"],cats:["lojas"],rotulo:"lojas de roupas e calçados"},
+ {termos:["moveis","movel","sofa","colchao","decoracao da casa"],cats:["moveis-decoracao"],rotulo:"móveis, lar e decoração"},
+ {termos:["joia","joias","alianca","relogio","ouro","prata"],cats:["joias"],rotulo:"joias e relógios"},
+ {termos:["pet shop","petshop","cachorro","gato","racao","banho e tosa","veterinario"],cats:["petshop"],rotulo:"pet shops"},
+ {termos:["bar","cerveja gelada","petisco","petiscaria","balada"],cats:["bares"],rotulo:"bares e petiscarias"},
+ {termos:["conveniencia","bebida gelada","gelo"],cats:["conveniencias"],rotulo:"conveniências e bebidas"},
+ {termos:["hotel","pousada","hospedagem","dormir","pernoite"],cats:["hoteis"],rotulo:"hotéis e pousadas"},
+ {termos:["aluguel","alugar casa","casa pra alugar","imobiliaria"],cats:["aluguel"],rotulo:"casas de aluguel e imobiliárias"},
+ {termos:["cinema","filme","filmes em cartaz"],cats:["cinema"],rotulo:"cinema"},
+ {termos:["cantor","cantora","banda","musico","artista","show ao vivo"],cats:["artistas"],rotulo:"artistas e cantores"},
+ {termos:["show","festa","evento","reveillon","agenda"],cats:["eventos","artistas"],rotulo:"shows, festas e eventos"},
+ {termos:["tatuagem","tattoo","piercing","tatuador"],cats:["tatuadores"],rotulo:"tatuadores e piercing"},
+ {termos:["lavanderia","lavar roupa","roupa limpa"],cats:["lavanderia"],rotulo:"lavanderias"},
+ {termos:["advogado","advogada","advocacia","juridico"],cats:["advocacia"],rotulo:"advocacia"},
+ {termos:["autoescola","auto escola","cnh","habilitacao","carteira de motorista"],cats:["autoescola"],rotulo:"autoescolas"},
+ {termos:["estacionamento","garagem","guardar o carro"],cats:["garagem"],rotulo:"garagens e estacionamentos"},
+ {termos:["otica","oculos","lente","armacao"],cats:["otica"],rotulo:"óticas"},
+ {termos:["decoracao de festa","balao","baloes","aniversario","pegue e monte"],cats:["decoracao-festa"],rotulo:"decoração de festa"},
+ {termos:["material de construcao","cimento","tijolo","tinta","ferragem","deposito de construcao"],cats:["material-construcao"],rotulo:"material de construção"},
+ {termos:["frete","carreto","mudanca","transporte particular"],cats:["frete-transporte"],rotulo:"frete e transporte particular"},
+ {termos:["gesseiro","gesso","forro de pvc","pvc"],cats:["gesseiro-pvc"],rotulo:"gesseiro e PVC"},
+ {termos:["insulfilm","pelicula","fume"],cats:["pelicula"],rotulo:"película automotiva"},
+ {termos:["som automotivo","alto falante","som pra carro"],cats:["som"],rotulo:"som automotivo"},
+ {termos:["tapecaria","banco de couro","capota"],cats:["tapecaria"],rotulo:"tapeçaria automotiva"},
+ {termos:["autopecas","peca de carro","acessorio de carro","acessorios automotivos"],cats:["acessorios"],rotulo:"acessórios e autopeças"},
+ {termos:["comprar carro","comprar um carro","seminovo","vendedor de veiculos","trocar de carro"],cats:["automoveis","vendedores-veiculos"],rotulo:"automóveis e seminovos"},
+ {termos:["banco","agencia bancaria","emprestimo"],cats:["bancos"],rotulo:"bancos"},
+ {termos:["delegacia","policia","boletim de ocorrencia"],cats:["delegacias"],rotulo:"delegacias e polícia"},
+ {termos:["eletricista","pedreiro","pintor","encanador","profissional autonomo"],cats:["profissionais"],rotulo:"profissionais autônomos"},
+ {termos:["restaurante","almoco","jantar","comer","fome","comida","delivery","entrega de comida"],cats:["restaurantes","espetinhos"],rotulo:"restaurantes e delivery"}
+];
+var PARADAS={preciso:1,quero:1,queria:1,procuro:1,procurando:1,busco:1,tem:1,onde:1,como:1,para:1,pra:1,uma:1,um:1,de:1,do:1,da:1,no:1,na:1,em:1,com:1,sem:1,que:1,me:1,meu:1,minha:1,agora:1,hoje:1,aqui:1,perto:1,aberto:1,aberta:1,abertos:1,abertas:1,imperatriz:1,cidade:1,bairro:1,algum:1,alguma:1,alguem:1,favor:1,voce:1,pode:1,consegue:1,achar:1,encontrar:1,indica:1,indicar:1,recomenda:1,melhor:1,bom:1,boa:1,barato:1,barata:1};
+function textoItem(x){
+  var c=catById[x.cat];
+  return norm(x.nome+" "+x.desc+" "+(x.tags||[]).join(" ")+" "+x.end+" "+(x.bairro||"")+" "+(c?c.nome+" "+c.curto:""));
+}
+function textoProprio(x){
+  return norm(x.nome+" "+x.desc+" "+(x.tags||[]).join(" "));
+}
+function detectarBairro(qn){
+  var nomes=Object.keys(BAIRROS_COORDS).sort(function(a,b){return b.length-a.length;});
+  for(var i=0;i<nomes.length;i++){
+    if((" "+qn+" ").indexOf(" "+nomes[i]+" ")>-1||(" "+qn+" ").indexOf(" "+nomes[i]+",")>-1)return nomes[i];
+  }
+  return "";
+}
+function nomeBairro(b){return b.replace(/\b\w/g,function(c){return c.toUpperCase();}).replace("Sao","São").replace("Jucara","Juçara").replace("Lobao","Lobão").replace("Vitoria","Vitória").replace("Redencao","Redenção");}
+function querAbertoAgora(qn){
+  return /\babert[oa]s?\b|\bagora\b|24\s*h|madrugada|nessa hora|neste momento/.test(qn);
+}
+function buscarEmpresas(pergunta){
+  var qn=norm(pergunta).replace(/[?!.,;:]/g," ").replace(/\s+/g," ").trim();
+  var bairro=detectarBairro(qn), aberto=querAbertoAgora(qn);
+  var regras=REGRAS.filter(function(r){
+    return r.termos.some(function(t){return (" "+qn+" ").indexOf(t)>-1;});
+  });
+  var cats={}, palavras=[], farmacia=false, rotulos=[];
+  regras.forEach(function(r){
+    (r.cats||[]).forEach(function(c){cats[c]=1;});
+    (r.palavras||[]).forEach(function(p){palavras.push(p);});
+    if(r.farmacia)farmacia=true;
+    rotulos.push(r.rotulo);
+  });
+  var temRegra=regras.length>0;
+  var tokens=qn.split(" ").filter(function(t){return t.length>=3&&!PARADAS[t]&&t!==bairro;});
+  var agora=agoraImperatriz();
+  var achados=[];
+  LISTA.forEach(function(x){
+    var txt=textoItem(x), pontos=0, entrou=false;
+    if(temRegra){
+      if(cats[x.cat]){entrou=true;pontos+=30;}
+      palavras.forEach(function(p){if(textoProprio(x).indexOf(p)>-1){entrou=true;pontos+=26;}});
+      if(farmacia&&typeof ehFarmacia==="function"&&ehFarmacia(x)){entrou=true;pontos+=30;}
+      if(!entrou)return;
+    }
+    tokens.forEach(function(t){
+      if(norm(x.nome).indexOf(t)>-1)pontos+=9;
+      else if((x.tags||[]).some(function(g){return norm(g).indexOf(t)>-1;}))pontos+=7;
+      else if(txt.indexOf(t)>-1)pontos+=4;
+    });
+    if(!temRegra&&pontos<4)return;
+    if(temRegra&&tokens.length&&pontos<30&&!palavras.length&&!farmacia)return;
+    var estado=x.hora?estadoHorario(x.hora,agora):null;
+    if(estado&&estado.aberto)pontos+=6;
+    if(x.fone&&x.fone.replace(/^55/,"").length===11)pontos+=4;
+    if(x.comunidade)pontos+=2;
+    if(typeof notaEmpresa==="function"){var n=notaEmpresa(x);if(n)pontos+=Math.min(5,n.media);}
+    if(/delivery|entrega/.test(qn)&&/delivery|entrega/.test(txt))pontos+=5;
+    achados.push({x:x,estado:estado,pontos:pontos,bairro:bairroDoItem(x)});
+  });
+  achados.sort(function(a,b){return b.pontos-a.pontos||a.x.nome.localeCompare(b.x.nome,"pt-BR");});
+  var total=achados.length, notaBairro="", notaAberto="";
+  if(bairro&&achados.length){
+    var noBairro=achados.filter(function(a){return norm(a.bairro)===bairro;});
+    if(noBairro.length){achados=noBairro;total=achados.length;}
+    else notaBairro="Não achei "+(rotulos[0]||"essa opção")+" no bairro "+nomeBairro(bairro)+" no guia, mas tem estas em outros bairros:";
+  }
+  if(aberto&&achados.length){
+    var abertos=achados.filter(function(a){return a.estado&&a.estado.aberto;});
+    if(abertos.length){achados=abertos;total=achados.length;}
+    else{
+      var proximos=achados.filter(function(a){return a.estado&&!a.estado.aberto;})
+        .sort(function(a,b){return (a.estado.abreEm==null?99999:a.estado.abreEm)-(b.estado.abreEm==null?99999:b.estado.abreEm);});
+      if(proximos.length){achados=proximos;total=achados.length;notaAberto="Agora, pelo horário das fichas, nenhuma está aberta. Estas são as próximas a abrir:";}
+      else notaAberto="Não consegui confirmar quem está aberto agora pelo horário das fichas — confirma no WhatsApp antes de sair. As opções do guia são estas:";
+    }
+  }
+  var catGuia=Object.keys(cats).length===1?Object.keys(cats)[0]:"";
+  return {itens:achados.slice(0,4),total:total,rotulo:rotulos[0]||"",bairro:bairro,aberto:aberto,
+    notaBairro:notaBairro,notaAberto:notaAberto,catGuia:catGuia,termoGuia:palavras[0]||tokens[0]||""};
+}
+function cardEmpresa(x,estado){
+  var c=catById[x.cat]||{curto:"Guia",nome:"Guia"};
+  var bairro=bairroDoItem(x);
+  var selos='<span class="pv-badge">'+esc(c.curto||c.nome)+'</span>'
+    +(estado?'<span class="pv-badge '+(estado.aberto?"aberto":"fechado")+'">'+esc(estado.texto)+'</span>':"")
+    +(bairro?'<span class="pv-badge">📍 '+esc(bairro)+'</span>':"")
+    +(x.comunidade?'<span class="pv-badge">Cadastro da comunidade</span>':"");
+  var movel=x.fone&&x.fone.replace(/^55/,"").length===11;
+  var contato=!x.fone?"":movel
+    ?'<a class="pv-btn verde" target="_blank" rel="noopener" href="https://wa.me/'+x.fone+'?text='+encodeURIComponent("Olá! Vim pelo Imperatriz Conecta e quero mais informações.")+'">💬 WhatsApp '+esc(foneFmt(x.fone))+'</a>'
+    :'<a class="pv-btn verde" href="tel:+'+x.fone+'">☎ Ligar '+esc(foneFmt(x.fone))+'</a>';
+  var mapa='<a class="pv-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.nome+" "+x.end+" Imperatriz MA")+'">Como chegar →</a>';
+  var insta=x.insta?'<a class="pv-btn" target="_blank" rel="noopener" href="https://www.instagram.com/'+encodeURIComponent(x.insta)+'/" aria-label="Instagram de '+esc(x.nome)+'">@'+esc(x.insta)+'</a>':"";
+  return '<article class="pv-card"><div class="pv-selos">'+selos+'</div><h3>'+esc(x.nome)+'</h3>'
+    +(x.desc?'<p>'+esc(x.desc)+'</p>':"")
+    +'<div class="pv-meta">'+(x.end?"📍 "+esc(x.end):"")+(x.hora?'<br>🕐 '+esc(x.hora):"")+'</div>'
+    +'<div class="pv-acoes">'+contato+mapa+insta+'</div></article>';
+}
+var SUGESTOES=["Farmácia aberta agora","Pizza e delivery","Borracharia aberta agora","Salão de beleza"];
+function iniciarChat(){
+  if(chatIniciado)return; chatIniciado=true;
+  $("ciaChips").innerHTML=SUGESTOES.map(function(s){
+    return '<button type="button" class="pv-chip" data-cia-sugestao="'+esc(s)+'">'+esc(s)+'</button>';
+  }).join("");
+  msgIA('<p>Oi! Eu sou o <b>Conecta IA</b> ✦ Me conta o que você procura em Imperatriz — do seu jeito mesmo, tipo <i>“preciso de uma borracharia aberta agora”</i> ou <i>“onde tem pizza no Centro?”</i></p>'
+    +'<p>Eu pesquiso no guia e nos cadastros do portal e só recomendo empresa de verdade, com botão pra chamar no WhatsApp.</p>');
+}
+function rolarChat(){var c=$("ciaCorpo");if(c)c.scrollTop=c.scrollHeight;}
+function msgEu(texto){
+  var d=document.createElement("div");d.className="cia-msg eu";d.textContent=texto;
+  $("ciaMsgs").appendChild(d);rolarChat();
+}
+function msgIA(html){
+  var d=document.createElement("div");d.className="cia-msg ia";d.innerHTML=html;
+  $("ciaMsgs").appendChild(d);rolarChat();return d;
+}
+function responderChat(pergunta){
+  var qn=norm(pergunta);
+  if(/\b(emergencia|ambulancia|bombeiro|samu|policia agora|socorro medico)\b/.test(qn)&&!/borracharia|pneu/.test(qn)){
+    return '<p>Se for emergência, liga agora: <b>Polícia 190</b> · <b>SAMU 192</b> · <b>Bombeiros 193</b>.</p>'
+      +'<p>Quer que eu ache uma farmácia ou um hospital aberto agora também?</p>'
+      +'<div class="pv-acoes"><button type="button" class="pv-btn ouro" data-cia-sugestao="Farmácia aberta agora">Farmácia aberta agora</button></div>';
+  }
+  if(/\b(emprego|empregos|vaga|vagas|trabalho|curriculo|contratando)\b/.test(qn)){
+    return '<p>Tem vaga aberta na cidade na seção <b>Empregos e vagas</b> do portal — as empresas anunciam e você chama direto no WhatsApp de quem contratou o anúncio.</p>'
+      +'<div class="pv-acoes"><button type="button" class="pv-btn ouro" data-cia-ir="#empregos">Ver empregos e vagas →</button></div>';
+  }
+  if(/\b(cadastrar minha empresa|cadastro gratis|anunciar|destaque|area do empresario|meu cadastro|minha empresa)\b/.test(qn)){
+    return '<p>Empresa no guia é <b>grátis e aparece na hora</b>: é só preencher o cadastro aqui no portal. Pra aparecer nos <b>Destaques da cidade</b>, chama a gente no WhatsApp <b>(99) 98406-9677</b>.</p>'
+      +'<div class="pv-acoes"><button type="button" class="pv-btn ouro" data-cia-ir="#anuncie">Cadastrar minha empresa grátis</button>'
+      +'<button type="button" class="pv-btn" data-pv-open="empresario">Conhecer a área do empresário</button></div>';
+  }
+  if(/\b(marketplace|comprar produto|loja online|carrinho)\b/.test(qn)){
+    return '<p>O <b>Marketplace</b> do Imperatriz Conecta está chegando: catálogo das lojas da cidade, carrinho e pedido fechando no WhatsApp da loja. Quer dar uma olhada na prévia?</p>'
+      +'<div class="pv-acoes"><button type="button" class="pv-btn ouro" data-pv-open="marketplace">Abrir o marketplace</button></div>';
+  }
+  if(/^(oi|ola|opa|bom dia|boa tarde|boa noite|e ai|fala)\b/.test(qn)&&qn.length<28){
+    return '<p>Oi! 👋 Me diz o que você precisa em Imperatriz que eu acho pra você: farmácia, pizza, borracharia, salão, oficina… Pode falar do seu jeito.</p>';
+  }
+  if(/\b(obrigado|obrigada|valeu|brigado)\b/.test(qn)&&qn.length<32){
+    return '<p>Por nada! 😊 Precisando de qualquer coisa na cidade, é só me chamar aqui.</p>';
+  }
+  var r=buscarEmpresas(pergunta);
+  if(!r.itens.length){
+    return '<p>Poxa, não achei isso no guia ainda — e eu só recomendo empresa que está cadastrada de verdade, sem inventar. 🙏</p>'
+      +'<p>Tenta de outro jeito, ou toca numa destas opções:</p>'
+      +'<div class="cia-chips">'+["Farmácia aberta agora","Restaurante e delivery","Salão de beleza","Oficina de carros"].map(function(s){
+        return '<button type="button" class="pv-chip" data-cia-sugestao="'+esc(s)+'">'+esc(s)+'</button>';}).join("")+'</div>'
+      +'<p>Conhece uma loja boa que falta aqui? <button type="button" class="pv-chip" data-cia-ir="#anuncie">Indica ou cadastra grátis</button></p>';
+  }
+  var intro;
+  if(r.notaBairro)intro=r.notaBairro;
+  else if(r.notaAberto)intro=r.notaAberto;
+  else{
+    var onde=r.bairro?" no bairro "+nomeBairro(r.bairro):"";
+    var quando=r.aberto?" abertas agora":"";
+    intro="Achei "+r.total+(r.total===1?" opção":" opções")+(r.rotulo?" de "+r.rotulo:"")+onde+quando+" pra você 👇"
+      +(r.total>r.itens.length?" Mostro as "+r.itens.length+" primeiras:":"");
+  }
+  var html='<p>'+esc(intro)+'</p>'+r.itens.map(function(a){return cardEmpresa(a.x,a.estado);}).join("");
+  if(r.total>r.itens.length||r.catGuia){
+    html+='<div class="pv-acoes"><button type="button" class="pv-btn ouro" data-cia-guia data-cat="'+esc(r.catGuia)+'" data-termo="'+esc(r.termoGuia)+'">Ver todas no guia →</button></div>';
+  }
+  html+='<p style="font-size:.86rem;color:#c9d6f2">Horário pode mudar em feriado — confirma no WhatsApp antes de sair de casa, tá?</p>';
+  return html;
+}
+function enviarChat(pergunta){
+  pergunta=String(pergunta||"").trim(); if(!pergunta)return;
+  msgEu(pergunta);
+  var digitando=msgIA('<span class="cia-digitando" aria-label="Conecta IA pesquisando no guia"><i></i><i></i><i></i></span>');
+  setTimeout(function(){
+    digitando.innerHTML=responderChat(pergunta);
+    rolarChat();
+  },520);
+}
+$("ciaForm").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var inp=$("ciaInput"); enviarChat(inp.value); inp.value="";
+});
+$("pvChat").addEventListener("click",function(ev){
+  var sug=ev.target.closest?ev.target.closest("[data-cia-sugestao]"):null;
+  if(sug){enviarChat(sug.getAttribute("data-cia-sugestao"));return;}
+  var ir=ev.target.closest?ev.target.closest("[data-cia-ir]"):null;
+  if(ir){
+    var destino=ir.getAttribute("data-cia-ir"); fecharPrevia();
+    var el=document.querySelector(destino);
+    if(el)setTimeout(function(){el.scrollIntoView({behavior:"smooth"});},60);
+    return;
+  }
+  var guia=ev.target.closest?ev.target.closest("[data-cia-guia]"):null;
+  if(guia){
+    var cat=guia.getAttribute("data-cat"), termo=guia.getAttribute("data-termo");
+    fecharPrevia();
+    setTimeout(function(){
+      if(cat&&typeof setFiltro==="function")setFiltro(cat,true);
+      else if(typeof busca==="function"){busca(termo||"");var g=$("guia");if(g)g.scrollIntoView({behavior:"smooth"});}
+    },60);
+  }
+});
+
+/* chat aberto na página (mesma inteligência da tela cheia) */
+(function(){
+  var msgs=$("ciaMsgsInline"); if(!msgs)return;
+  function rolar(){msgs.scrollTop=msgs.scrollHeight;}
+  function eu(t){var d=document.createElement("div");d.className="cia-msg eu";d.textContent=t;msgs.appendChild(d);rolar();}
+  function ia(html){var d=document.createElement("div");d.className="cia-msg ia";d.innerHTML=html;msgs.appendChild(d);rolar();return d;}
+  function enviar(pergunta){
+    pergunta=String(pergunta||"").trim(); if(!pergunta)return;
+    eu(pergunta);
+    var digitando=ia('<span class="cia-digitando" aria-label="Conecta IA pesquisando no guia"><i></i><i></i><i></i></span>');
+    setTimeout(function(){digitando.innerHTML=responderChat(pergunta);rolar();},520);
+  }
+  var fab=$("conectaFab"), heroBtn=document.querySelector(".hero-chat-btn");
+  if(fab&&heroBtn&&"IntersectionObserver" in window){
+    new IntersectionObserver(function(es){fab.classList.toggle("oculto",es[0].isIntersecting);},{threshold:.35}).observe(heroBtn);
+  }
+  $("ciaChipsInline").innerHTML=SUGESTOES.map(function(s){
+    return '<button type="button" class="pv-chip" data-cia-sugestao-inline="'+esc(s)+'">'+esc(s)+'</button>';
+  }).join("");
+  ia('<p>Oi! Eu sou o <b>Conecta IA</b> ✦ Me conta o que você procura em Imperatriz — do seu jeito mesmo, tipo <i>“preciso de uma borracharia aberta agora”</i> ou <i>“onde tem pizza no Centro?”</i></p>');
+  $("ciaFormInline").addEventListener("submit",function(ev){
+    ev.preventDefault(); var inp=$("ciaInputInline"); enviar(inp.value); inp.value="";
+  });
+  document.querySelector(".chat-inline").addEventListener("click",function(ev){
+    var sug=ev.target.closest?ev.target.closest("[data-cia-sugestao-inline],[data-cia-sugestao]"):null;
+    if(sug){enviar(sug.getAttribute("data-cia-sugestao-inline")||sug.getAttribute("data-cia-sugestao"));return;}
+    var ir=ev.target.closest?ev.target.closest("[data-cia-ir]"):null;
+    if(ir){var el=document.querySelector(ir.getAttribute("data-cia-ir"));if(el)el.scrollIntoView({behavior:"smooth"});return;}
+    var guia=ev.target.closest?ev.target.closest("[data-cia-guia]"):null;
+    if(guia){
+      var cat=guia.getAttribute("data-cat"),termo=guia.getAttribute("data-termo");
+      if(cat&&typeof setFiltro==="function")setFiltro(cat,true);
+      else if(typeof busca==="function"){busca(termo||"");var g=$("guia");if(g)g.scrollIntoView({behavior:"smooth"});}
+    }
+  });
+})();
+
+/* ---------- Área do empresário (prévia navegável) ---------- */
+function empresasOrdenadas(){
+  var cad=LISTA.filter(function(x){return x.comunidade;});
+  var resto=LISTA.filter(function(x){return !x.comunidade;})
+    .sort(function(a,b){return a.nome.localeCompare(b.nome,"pt-BR");});
+  return {cad:cad,resto:resto};
+}
+function renderEmpresario(){
+  var corpo=$("empCorpo");
+  if(!empAtual){
+    $("empSubtitulo").textContent="Sua empresa administrada por você, dentro do portal";
+    var listas=empresasOrdenadas();
+    function opcoes(arr){return arr.map(function(x){
+      var c=catById[x.cat];
+      return '<option value="'+esc(x.nome)+'">'+esc(x.nome)+(c?" — "+esc(c.curto||c.nome):"")+'</option>';
+    }).join("");}
+    corpo.innerHTML=
+      '<p class="pv-aviso"><b>Prévia em modelo.</b> O login protegido de verdade — cada empresário vendo e editando só a própria empresa — entra junto com a autenticação e as permissões no servidor, que ainda estão em construção. Por isso esta tela <b>não guarda senha nem protege dado real</b>: ela mostra como o painel vai funcionar, usando as empresas reais do guia.</p>'
+      +'<form id="empLoginForm">'
+      +'<label class="pv-campo"><span>E-mail da empresa</span><input type="email" id="empEmail" placeholder="suaempresa@email.com" autocomplete="email"></label>'
+      +'<label class="pv-campo"><span>Senha</span><input type="password" id="empSenha" placeholder="Sua senha" autocomplete="current-password"></label>'
+      +'<button type="submit" class="pv-btn ouro bloco">Entrar</button>'
+      +'<p id="empLoginAviso" class="pv-meta" style="margin:10px 0 0" role="status"></p>'
+      +'</form>'
+      +'<hr style="border:0;border-top:1.5px solid rgba(255,214,10,.3);margin:20px 0">'
+      +'<label class="pv-campo"><span>Pra conhecer o painel nesta prévia, escolha uma empresa do guia</span>'
+      +'<select id="empEscolha"><option value="">Escolha a empresa…</option>'
+      +(listas.cad.length?'<optgroup label="Empresas cadastradas no portal">'+opcoes(listas.cad)+'</optgroup>':"")
+      +'<optgroup label="Empresas do guia">'+opcoes(listas.resto)+'</optgroup></select></label>'
+      +'<button type="button" class="pv-btn bloco" id="empEntrarPrevia">Ver o painel desta empresa (prévia)</button>'
+      +'<p class="pv-meta" style="margin:14px 0 0">Ainda não tem empresa no portal? O cadastro no guia é grátis e aparece na hora.</p>'
+      +'<div class="pv-acoes"><button type="button" class="pv-btn" data-emp-ir="#anuncie">Cadastrar minha empresa grátis</button></div>'
+      +'<p class="pv-meta" style="margin:18px 0 0;font-size:.8rem">É o dono do portal? O controle completo — anunciantes, pagamentos e relatórios — fica no <b>Painel Administrativo privado</b>, fora do portal público.</p>';
+    return;
+  }
+  var x=empAtual, c=catById[x.cat]||{curto:"Guia"};
+  $("empSubtitulo").textContent=x.nome+" — painel da sua empresa (prévia)";
+  var tabs=[["cadastro","Meu cadastro"],["produtos","Produtos e preços"],["oferta","Publicar oferta"],["numeros","Visitas e avaliações"]];
+  var html='<div class="pv-card"><div class="pv-selos"><span class="pv-badge">'+esc(c.curto||c.nome)+'</span>'
+    +(x.comunidade?'<span class="pv-badge">Cadastro da comunidade</span>':"")
+    +'<span class="pv-badge">Prévia — nada aqui altera o guia</span></div>'
+    +'<h3>'+esc(x.nome)+'</h3><div class="pv-meta">'+(x.end?"📍 "+esc(x.end):"")+(x.fone?'<br>💬 '+esc(foneFmt(x.fone)):"")+'</div>'
+    +'<div class="pv-acoes"><button type="button" class="pv-btn" id="empSair">Sair da prévia</button></div></div>'
+    +'<div class="pv-tabs" role="tablist">'+tabs.map(function(t){
+      return '<button type="button" class="pv-tab" role="tab" aria-selected="'+(empTab===t[0])+'" data-emp-tab="'+t[0]+'">'+t[1]+'</button>';
+    }).join("")+'</div>'
+    +(empAviso?'<p class="pv-aviso" role="status">'+empAviso+'</p>':"");
+  if(empTab==="cadastro"){
+    html+='<form id="empCadastroForm">'
+      +'<label class="pv-campo"><span>Nome da empresa</span><input id="empNome" value="'+esc(x.nome)+'" maxlength="80"></label>'
+      +'<label class="pv-campo"><span>Categoria</span><select id="empCat">'
+      +CATS.map(function(cat){return '<option value="'+esc(cat.id)+'"'+(cat.id===x.cat?" selected":"")+'>'+esc(cat.nome)+'</option>';}).join("")
+      +'</select></label>'
+      +'<div class="pv-grade">'
+      +'<label class="pv-campo"><span>WhatsApp</span><input id="empFone" value="'+esc(x.fone?foneFmt(x.fone):"")+'" inputmode="tel" placeholder="(99) 90000-0000"></label>'
+      +'<label class="pv-campo"><span>Horário de funcionamento</span><input id="empHora" value="'+esc(x.hora||"")+'" placeholder="Seg a sáb, 8h às 18h"></label>'
+      +'</div>'
+      +'<label class="pv-campo"><span>Endereço</span><input id="empEnd" value="'+esc(x.end||"")+'" maxlength="120"></label>'
+      +'<label class="pv-campo"><span>Descrição da empresa</span><textarea id="empDesc" rows="3" maxlength="240">'+esc(x.desc||"")+'</textarea></label>'
+      +'<button type="submit" class="pv-btn ouro bloco">Salvar alterações</button>'
+      +'<p class="pv-meta" style="margin-top:10px">Na versão final, salvar aqui atualiza sua ficha no guia na hora. Nesta prévia, as alterações ficam só nesta tela.</p></form>';
+  }else if(empTab==="produtos"){
+    var meus=produtosPrev.filter(function(p){return p.lojaNome===empRef.nome;});
+    html+='<p class="pv-aviso">Produto cadastrado aqui entra na prateleira do <b>Marketplace</b> desta prévia, com preço e pedido pelo seu WhatsApp. Sem cobrança dentro do portal nesta fase.</p>'
+      +'<form id="empProdutoForm"><div class="pv-grade">'
+      +'<label class="pv-campo"><span>Nome do produto ou serviço</span><input id="prodNome" placeholder="Ex.: Pizza grande de calabresa" maxlength="70" required></label>'
+      +'<label class="pv-campo"><span>Preço (R$)</span><input id="prodPreco" placeholder="Ex.: 49,90" inputmode="decimal" required></label>'
+      +'</div>'
+      +'<label class="pv-campo"><span>Descrição curta</span><input id="prodDesc" placeholder="Ex.: Serve 3 pessoas, entrega no Centro" maxlength="120"></label>'
+      +'<button type="submit" class="pv-btn ouro bloco">Cadastrar produto</button></form>'
+      +(meus.length?meus.map(function(p){
+          return '<div class="pv-card"><h3>'+esc(p.nome)+'</h3>'+(p.desc?'<p>'+esc(p.desc)+'</p>':"")
+            +'<div class="mkt-linha"><span class="mkt-preco">'+dinheiro(p.preco)+'</span>'
+            +'<button type="button" class="pv-btn" data-prod-remover="'+p.id+'">Remover</button></div></div>';
+        }).join("")
+        :'<div class="pv-vazio"><b>Nenhum produto ainda</b>Cadastre o primeiro produto acima e veja ele aparecer no Marketplace.</div>')
+      +'<div class="pv-acoes"><button type="button" class="pv-btn" data-pv-open="marketplace">Ver no Marketplace →</button></div>';
+  }else if(empTab==="oferta"){
+    var minhas=ofertasPrev.filter(function(o){return o.lojaNome===empRef.nome;});
+    html+='<form id="empOfertaForm">'
+      +'<label class="pv-campo"><span>Título da oferta</span><input id="ofertaTitulo" placeholder="Ex.: Terça da pizza: 2 pelo preço de 1" maxlength="80" required></label>'
+      +'<label class="pv-campo"><span>Detalhes</span><textarea id="ofertaDesc" rows="2" maxlength="200" placeholder="Conte como funciona a promoção"></textarea></label>'
+      +'<label class="pv-campo"><span>Válida até</span><input id="ofertaValidade" type="date"></label>'
+      +'<button type="submit" class="pv-btn ouro bloco">Publicar oferta</button>'
+      +'<p class="pv-meta" style="margin-top:10px">Na versão final, a oferta publicada aparece no portal pra cidade inteira ver. Nesta prévia, ela fica só nesta sessão.</p></form>'
+      +minhas.map(function(o){
+        return '<div class="pv-card"><div class="pv-selos"><span class="pv-badge">Oferta da prévia</span>'
+          +(o.validade?'<span class="pv-badge">Válida até '+esc(o.validade)+'</span>':"")+'</div>'
+          +'<h3>'+esc(o.titulo)+'</h3>'+(o.desc?'<p>'+esc(o.desc)+'</p>':"")
+          +'<div class="pv-meta">'+esc(o.lojaNome)+'</div></div>';
+      }).join("");
+  }else{
+    var nota=(typeof notaEmpresa==="function"&&empRef)?notaEmpresa(empRef):null;
+    var naCategoria=LISTA.filter(function(y){return y.cat===x.cat;}).length;
+    var estado=x.hora?estadoHorario(x.hora,agoraImperatriz()):null;
+    html+='<div class="pv-numero">'
+      +'<div class="pv-card"><b>Ainda sem dados</b><span>Visitas à sua ficha</span></div>'
+      +'<div class="pv-card"><b>Ainda sem dados</b><span>Cliques no seu WhatsApp</span></div>'
+      +'<div class="pv-card"><b>'+(nota?nota.media.toFixed(1).replace(".",",")+" ★":"Sem avaliações")+'</b><span>'
+      +(nota?nota.total+(nota.total===1?" avaliação no guia":" avaliações no guia"):"Avaliações no guia")+'</span></div>'
+      +'</div>'
+      +'<p class="pv-aviso">A contagem de <b>visitas</b> e <b>cliques no WhatsApp</b> começa quando a área do empresário entrar no ar com o login protegido — por isso aqui aparece “ainda sem dados”, sem número inventado. As <b>avaliações</b> acima já são as reais do guia.</p>'
+      +'<div class="pv-card"><h3>Sua empresa no guia hoje</h3><div class="pv-meta">'
+      +'Categoria: '+esc(c.nome||c.curto)+' · '+naCategoria+(naCategoria===1?" empresa":" empresas")+' nessa categoria<br>'
+      +(estado?'Agora: <b>'+esc(estado.texto)+'</b> (pelo horário da sua ficha)':'Horário da ficha: '+(x.hora?esc(x.hora):"não informado"))
+      +'</div></div>';
+  }
+  corpo.innerHTML=html;
+}
+$("pvEmpresario").addEventListener("click",function(ev){
+  var ir=ev.target.closest?ev.target.closest("[data-emp-ir]"):null;
+  if(ir){fecharPrevia();var el=document.querySelector(ir.getAttribute("data-emp-ir"));
+    if(el)setTimeout(function(){el.scrollIntoView({behavior:"smooth"});},60);return;}
+  if(ev.target.id==="empEntrarPrevia"){
+    var escolha=$("empEscolha").value;
+    var achada=LISTA.filter(function(x){return x.nome===escolha;})[0];
+    if(!achada){$("empEscolha").focus();return;}
+    empRef=achada;
+    empAtual={cat:achada.cat,nome:achada.nome,desc:achada.desc,end:achada.end,hora:achada.hora,
+      fone:achada.fone,tags:(achada.tags||[]).slice(),comunidade:!!achada.comunidade,bairro:achada.bairro||""};
+    empTab="cadastro"; empAviso="";
+    renderEmpresario(); $("empCorpo").scrollTop=0; return;
+  }
+  if(ev.target.id==="empSair"){empRef=null;empAtual=null;empAviso="";renderEmpresario();return;}
+  var tab=ev.target.closest?ev.target.closest("[data-emp-tab]"):null;
+  if(tab){empTab=tab.getAttribute("data-emp-tab");empAviso="";renderEmpresario();return;}
+  var rem=ev.target.closest?ev.target.closest("[data-prod-remover]"):null;
+  if(rem){
+    var id=+rem.getAttribute("data-prod-remover");
+    produtosPrev=produtosPrev.filter(function(p){return p.id!==id;});
+    delete carrinho[id];
+    empAviso="Produto removido da prateleira da prévia.";
+    renderEmpresario();
+  }
+});
+$("pvEmpresario").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  if(ev.target.id==="empLoginForm"){
+    $("empLoginAviso").innerHTML="O login protegido entra junto com a segurança do servidor. Pra conhecer o painel nesta prévia, escolha uma empresa aqui embaixo 👇";
+    var sel=$("empEscolha"); if(sel)sel.focus();
+    return;
+  }
+  if(ev.target.id==="empCadastroForm"){
+    empAtual.nome=$("empNome").value.trim()||empAtual.nome;
+    empAtual.cat=$("empCat").value;
+    empAtual.hora=$("empHora").value.trim();
+    empAtual.end=$("empEnd").value.trim();
+    empAtual.desc=$("empDesc").value.trim();
+    empAviso="<b>Prévia:</b> alterações guardadas só nesta tela — sua ficha no guia não mudou. Na versão final, com login protegido, salvar aqui atualiza o guia na hora.";
+    renderEmpresario(); return;
+  }
+  if(ev.target.id==="empProdutoForm"){
+    var nome=$("prodNome").value.trim(), preco=parsePreco($("prodPreco").value);
+    if(!nome||!preco){empAviso="Preencha o nome do produto e um preço válido, tipo <b>49,90</b>.";renderEmpresario();return;}
+    produtosPrev.unshift({id:++seqProduto,nome:nome,preco:preco,desc:$("prodDesc").value.trim(),
+      lojaNome:empRef.nome,lojaFone:empRef.fone||""});
+    empAviso="<b>"+esc(nome)+"</b> entrou na prateleira do Marketplace desta prévia por "+dinheiro(preco)+".";
+    renderEmpresario(); return;
+  }
+  if(ev.target.id==="empOfertaForm"){
+    var titulo=$("ofertaTitulo").value.trim(); if(!titulo)return;
+    var validade=$("ofertaValidade").value;
+    ofertasPrev.unshift({titulo:titulo,desc:$("ofertaDesc").value.trim(),
+      validade:validade?validade.split("-").reverse().join("/"):"",lojaNome:empRef.nome});
+    empAviso="<b>Oferta publicada na prévia!</b> Na versão final ela aparece no portal pra cidade ver.";
+    renderEmpresario();
+  }
+});
+
+/* ---------- Marketplace (prévia navegável) ---------- */
+function itensCarrinho(){
+  return produtosPrev.filter(function(p){return carrinho[p.id]>0;})
+    .map(function(p){return {p:p,qtd:carrinho[p.id]};});
+}
+function totalCarrinho(){
+  return itensCarrinho().reduce(function(s,i){return s+i.p.preco*i.qtd;},0);
+}
+function qtdCarrinho(){
+  return itensCarrinho().reduce(function(s,i){return s+i.qtd;},0);
+}
+function stepper(p){
+  var q=carrinho[p.id]||0;
+  if(!q)return '<button type="button" class="pv-btn ouro" data-mkt-add="'+p.id+'">Adicionar</button>';
+  return '<span class="mkt-qtd"><button type="button" data-mkt-menos="'+p.id+'" aria-label="Diminuir quantidade de '+esc(p.nome)+'">−</button>'
+    +'<b>'+q+'</b><button type="button" data-mkt-mais="'+p.id+'" aria-label="Aumentar quantidade de '+esc(p.nome)+'">+</button></span>';
+}
+function gradeProdutos(){
+  var q=norm(mktBusca);
+  var lista=produtosPrev.filter(function(p){
+    return !q||norm(p.nome+" "+p.desc+" "+p.lojaNome).indexOf(q)>-1;
+  });
+  if(!produtosPrev.length){
+    var lojas=LISTA.filter(function(x){return x.comunidade;}).slice(0,8);
+    return '<div class="pv-vazio"><b>A prateleira está abrindo 🛒</b>'
+      +'Ainda não tem produto cadastrado aqui — e a gente não inventa produto nem preço de loja real. '
+      +'Quem tem empresa cadastra os produtos na área do empresário e eles aparecem nesta prateleira, com pedido pelo WhatsApp da loja.</div>'
+      +'<div class="pv-acoes"><button type="button" class="pv-btn ouro" data-pv-open="empresario">Cadastrar produtos da minha loja</button></div>'
+      +(lojas.length?'<h3 style="color:#ffd60a;margin:20px 0 10px">Lojas já cadastradas no portal</h3>'
+        +lojas.map(function(x){
+          var c=catById[x.cat]||{curto:"Guia"};
+          return '<div class="pv-card"><div class="pv-selos"><span class="pv-badge">'+esc(c.curto||c.nome)+'</span>'
+            +'<span class="pv-badge">Ainda sem produtos aqui</span></div><h3>'+esc(x.nome)+'</h3>'
+            +(x.end?'<div class="pv-meta">📍 '+esc(x.end)+'</div>':"")+'</div>';
+        }).join(""):"");
+  }
+  if(!lista.length)return '<div class="pv-vazio"><b>Não achei esse produto</b>Tenta outro nome, ou limpa a busca pra ver a prateleira inteira.</div>';
+  return '<div class="mkt-produtos">'+lista.map(function(p){
+    return '<article class="mkt-produto"><h3>'+esc(p.nome)+'</h3>'
+      +'<p class="loja">'+esc(p.lojaNome)+'</p>'
+      +(p.desc?'<p class="desc">'+esc(p.desc)+'</p>':'<p class="desc"></p>')
+      +'<div class="mkt-linha"><span class="mkt-preco">'+dinheiro(p.preco)+'</span>'+stepper(p)+'</div></article>';
+  }).join("")+'</div>';
+}
+function renderMarketplace(){
+  var corpo=$("mktCorpo"), rodape=$("mktRodape");
+  if(mktView==="catalogo"){
+    corpo.innerHTML='<p class="pv-aviso"><b>Prévia em modelo.</b> O pedido fecha no <b>WhatsApp da loja</b> — entrega ou retirada e pagamento combinados direto com ela. Nada é cobrado aqui dentro nesta fase.</p>'
+      +'<label class="pv-campo"><span>Buscar produto ou loja</span><input id="mktBusca" type="search" placeholder="Ex.: pizza, bolo, camiseta…" value="'+esc(mktBusca)+'"></label>'
+      +'<div id="mktGrid">'+gradeProdutos()+'</div>';
+    var buscaEl=$("mktBusca");
+    buscaEl.addEventListener("input",function(){
+      mktBusca=buscaEl.value;
+      $("mktGrid").innerHTML=gradeProdutos();
+    });
+  }else{
+    var itens=itensCarrinho();
+    if(!itens.length){mktView="catalogo";renderMarketplace();return;}
+    var lojas={};
+    itens.forEach(function(i){(lojas[i.p.lojaNome]=lojas[i.p.lojaNome]||[]).push(i);});
+    corpo.innerHTML='<div class="pv-acoes" style="margin:0 0 14px"><button type="button" class="pv-btn" id="mktVoltar">← Continuar comprando</button></div>'
+      +Object.keys(lojas).map(function(loja){
+        var sub=lojas[loja].reduce(function(s,i){return s+i.p.preco*i.qtd;},0);
+        return '<div class="pv-card"><h3>'+esc(loja)+'</h3>'
+          +lojas[loja].map(function(i){
+            return '<div class="mkt-linha" style="margin:8px 0"><span>'+esc(i.p.nome)+'<br><span class="pv-meta">'+dinheiro(i.p.preco)+' cada</span></span>'
+              +'<span style="display:flex;align-items:center;gap:10px"><b>'+dinheiro(i.p.preco*i.qtd)+'</b>'+stepper(i.p)+'</span></div>';
+          }).join("")
+          +'<div class="mkt-linha" style="border-top:1.5px solid rgba(255,214,10,.3);padding-top:10px"><span class="pv-meta">Subtotal nesta loja</span><span class="mkt-preco">'+dinheiro(sub)+'</span></div></div>';
+      }).join("")
+      +'<h3 style="color:#ffd60a;margin:18px 0 10px">Como você quer receber?</h3>'
+      +'<div class="mkt-opcoes">'
+      +'<label class="mkt-opcao"><input type="radio" name="mktEntrega" value="Entrega" checked><span>🛵 Entrega<small>A loja entrega no seu endereço</small></span></label>'
+      +'<label class="mkt-opcao"><input type="radio" name="mktEntrega" value="Retirada na loja"><span>🏪 Retirada na loja<small>Você busca direto na loja</small></span></label>'
+      +'</div>'
+      +'<label class="pv-campo"><span>Seu nome</span><input id="mktNome" placeholder="Como a loja te chama?" autocomplete="name"></label>'
+      +'<label class="pv-campo"><span>Endereço de entrega (se for entrega)</span><input id="mktEndereco" placeholder="Rua, número e bairro" autocomplete="street-address"></label>'
+      +'<label class="pv-campo"><span>Observação pra loja</span><input id="mktObs" placeholder="Ex.: sem cebola, troco pra 50…"></label>'
+      +Object.keys(lojas).map(function(loja){
+        var fone=lojas[loja][0].p.lojaFone;
+        var movel=fone&&fone.replace(/^55/,"").length===11;
+        return movel
+          ?'<div class="pv-acoes"><button type="button" class="pv-btn verde" data-mkt-pedir="'+esc(loja)+'">💬 Pedir pelo WhatsApp — '+esc(loja)+'</button></div>'
+          :'<p class="pv-aviso">'+esc(loja)+' ainda não tem WhatsApp confirmado no guia, então o pedido por aqui fica pra quando ela cadastrar o número.</p>';
+      }).join("")
+      +'<p class="pv-meta" style="margin-top:12px">Ao tocar em pedir, abre o WhatsApp da loja com o pedido prontinho. Pagamento e entrega são combinados com a loja — nada é cobrado no portal.</p>';
+  }
+  var q=qtdCarrinho();
+  rodape.innerHTML=q
+    ?'<div class="mkt-carrinho-bar"><div class="resumo">'+q+(q===1?" item":" itens")+' · '+dinheiro(totalCarrinho())
+      +'<small>Pedido fecha no WhatsApp da loja</small></div>'
+      +(mktView==="catalogo"
+        ?'<button type="button" class="pv-btn ouro" id="mktVerCarrinho">Ver carrinho →</button>'
+        :'<button type="button" class="pv-btn" id="mktLimpar">Esvaziar</button>')
+      +'</div>'
+    :'<p class="pv-meta" style="margin:0;text-align:center">Carrinho vazio — adicione um produto da prateleira.</p>';
+}
+function pedirNoWhatsApp(loja){
+  var itens=itensCarrinho().filter(function(i){return i.p.lojaNome===loja;});
+  if(!itens.length)return;
+  var fone=itens[0].p.lojaFone;
+  var entrega=(document.querySelector('input[name="mktEntrega"]:checked')||{}).value||"Entrega";
+  var nome=$("mktNome").value.trim(), endereco=$("mktEndereco").value.trim(), obs=$("mktObs").value.trim();
+  var linhas=["Olá, "+loja+"! Vim pelo Imperatriz Conecta e quero fazer um pedido:",""];
+  itens.forEach(function(i){linhas.push("• "+i.qtd+"x "+i.p.nome+" — "+dinheiro(i.p.preco*i.qtd));});
+  linhas.push("","Total: "+dinheiro(itens.reduce(function(s,i){return s+i.p.preco*i.qtd;},0)));
+  linhas.push("Recebimento: "+entrega);
+  if(nome)linhas.push("Nome: "+nome);
+  if(entrega==="Entrega"&&endereco)linhas.push("Endereço: "+endereco);
+  if(obs)linhas.push("Observação: "+obs);
+  window.open("https://wa.me/"+fone+"?text="+encodeURIComponent(linhas.join("\n")),"_blank","noopener");
+}
+$("pvMarketplace").addEventListener("click",function(ev){
+  var add=ev.target.closest?ev.target.closest("[data-mkt-add],[data-mkt-mais]"):null;
+  var menos=ev.target.closest?ev.target.closest("[data-mkt-menos]"):null;
+  if(add){
+    var idA=+(add.getAttribute("data-mkt-add")||add.getAttribute("data-mkt-mais"));
+    carrinho[idA]=(carrinho[idA]||0)+1; renderMarketplace(); return;
+  }
+  if(menos){
+    var idM=+menos.getAttribute("data-mkt-menos");
+    carrinho[idM]=Math.max(0,(carrinho[idM]||0)-1);
+    if(!carrinho[idM])delete carrinho[idM];
+    renderMarketplace(); return;
+  }
+  if(ev.target.id==="mktVerCarrinho"){mktView="carrinho";renderMarketplace();$("mktCorpo").scrollTop=0;return;}
+  if(ev.target.id==="mktVoltar"){mktView="catalogo";renderMarketplace();return;}
+  if(ev.target.id==="mktLimpar"){carrinho={};mktView="catalogo";renderMarketplace();return;}
+  var pedir=ev.target.closest?ev.target.closest("[data-mkt-pedir]"):null;
+  if(pedir)pedirNoWhatsApp(pedir.getAttribute("data-mkt-pedir"));
+});
+window.ConectaIA={buscar:buscarEmpresas,abrir:abrirPrevia,responder:responderChat};
 })();
 </script>
 </body>
