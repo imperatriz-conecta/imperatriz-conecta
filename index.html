@@ -996,12 +996,22 @@ section#tempo{padding:0;margin-top:0;width:100%}
 .w-src:empty{display:none}
 @media (max-width:600px){
   section#tempo{margin-top:0}
-  /* no celular o tempo fica parado e quebra de linha, sem empurrar
-     a página de lado */
-  .weather-track{flex-wrap:wrap;width:auto;max-width:100%;animation:none}
-  .weather-track .w-item{font-size:.94rem;padding:10px 17px;gap:8px;white-space:normal}
-  .weather-track .w-item b{font-size:1.18rem}
-  .weather-track .dup{display:none}
+  /* no celular a faixa fica numa linha só, rolando de lado e bem
+     compacta: fonte menor e pouco respiro, pra não ocupar altura
+     demais na tela (antes quebrava em várias linhas) */
+  .weather-ticker{border-top-width:2px;border-bottom-width:2px}
+  .weather-track{flex-wrap:nowrap;width:max-content;max-width:none;animation:tickerMove 36s linear infinite}
+  .weather-track .w-item{font-size:.8rem;line-height:1.15;padding:5px 11px;gap:5px;white-space:nowrap}
+  .weather-track .w-item::before{font-size:.65em}
+  .weather-track .w-item svg{width:16px;height:16px}
+  .weather-track .w-item .w-rain{gap:3px}
+  .weather-track .w-item .w-rain svg{width:11px;height:11px}
+  .weather-track .w-item b{font-size:.98rem}
+  .weather-track .dup{display:inline-flex}
+  .weather-track .w-item a{color:inherit;text-decoration:underline}
+  /* uma linha só: a fonte/horário entra no próprio letreiro (JS),
+     sem segunda linha embaixo da faixa */
+  .w-src{display:none}
 }
 @media (prefers-reduced-motion: reduce){
   .weather-track{flex-wrap:wrap;width:auto;animation:none}
@@ -5441,6 +5451,9 @@ travaAntiRobo.mem={};
       itens.push(ic(cc.i,20)+' '+diaSemana(dia.data)+': '+cc.t+' · '+grau(dia.max)+' / '+grau(dia.min)+
         (dia.chuva!=null&&isFinite(dia.chuva)?' · <span class="w-rain">'+drop+Math.round(dia.chuva)+'% de chuva</span>':''));
     });
+    /* No celular é uma linha só correndo: a fonte/horário vai como
+       último item do letreiro, sem linha separada embaixo. */
+    if(d.fonte&&window.matchMedia&&window.matchMedia("(max-width:600px)").matches)itens.push(d.fonte);
     faixa(itens);
     srcEl.innerHTML=d.fonte;
   }
