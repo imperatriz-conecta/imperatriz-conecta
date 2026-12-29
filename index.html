@@ -9338,7 +9338,7 @@ $("pvEmpresario").addEventListener("submit",function(ev){
     else if(empModoAuth==="criar")
       pedido=sbPedido("/auth/v1/signup",{method:"POST",anon:true,body:{email:email,password:senha}});
     else
-      pedido=sbPedido("/auth/v1/recover",{method:"POST",anon:true,body:{email:email}});
+      pedido=sbPedido("/auth/v1/recover?redirect_to="+encodeURIComponent("https://imperatriz-conecta.github.io/imperatriz-conecta/"),{method:"POST",anon:true,body:{email:email}});
     pedido.then(function(data){
       empOcupado=false;
       if(empModoAuth==="recuperar"){
