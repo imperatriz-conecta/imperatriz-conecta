@@ -8517,7 +8517,7 @@ function responderChat(pergunta){
       +'<div class="pv-acoes"><button type="button" class="pv-btn ouro" data-cia-ir="#empregos">Ver empregos e vagas →</button></div>';
   }
   if(/\b(cadastrar minha empresa|cadastro gratis|anunciar|destaque|area do empresario|meu cadastro|minha empresa)\b/.test(qn)){
-    return '<p>Empresa no guia é <b>grátis e aparece na hora</b>: é só preencher o cadastro aqui no portal. Na <b>Área do empresário</b>, o dono entra com e-mail e senha, reivindica a própria empresa e, depois da aprovação do Cello ou da Sheik, cuida do cadastro e dos produtos dela. Pra aparecer nos <b>Destaques da cidade</b>, chama a gente no WhatsApp <b>(99) 98406-9677</b>.</p>'
+    return '<p>Empresa no guia é <b>grátis e aparece na hora</b>: é só preencher o cadastro aqui no portal. Na <b>Área do empresário</b>, o dono entra com e-mail e senha, reivindica a própria empresa e, depois da aprovação da equipe do Imperatriz Conecta, cuida do cadastro e dos produtos dela. Pra aparecer nos <b>Destaques da cidade</b>, chama a gente no WhatsApp <b>(99) 98406-9677</b>.</p>'
       +'<div class="pv-acoes"><button type="button" class="pv-btn ouro" data-cia-ir="#anuncie">Cadastrar minha empresa grátis</button>'
       +'<button type="button" class="pv-btn" data-pv-open="empresario">Conhecer a área do empresário</button></div>';
   }
@@ -8608,13 +8608,13 @@ var empConfirmarDecisao="", empRecuperandoSenha=false;
 var empRascunhoCadastro=null, empRascunhoProduto=null, empEmailDigitado="";
 function avisoProtecaoHTML(){
   if(empProtecaoAtiva===false)
-    return '<p class="pv-aviso" id="empAvisoProtecao"><b>Proteção ativa no banco, conferência pendente nesta abertura.</b> Login por e-mail/senha e reivindicação já estão funcionando, com aprovação de <b>Cello ou Sheik</b>, mas esta tela não conseguiu confirmar a ligação agora. Pra não fingir segurança, a reivindicação fica travada até atualizar e confirmar; se alguma gravação for recusada, o erro aparece aqui, sem fingir que salvou. Continua sendo <b>prévia em modelo, sem publicar</b> no link oficial.</p>';
-  return '<p class="pv-aviso sucesso" id="empAvisoProtecao"><b>Proteção ativa no banco.</b> Login por e-mail/senha e reivindicação funcionando, com aprovação de <b>Cello ou Sheik</b>. Só o <b>dono aprovado da própria loja</b> edita o próprio cadastro e os próprios produtos — a trava é do servidor, não só desta tela.'
+    return '<p class="pv-aviso" id="empAvisoProtecao"><b>Proteção ativa no banco, conferência pendente nesta abertura.</b> Login por e-mail/senha e reivindicação já estão funcionando, com aprovação da <b>equipe do Imperatriz Conecta</b>, mas esta tela não conseguiu confirmar a ligação agora. Pra não fingir segurança, a reivindicação fica travada até atualizar e confirmar; se alguma gravação for recusada, o erro aparece aqui, sem fingir que salvou. Continua sendo <b>prévia em modelo, sem publicar</b> no link oficial.</p>';
+  return '<p class="pv-aviso sucesso" id="empAvisoProtecao"><b>Proteção ativa no banco.</b> Login por e-mail/senha e reivindicação funcionando, com aprovação da <b>equipe do Imperatriz Conecta</b>. Só o <b>dono aprovado da própria loja</b> edita o próprio cadastro e os próprios produtos — a trava é do servidor, não só desta tela.'
     +(empProtecaoAtiva===null?' Conferindo a ligação nesta abertura.':"")
     +' Continua sendo <b>prévia em modelo, sem publicar</b> no link oficial.</p>';
 }
 function notaReivindicacaoTravadaHTML(){
-  return '<p class="pv-meta" id="empReivindicarAviso" style="margin-top:10px">Botão travado só até esta tela confirmar a proteção ativa no banco. Toca em <b>Atualizar</b> aqui em cima pra conferir de novo — login, reivindicação e aprovação de Cello/Sheik já estão funcionando.</p>';
+  return '<p class="pv-meta" id="empReivindicarAviso" style="margin-top:10px">Botão travado só até esta tela confirmar a proteção ativa no banco. Toca em <b>Atualizar</b> aqui em cima pra conferir de novo — login, reivindicação e aprovação da equipe do Imperatriz Conecta já estão funcionando.</p>';
 }
 function atualizarAvisosProtecao(){
   var el=$("empAvisoProtecao");
@@ -8904,7 +8904,7 @@ function renderLoginEmpresario(corpo){
     +'<div class="pv-card" style="margin-top:16px"><h3>Como funciona a proteção</h3>'
     +'<p><b>1.</b> Você cria a conta com e-mail e senha.</p>'
     +'<p><b>2.</b> Escolhe a sua empresa cadastrada e toca <b>“Essa empresa é minha”</b>.</p>'
-    +'<p><b>3.</b> <b>Cello ou Sheik aprovam</b> a reivindicação.</p>'
+    +'<p><b>3.</b> <b>A equipe do Imperatriz Conecta aprova</b> a reivindicação.</p>'
     +'<p style="margin-bottom:0"><b>4.</b> Aprovado, o painel abre <b>só da sua empresa</b>: cadastro com foto, Instagram opcional e produtos com até 3 fotos. Sem login ou sem aprovação, ninguém abre painel de empresa alheia.</p></div>'
     +'<p class="pv-meta" style="margin:14px 0 0">Ainda não tem empresa no portal? O cadastro no guia é grátis e aparece na hora — depois você reivindica ela aqui.</p>'
     +'<div class="pv-acoes"><button type="button" class="pv-btn" data-emp-ir="#anuncie">Cadastrar minha empresa grátis</button></div>';
@@ -8972,7 +8972,7 @@ function renderContaEmpresario(corpo){
         var nome=emp?emp.nome:"Empresa "+String(r.empresa_id).slice(0,8);
         if(r.status==="pendente")
           return '<div class="pv-card"><div class="pv-selos"><span class="pv-badge">Aguardando aprovação</span></div>'
-            +'<h3>'+esc(nome)+'</h3><p class="pv-meta" style="margin:0">Pedido enviado. <b>Aguardando aprovação do Cello ou da Sheik</b> — enquanto isso, o painel dessa empresa não abre pra ninguém sem aprovação.</p></div>';
+            +'<h3>'+esc(nome)+'</h3><p class="pv-meta" style="margin:0">Pedido enviado. <b>Aguardando aprovação da equipe do Imperatriz Conecta</b> — enquanto isso, o painel dessa empresa não abre pra ninguém sem aprovação.</p></div>';
         if(r.status==="aprovado")
           return '<div class="pv-card"><div class="pv-selos"><span class="pv-badge aberto">Aprovado</span></div>'
             +'<h3>'+esc(nome)+'</h3><p class="pv-meta" style="margin:0">Você é o dono aprovado dessa empresa.</p></div>';
@@ -8984,7 +8984,7 @@ function renderContaEmpresario(corpo){
     return String(a.nome||"").localeCompare(String(b.nome||""),"pt-BR");
   });
   html+='<h3 style="color:#ffd60a;margin:18px 0 10px">Essa empresa é minha</h3>'
-    +'<p class="pv-meta" style="margin:0 0 12px">Escolha a <b>sua empresa já cadastrada no portal</b> e envie a reivindicação. Ela fica <b>pendente</b> até Cello ou Sheik aprovarem — ninguém ganha acesso só por pedir.</p>'
+    +'<p class="pv-meta" style="margin:0 0 12px">Escolha a <b>sua empresa já cadastrada no portal</b> e envie a reivindicação. Ela fica <b>pendente</b> até a equipe do Imperatriz Conecta aprovar — ninguém ganha acesso só por pedir.</p>'
     +'<form id="empReivindicarForm">'
     +'<label class="pv-campo"><span>Buscar sua empresa</span><input type="search" id="empBuscaEmpresa" placeholder="Digite o nome da sua empresa…" autocomplete="off"></label>'
     +'<label class="pv-campo"><span>Sua empresa cadastrada</span><select id="empEscolha" required>'
@@ -8999,7 +8999,7 @@ function renderContaEmpresario(corpo){
         +esc(e.nome)+(e.bairro?" — "+esc(e.bairro):"")+esc(motivo)+'</option>';
     }).join("")
     +'</select></label>'
-    +'<label class="emp-check"><input type="checkbox" id="empConfirmoDono" required><span>Confirmo que sou o dono ou responsável por essa empresa e que Cello/Sheik podem conferir antes de aprovar.</span></label>'
+    +'<label class="emp-check"><input type="checkbox" id="empConfirmoDono" required><span>Confirmo que sou o dono ou responsável por essa empresa e que a equipe do Imperatriz Conecta pode conferir antes de aprovar.</span></label>'
     +'<button type="submit" class="pv-btn ouro bloco" id="empReivindicarBtn"'+((empOcupado||empProtecaoAtiva===false)?" disabled":"")+'>'
     +(empOcupado?"Enviando…":"Essa empresa é minha — pedir aprovação")+'</button>'
     +(empProtecaoAtiva===false?notaReivindicacaoTravadaHTML():"")
@@ -9389,7 +9389,7 @@ $("pvEmpresario").addEventListener("submit",function(ev){
       empOcupado=false;
       if(Array.isArray(rows)&&rows.length)empReivindicacoes.unshift(rows[0]);
       empSucesso="Pedido enviado pra "+(empresa?empresa.nome:"sua empresa")
-        +". Agora é aguardando aprovação do Cello ou da Sheik — o painel só abre depois que aprovarem.";
+        +". Agora é aguardando aprovação da equipe do Imperatriz Conecta — o painel só abre depois que ela aprovar.";
       renderEmpresario();
       empDadosCarregados=false;
       return carregarDadosEmpresario();
@@ -9679,10 +9679,10 @@ function regrasMarketplace(){
     +'<li><b>Demonstração fictícia:</b> os produtos, lojas e preços com selo “Exemplo” são modelo — não são de loja real.</li>'
     +'<li><b>Cadastro de produto só pro dono aprovado da própria loja</b>, dentro da Área do Empresário. Ninguém cadastra produto em nome de outra loja.</li>'
     +'<li><b>Preço, foto e estoque são responsabilidade da loja</b> que cadastrou o produto.</li>'
-    +'<li><b>Produto proibido ou falso pode ser removido por Sheik/Cello.</b></li>'
+    +'<li><b>Produto proibido ou falso pode ser removido pela equipe do Imperatriz Conecta.</b></li>'
     +(empProtecaoAtiva===false
-      ?'<li><b>Proteção ativa no banco, conferência pendente nesta abertura:</b> login por e-mail/senha e reivindicação já estão funcionando, com aprovação de Cello ou Sheik e trava no servidor; esta tela ainda não confirmou a ligação, então não trate produto novo como publicado até confirmar.</li>'
-      :'<li><b>Proteção ativa no banco:</b> login por e-mail/senha e reivindicação funcionando, com aprovação de Cello ou Sheik e trava no servidor — só o dono aprovado mexe nos próprios produtos.</li>')
+      ?'<li><b>Proteção ativa no banco, conferência pendente nesta abertura:</b> login por e-mail/senha e reivindicação já estão funcionando, com aprovação da equipe do Imperatriz Conecta e trava no servidor; esta tela ainda não confirmou a ligação, então não trate produto novo como publicado até confirmar.</li>'
+      :'<li><b>Proteção ativa no banco:</b> login por e-mail/senha e reivindicação funcionando, com aprovação da equipe do Imperatriz Conecta e trava no servidor — só o dono aprovado mexe nos próprios produtos.</li>')
     +'<li><b>Carrinho e pedido separados por loja</b>, fechando no <b>WhatsApp da loja</b> — sem cobrança dentro do portal.</li>'
     +'</ul>';
 }
