@@ -1021,7 +1021,7 @@ section#destaques::after{content:"";position:absolute;left:-70px;bottom:-110px;w
    pílula de horário/endereço e botões — sem cortar o logotipo
    nem a frase de nenhuma loja */
 #destaques .dest-sub{display:inline-flex;margin:12px 0 0;background:rgba(58,36,0,.88);color:#ffe9a8;font-weight:800;font-size:.98rem;padding:8px 16px;border-radius:999px;border:1.5px solid rgba(255,240,179,.8);box-shadow:0 10px 24px rgba(92,61,0,.4)}
-#destaques .hcard .ph.quad{aspect-ratio:1/1;width:100%;max-width:470px;min-height:0;margin:24px auto;align-self:center;justify-self:center;
+#destaques .hcard .ph.quad{aspect-ratio:4/3;width:100%;max-width:470px;min-height:0;margin:24px auto;align-self:center;justify-self:center;
   border-radius:28px;border:5px solid #e8b33d;box-shadow:0 20px 44px rgba(92,61,0,.45),0 0 26px rgba(232,179,61,.4)}
 #destaques .hcard .ph.quad img{object-fit:cover;filter:none}
 /* parte de baixo escura igual ao Bom Paladar: fundo marrom-preto
@@ -1776,7 +1776,7 @@ html.tv-mode .carrossel-btn,html[data-hatch-target="tv"] .carrossel-btn{width:60
    informações preenchidas, entrando uma depois da outra. */
 #shows .agenda-card{color:var(--ink)}
 #shows .oferta-form-wrap{color:var(--ink)}
-#shows .agenda-midia{position:relative;aspect-ratio:1/1;height:auto;padding:0;overflow:hidden;background:#1b0533}
+#shows .agenda-midia{position:relative;aspect-ratio:4/3;height:auto;padding:0;overflow:hidden;background:#1b0533}
 #shows .agenda-midia img,#shows .agenda-midia video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .agenda-info{animation:agenda-info-entra .55s ease-out both;animation-delay:calc(var(--d,0)*90ms)}
 @keyframes agenda-info-entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -2152,7 +2152,7 @@ body.pv-aberto{overflow:hidden}
    ao lado, Instagram somente quando a loja informou */
 .mkt-contato-produto{margin-top:14px}
 .mkt-contato-produto .pv-btn{text-align:center}
-.mkt-foto{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+.mkt-foto{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
 .mkt-selo-exemplo{position:absolute;top:10px;left:10px;background:#071224;color:#ffd60a;border:1.5px solid rgba(255,214,10,.75);font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:4px 11px}
 .mkt-produto-corpo{display:flex;flex-direction:column;flex:1;padding:14px}
 .mkt-produto .estoque{font-size:.82rem;color:#c9d6f2;font-weight:700;margin:0 0 10px}
@@ -2195,10 +2195,10 @@ html[data-hatch-target="tv"] .conecta-fab{display:none}
 <style>
 /* Cards Agenda/Destaques no diâmetro da prévia: alto, tudo visível */
 @media (max-width:600px){
-  #showsGrid>article,#vagasGrid>article{flex-basis:78%!important}
-  #shows .mini-card .mn-foto{height:auto!important;aspect-ratio:1/1}
-  #destaques .hcard{max-width:78vw;margin-inline:auto}
-  #destaques .hcard .foto,#destaques .hcard .ph{aspect-ratio:1/1;height:auto!important;min-height:0!important}
+  #showsGrid>article,#vagasGrid>article{flex-basis:86%!important}
+  #shows .mini-card .mn-foto{height:auto!important;aspect-ratio:4/3}
+  #destaques .hcard{max-width:86vw;margin-inline:auto}
+  #destaques .hcard .foto,#destaques .hcard .ph{aspect-ratio:4/3;height:auto!important;min-height:0!important}
 }
 @media (min-width:601px){
   #showsGrid>article{flex-basis:26%}
