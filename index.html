@@ -443,16 +443,21 @@ section{padding:48px 0 8px}
 .benefits{display:grid;gap:12px;align-content:start}
 .benefits div{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.24);border-radius:16px;padding:15px 17px}
 .benefits b{color:var(--amber-l);font-size:1.02rem}
-form.ann{display:grid;gap:10px}
+form.ann{display:grid;gap:16px}
 form.ann .hp{position:absolute!important;left:-9999px!important;top:auto;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
-form.ann label{font-weight:700;font-size:.9rem;display:grid;gap:5px}
+form.ann label{font-weight:800;font-size:1.3rem;line-height:1.3;color:#fff;display:grid;gap:8px;min-width:0}
 form.ann label[hidden]{display:none}
-form.ann .ann-hint{font-weight:600;font-size:.84rem;color:#bfe6d4;line-height:1.4}
-form.ann input,form.ann select,form.ann textarea{padding:12px 14px;border-radius:12px;border:2px solid transparent;background:#fff;color:#122b2a;min-height:48px;width:100%}
+form.ann .ann-hint{font-weight:650;font-size:1.08rem;color:#d8f3e6;line-height:1.45}
+/* Campos bem grandes e legíveis: o portal abre em 68%, então a fonte
+   e a altura aqui já contam esse desconto pra na tela ficar tamanho
+   de verdade, principalmente no celular */
+form.ann input,form.ann select,form.ann textarea{padding:18px 20px;border-radius:14px;border:3px solid rgba(255,255,255,.85);background:#fff;color:#0b2422;min-height:84px;width:100%;min-width:0;font-size:1.5rem;font-weight:600;line-height:1.25}
+form.ann input::placeholder,form.ann textarea::placeholder{color:#435854;opacity:1;font-weight:600}
+form.ann select{appearance:none;-webkit-appearance:none;font-weight:800;border-color:var(--amber);padding-right:64px;background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 24 24' fill='none' stroke='%230b2422' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4.5 8.5 7.5 7.5 7.5-7.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 20px center;background-size:30px 30px;cursor:pointer}
 form.ann input:focus,form.ann select:focus,form.ann textarea:focus{outline:3px solid rgba(255,194,51,.7);border-color:var(--amber)}
-form.ann textarea{min-height:84px;resize:vertical}
-form.ann .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-form.ann button{background:linear-gradient(140deg,var(--amber-l),var(--amber) 55%,#e08a00);color:#3a2400;border:0;border-radius:13px;padding:15px;font-weight:800;cursor:pointer;min-height:52px;font-size:1.05rem;box-shadow:0 12px 26px rgba(245,164,0,.45);transition:transform .15s,filter .15s}
+form.ann textarea{min-height:132px;resize:vertical}
+form.ann .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form.ann button{background:linear-gradient(140deg,var(--amber-l),var(--amber) 55%,#e08a00);color:#3a2400;border:0;border-radius:14px;padding:20px;font-weight:800;cursor:pointer;min-height:78px;font-size:1.32rem;line-height:1.25;box-shadow:0 12px 26px rgba(245,164,0,.45);transition:transform .15s,filter .15s}
 form.ann button:hover{filter:brightness(1.07);transform:translateY(-2px)}
 #annOut{border-radius:14px;padding:16px 18px;font-size:.98rem;margin:2px 0;line-height:1.45;scroll-margin-top:130px}
 form.ann .campo-erro{border-color:#ff6b35!important;box-shadow:0 0 0 3px rgba(255,107,53,.45)}
@@ -755,7 +760,7 @@ footer a{overflow-wrap:anywhere}
   .cat:hover,.card:hover,.head-btn:hover,.hcard a.more:hover,.btn:hover,.chip:hover,.station:hover,.searchbox button:hover,form.ann button:hover{transform:none}
   /* no toque o :hover fica preso depois do toque: a faixa nao pode
      parar de vez por causa disso */
-  .ticker:hover .ticker-track,.weather-ticker:hover .weather-track{animation-play-state:running}
+  .ticker:hover .ticker-track{animation-play-state:running}
 }
 /* Alto contraste do sistema */
 @media (forced-colors:active){
@@ -778,8 +783,8 @@ footer a{overflow-wrap:anywhere}
 .card-photo{margin:-20px -18px 0;height:176px;overflow:hidden;background:var(--surface2)}
 .card-photo img{display:block;width:100%;height:100%;object-fit:cover}
 @media (max-width:600px){ .card-photo{margin:-18px -16px 0;height:164px} }
-form.ann input[type=file]{padding:10px 12px;font-size:.95rem}
-form.ann input[type=file]::file-selector-button{font:inherit;font-weight:800;background:linear-gradient(140deg,var(--amber-l),var(--amber));color:#3a2400;border:0;border-radius:9px;padding:8px 13px;margin-right:10px;cursor:pointer;min-height:40px}
+form.ann input[type=file]{padding:16px 18px;font-size:1.25rem}
+form.ann input[type=file]::file-selector-button{font:inherit;font-weight:800;background:linear-gradient(140deg,var(--amber-l),var(--amber));color:#3a2400;border:0;border-radius:10px;padding:12px 18px;margin-right:12px;cursor:pointer;min-height:58px}
 .foto-preview{display:grid;gap:8px}
 .foto-preview[hidden]{display:none}
 .foto-preview img{display:block;width:100%;height:190px;object-fit:cover;border-radius:14px;border:2px solid rgba(255,255,255,.55)}
@@ -949,76 +954,6 @@ html.tv-mode .instalar-fundo,html[data-hatch-target="tv"] .instalar-fundo{displa
   .card,.cat,.hcard{break-inside:avoid;box-shadow:none}
   section{padding-top:24px}
 }
-/* Previsão do tempo de Imperatriz – MA: faixa rolando (ticker) cuja
-   cor acompanha o céu do momento na cidade (classe aplicada pelo JS
-   a partir da condição atual + hora local):
-   sol = amarelo-laranja vivo · poucas nuvens = azul claro com amarelo
-   nublado = cinza-azulado · chuva/garoa = azul escuro, texto branco
-   noite = azul-marinho/roxo, texto branco */
-/* Faixa do tempo no topo da capa: logo abaixo da barra fixa da
-   rádio e acima da logo grande do Imperatriz Conecta */
-section#tempo{padding:0;margin-top:0;width:100%}
-.weather-ticker{background:linear-gradient(90deg,var(--amber),var(--amber-l) 50%,var(--amber));color:#3a2400;overflow:hidden;border-top:3px solid var(--orange);border-bottom:3px solid var(--orange);transition:background .8s ease,color .8s ease,border-color .8s ease}
-.weather-ticker.w-sol{background:radial-gradient(420px 120px at 82% -40%,rgba(255,255,220,.9),transparent 65%),linear-gradient(90deg,#ff8a00,#ffd21f 50%,#ff9e00);color:#3a2400;border-top-color:#e65100;border-bottom-color:#e65100}
-.weather-ticker.w-sol .w-item::before{color:#c43d00}
-.weather-ticker.w-sol .w-item svg{color:#7a3a00}
-.weather-ticker.w-poucas-nuvens{background:radial-gradient(ellipse 200px 52px at 16% -18%,rgba(255,255,255,.9),transparent 70%),radial-gradient(ellipse 240px 58px at 74% 118%,rgba(255,255,255,.8),transparent 70%),linear-gradient(90deg,#7ec8f7,#cfeeff 38%,#ffe98a 74%,#8fd0f7);color:#07304d;border-top-color:#2f8fc7;border-bottom-color:#2f8fc7}
-.weather-ticker.w-poucas-nuvens .w-item::before{color:#d96f00}
-.weather-ticker.w-poucas-nuvens .w-item svg{color:#9a5200}
-.weather-ticker.w-poucas-nuvens .w-item .w-rain{color:#075985}
-.weather-ticker.w-poucas-nuvens .w-item .w-rain svg{color:#0369a1}
-.weather-ticker.w-nublado{background:radial-gradient(ellipse 260px 64px at 20% -22%,rgba(255,255,255,.55),transparent 72%),radial-gradient(ellipse 300px 70px at 80% 122%,rgba(70,92,112,.45),transparent 72%),linear-gradient(90deg,#8fa3b5,#c3d0dc 50%,#93a8bb);color:#16283a;border-top-color:#5f768c;border-bottom-color:#5f768c}
-.weather-ticker.w-nublado .w-item::before{color:#405b73}
-.weather-ticker.w-nublado .w-item svg{color:#334e66}
-.weather-ticker.w-nublado .w-item .w-rain{color:#0b4d7a}
-.weather-ticker.w-chuva{background:repeating-linear-gradient(115deg,transparent 0 18px,rgba(255,255,255,.07) 18px 20px),radial-gradient(ellipse 300px 70px at 24% -24%,rgba(160,190,220,.4),transparent 72%),linear-gradient(90deg,#1e3a5f,#35597f 50%,#223f5e);color:#fff;border-top-color:#12263f;border-bottom-color:#12263f}
-.weather-ticker.w-chuva .w-item::before{color:#9fd8ff}
-.weather-ticker.w-chuva .w-item svg{color:#cfeaff}
-.weather-ticker.w-chuva .w-item .w-rain{color:#bfe6ff}
-.weather-ticker.w-chuva .w-item .w-rain svg{color:#bfe6ff}
-.weather-ticker.w-noite{background:radial-gradient(2px 2px at 12% 30%,rgba(255,255,255,.95),transparent 60%),radial-gradient(1.6px 1.6px at 34% 70%,rgba(255,255,255,.8),transparent 60%),radial-gradient(2px 2px at 58% 24%,rgba(255,244,190,.95),transparent 60%),radial-gradient(1.6px 1.6px at 81% 66%,rgba(255,255,255,.85),transparent 60%),radial-gradient(340px 110px at 88% -40%,rgba(180,150,255,.5),transparent 65%),linear-gradient(90deg,#120a3d,#2b1660 50%,#0d1b4c);color:#fff;border-top-color:#4c2a8a;border-bottom-color:#4c2a8a}
-.weather-ticker.w-noite .w-item::before{color:#ffd766}
-.weather-ticker.w-noite .w-item svg{color:#ffe9a8}
-.weather-ticker.w-noite .w-item .w-rain{color:#bfe6ff}
-.weather-ticker.w-noite .w-item .w-rain svg{color:#bfe6ff}
-.weather-track{display:flex;width:max-content;animation:tickerMove 36s linear infinite}
-.weather-ticker:hover .weather-track,.weather-ticker:focus-within .weather-track{animation-play-state:paused}
-.weather-track .w-item{display:inline-flex;align-items:center;gap:9px;padding:12px 24px;font-weight:800;font-size:1rem;white-space:nowrap}
-.weather-track .w-item::before{content:"\2605";color:var(--orange-d);font-size:.85em}
-.weather-track .w-item svg{flex:none;color:#7a3a00}
-.weather-track .w-item b{font-family:"Bricolage Grotesque","Public Sans",sans-serif;font-size:1.3rem;line-height:1}
-.weather-track .w-item .w-rain{display:inline-flex;align-items:center;gap:4px;color:#0b4d7a}
-.weather-track .w-item .w-rain svg{color:#0b6ea8}
-.weather-ticker.is-loading .w-item svg{animation:wPulse 1.4s ease-in-out infinite}
-@keyframes wPulse{0%,100%{opacity:.45}50%{opacity:1}}
-.w-src{margin:6px 0 0;padding:0 18px;text-align:right;font-size:.78rem;font-weight:600;color:var(--muted)}
-.w-src a{color:var(--teal);font-weight:800}
-.w-src:empty{display:none}
-@media (max-width:600px){
-  section#tempo{margin-top:0}
-  /* no celular a faixa fica numa linha só, rolando de lado e bem
-     compacta: fonte menor e pouco respiro, pra não ocupar altura
-     demais na tela (antes quebrava em várias linhas) */
-  .weather-ticker{border-top-width:2px;border-bottom-width:2px}
-  .weather-track{flex-wrap:nowrap;width:max-content;max-width:none;animation:tickerMove 36s linear infinite}
-  .weather-track .w-item{font-size:.8rem;line-height:1.15;padding:5px 11px;gap:5px;white-space:nowrap}
-  .weather-track .w-item::before{font-size:.65em}
-  .weather-track .w-item svg{width:16px;height:16px}
-  .weather-track .w-item .w-rain{gap:3px}
-  .weather-track .w-item .w-rain svg{width:11px;height:11px}
-  .weather-track .w-item b{font-size:.98rem}
-  .weather-track .dup{display:inline-flex}
-  .weather-track .w-item a{color:inherit;text-decoration:underline}
-  /* uma linha só: a fonte/horário entra no próprio letreiro (JS),
-     sem segunda linha embaixo da faixa */
-  .w-src{display:none}
-}
-@media (prefers-reduced-motion: reduce){
-  .weather-track{flex-wrap:wrap;width:auto;animation:none}
-  .weather-track .w-item{white-space:normal}
-  .weather-track .dup{display:none}
-}
-@media print{ section#tempo{display:none!important} }
 /* Destaques da cidade no mesmo tom dourado dos Stories:
    painel em degradê dourado (creme, dourado claro e dourado
    fechado do anel), título marrom-dourado legível e bordas
@@ -1233,8 +1168,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .chip{min-height:54px}
   .station{min-height:68px}
   .dir-tools input[type=search]{min-height:62px}
-  form.ann input,form.ann select,form.ann textarea{min-height:60px}
-  form.ann button{min-height:64px}
+  form.ann input,form.ann select,form.ann textarea{min-height:88px}
+  form.ann button{min-height:82px}
   .car-btn,#destaques .car-btn{width:60px;height:60px}
   .install-app{min-height:54px}
   .story-close{width:56px;height:56px}
@@ -1492,15 +1427,10 @@ html.tv-mode .hero .capa-atalhos .atalho,html[data-hatch-target="tv"] .hero .cap
 @media print{ .capa-atalhos{display:none!important} .hero h1.capa-logo{max-width:440px} .capa-logo img{box-shadow:none} }
 
 /* ===== Empregos, telefones úteis e indica uma loja ===== */
-/* Faixa do tempo e fileiras rolando não empurram a página pro lado.
-   max-width em % (nunca 100vw): com o zoom de 68% do portal, 100vw
-   encolhia a faixa do clima pra 68% da tela e deixava um pedaço
-   branco do lado direito. */
+/* Fileiras rolando não empurram a página pro lado. */
 html,body{overflow-x:clip}
-section#tempo,.weather-ticker{overflow:hidden;max-width:100%;contain:paint}
 /* TV: conteúdo fora da margem de overscan de 5% */
 html.tv-mode .sitehead .wrap,html[data-hatch-target="tv"] .sitehead .wrap{padding-inline:5%}
-html.tv-mode section#tempo,html[data-hatch-target="tv"] section#tempo{padding-inline:5%}
 section#empregos,section#classificados,section#shows,section#telefones{margin-top:26px}
 .portal-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
 .portal-head h2{margin:0;font-size:clamp(1.55rem,4.5vw,2.1rem);font-weight:800;font-style:italic;letter-spacing:-.02em}
@@ -2308,16 +2238,6 @@ html[data-hatch-target="tv"] .conecta-fab{display:none}
     </ul>
   </nav>
 </div></div>
-
-<section id="tempo" aria-label="Previsão do tempo de Imperatriz">
-  <div class="weather-ticker is-loading" id="weatherCard">
-    <div class="weather-track" id="wTrack" aria-live="polite">
-      <span class="w-item">Tempo em Imperatriz – MA: buscando a previsão…</span>
-      <span class="w-item dup" aria-hidden="true">Tempo em Imperatriz – MA: buscando a previsão…</span>
-    </div>
-  </div>
-  <p class="w-src" id="wSrc">Atualizando…</p>
-</section>
 
 <header class="hero" id="inicio">
   <div class="wrap">
@@ -4852,6 +4772,16 @@ travaAntiRobo.mem={};
     var cat=garantirCategoria(v);
     return cat?cat.id:"profissionais";
   }
+  /* Ficha fixa do guia reivindicada pelo dono: ao pedir aprovação, a
+     ficha ganha uma linha na tabela empresas com a marca
+     [ic-guia:<slug do nome original>] no fim da descrição (a marca
+     nunca aparece na tela). Enquanto a equipe não aprova
+     (dono_id vazio), essa linha fica escondida: não duplica a ficha
+     nem muda o guia. Depois da aprovação, a linha substitui a ficha
+     fixa no mesmo lugar, com os dados editados pelo dono. */
+  function slugGuia(nome){return norm(nome).replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");}
+  function marcaGuiaFixa(desc){var m=String(desc||"").match(/\[ic-guia:([a-z0-9-]+)\]/);return m?m[1]:"";}
+  function semMarcaGuia(desc){return String(desc||"").replace(/\s*\[ic-guia:[a-z0-9-]+\]\s*/g," ").trim();}
   function empresaParaItem(e){
     if(!e)return null;
     /* texto vindo do banco entra como texto puro, com teto de tamanho:
@@ -4865,7 +4795,7 @@ travaAntiRobo.mem={};
     if(temLinkOuCodigo(end))end="";
     end=end||bairro||"Imperatriz – MA";
     if(bairro&&norm(end).indexOf(norm(bairro))===-1)end=end+" – "+bairro;
-    var desc=textoSeguro(e.descricao,240);
+    var desc=textoSeguro(semMarcaGuia(e.descricao),240);
     if(temLinkOuCodigo(desc))desc="";
     var hora=textoSeguro(e.horario,80);
     if(temLinkOuCodigo(hora))hora="";
@@ -4888,7 +4818,8 @@ travaAntiRobo.mem={};
       insta:limparInstagram(e.instagram)||((norm(nome).indexOf("jj")>-1&&norm(nome).indexOf("tapecaria")>-1)?"jj.tapecaria":""),
       foto:limparFoto(e.foto),
       link:"",
-      comunidade:true,
+      comunidade:!marcaGuiaFixa(e.descricao),
+      guiaFixa:marcaGuiaFixa(e.descricao),
       sbId:e.id||""
     };
   }
@@ -4970,14 +4901,36 @@ travaAntiRobo.mem={};
       return r.json();
     }).then(function(rows){
       if(!Array.isArray(rows)||!rows.length)return;
-      var novos=[];
+      var novos=[], marcasAplicadas={}, mudou=false;
       rows.forEach(function(e){
+        var marca=marcaGuiaFixa(e.descricao);
+        /* ficha fixa ainda aguardando aprovação: escondida, sem
+           duplicar a ficha e sem mudar nada no guia */
+        if(marca&&!e.dono_id)return;
         var item=empresaParaItem(e);
         if(!item)return;
+        if(marca){
+          if(marcasAplicadas[marca])return;
+          var fixa=LISTA.filter(function(x){
+            return !x.sbId&&!x.comunidade&&slugGuia(x.nome)===marca;
+          })[0];
+          if(fixa){
+            /* aprovada: a linha do banco vira a própria ficha fixa,
+               no mesmo lugar da lista, sem criar uma segunda */
+            marcasAplicadas[marca]=true; mudou=true;
+            var tagsFixas=fixa.tags, linkFixo=fixa.link;
+            fixa.cat=item.cat; fixa.nome=item.nome; fixa.desc=item.desc;
+            fixa.end=item.end; fixa.bairro=item.bairro; fixa.hora=item.hora;
+            fixa.fone=item.fone; fixa.insta=item.insta; fixa.foto=item.foto;
+            fixa.sbId=item.sbId; fixa.guiaFixa=marca; fixa.tags=tagsFixas;
+            fixa.link=(linkFixo&&linkFixo.indexOf("instagram.com")===-1)?linkFixo:"";
+            return;
+          }
+        }
         var jaTem=LISTA.some(function(x){return x.sbId&&item.sbId&&x.sbId===item.sbId;});
         if(!jaTem)novos.push(item);
       });
-      if(!novos.length)return;
+      if(!novos.length&&!mudou)return;
       LISTA=novos.concat(LISTA);
       atualizarContagens();
       render();
@@ -5128,11 +5081,11 @@ travaAntiRobo.mem={};
     if(fotoData&&(fotoData.length>200000||fotoData.indexOf("data:image/jpeg;base64,")!==0))
       fotoData=""; /* foto pesada demais: cadastra sem ela, sem barrar */
     var jaCadastrada=LISTA.some(function(x){
-      return x.comunidade&&x.fone===whats&&norm(x.nome)===norm(nome);
+      return x.fone===whats&&norm(x.nome)===norm(nome);
     });
     if(jaCadastrada)return erro(pessoa
-      ? "Esse nome já está no guia com esse WhatsApp 😊 Procura ele na busca do portal pra conferir a ficha."
-      : "Essa empresa já está no guia com esse WhatsApp 😊 Procura ela na busca do portal pra conferir a ficha.","nome");
+      ? "Esse nome já está no guia com esse WhatsApp 😊 Procura ele na busca do portal pra conferir a ficha. Se é você, entra na Área do empresário e reivindica a ficha pra alterar."
+      : "Essa empresa já está no guia com esse WhatsApp 😊 Procura ela na busca do portal pra conferir a ficha. Se a empresa é sua, entra na Área do empresário e reivindica a ficha pra alterar, sem duplicar.","nome");
     var barrado=travaCadastro.conferir(d.get("ic_confirmacao"));
     if(barrado)return erro(barrado);
 
@@ -5344,236 +5297,6 @@ travaAntiRobo.mem={};
   });
   if(vol)vol.addEventListener("input",function(){audio.volume=vol.value/100;});
   marcarAtual();
-})();
-
-/* Previsão do tempo de Imperatriz – MA: Open-Meteo (grátis, sem chave);
-   se ele falhar, tenta o wttr.in. Se os dois falharem, aviso discreto
-   na própria faixa, sem quebrar o resto da página. */
-(function(){
-  var card=document.getElementById("weatherCard");
-  if(!card)return;
-  var trackEl=document.getElementById("wTrack"),
-      srcEl=document.getElementById("wSrc");
-
-  function ic(kind,size){
-    var s=size||44,p="";
-    if(kind==="sol")p='<circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.2 5.2l1.9 1.9M16.9 16.9l1.9 1.9M18.8 5.2l-1.9 1.9M7.1 16.9l-1.9 1.9"/>';
-    else if(kind==="lua")p='<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>';
-    else if(kind==="sol-nuvem")p='<circle cx="8" cy="8" r="3.2"/><path d="M8 1.8v1.8M1.8 8h1.8M3.6 3.6l1.3 1.3M12.4 3.6l-1.3 1.3"/><path d="M10 20.5h8.2a3.8 3.8 0 0 0 .7-7.5 5.2 5.2 0 0 0-10 .9A3.4 3.4 0 0 0 10 20.5z"/>';
-    else if(kind==="nuvem")p='<path d="M7 19.5h10.2a4.3 4.3 0 0 0 .8-8.5 6 6 0 0 0-11.5 1A3.9 3.9 0 0 0 7 19.5z"/>';
-    else if(kind==="chuva")p='<path d="M7 15.5h10.2a4.3 4.3 0 0 0 .8-8.5 6 6 0 0 0-11.5 1A3.9 3.9 0 0 0 7 15.5z"/><path d="M8.5 18.2l-1 2.8M12.5 18.2l-1 2.8M16.5 18.2l-1 2.8"/>';
-    else if(kind==="trovao")p='<path d="M7 14.5h10.2a4.3 4.3 0 0 0 .8-8.5 6 6 0 0 0-11.5 1A3.9 3.9 0 0 0 7 14.5z"/><path d="M12.8 14.8 9.6 19h2.6l-1.4 3.4 4.2-4.8h-2.7l.5-2.8z" fill="currentColor" stroke="none"/>';
-    else if(kind==="neblina")p='<path d="M7 13.5h10.2a4.3 4.3 0 0 0 .8-8.5 6 6 0 0 0-11.5 1A3.9 3.9 0 0 0 7 13.5z"/><path d="M5 17.5h14M7.5 20.8h9"/>';
-    else p='<path d="M7 19.5h10.2a4.3 4.3 0 0 0 .8-8.5 6 6 0 0 0-11.5 1A3.9 3.9 0 0 0 7 19.5z"/>';
-    return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
-  }
-  var drop='<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.7s6.5 7.2 6.5 12a6.5 6.5 0 1 1-13 0c0-4.8 6.5-12 6.5-12z"/></svg>';
-
-  /* Código do tempo (WMO, Open-Meteo) -> texto em português + ícone */
-  function condicao(code,isDay){
-    var dia=isDay!==0;
-    if(code===0)return{t:dia?"Céu limpo":"Noite limpa",i:dia?"sol":"lua"};
-    if(code===1)return{t:dia?"Quase limpo":"Quase limpo",i:dia?"sol":"lua"};
-    if(code===2)return{t:"Parcialmente nublado",i:dia?"sol-nuvem":"nuvem"};
-    if(code===3)return{t:"Nublado",i:"nuvem"};
-    if(code===45||code===48)return{t:"Neblina",i:"neblina"};
-    if(code>=51&&code<=57)return{t:"Garoa",i:"chuva"};
-    if(code>=61&&code<=67)return{t:"Chuva",i:"chuva"};
-    if(code>=71&&code<=77)return{t:"Neve",i:"nuvem"};
-    if(code>=80&&code<=82)return{t:"Pancadas de chuva",i:"chuva"};
-    if(code===85||code===86)return{t:"Pancadas de neve",i:"nuvem"};
-    if(code===95)return{t:"Trovoadas",i:"trovao"};
-    if(code===96||code===99)return{t:"Trovoadas com granizo",i:"trovao"};
-    return{t:"Tempo variando",i:"nuvem"};
-  }
-  /* Cor da faixa de acordo com o céu/nuvens do momento em Imperatriz:
-     noite (is_day=0 da fonte, ou hora local fora de 6h–18h) manda na cor;
-     de dia, chuva/garoa/trovoadas vêm primeiro e o resto segue a
-     cobertura de nuvens (cloud_cover da fonte; sem ela, estima pelo código). */
-  function temaCeu(code,isDay,nuvens){
-    if(isDay===0||isDay==="0")return"noite";
-    if((code>=51&&code<=67)||(code>=80&&code<=82)||code>=95)return"chuva";
-    var cob=(nuvens==null||isNaN(nuvens))?null:+nuvens;
-    if(cob==null)cob=(code===0?0:code===1?20:code===2?50:90);
-    if(code===3||code===45||code===48)cob=Math.max(cob,70);
-    if(cob<=25)return"sol";
-    if(cob<=65)return"poucas-nuvens";
-    return"nublado";
-  }
-  function pintarCeu(tema){
-    card.classList.remove("w-sol","w-poucas-nuvens","w-nublado","w-chuva","w-noite");
-    card.classList.add("w-"+tema);
-    card.setAttribute("data-ceu",tema);
-  }
-  function ehDiaLocal(){
-    try{
-      var h=+new Intl.DateTimeFormat("pt-BR",{hour:"numeric",hour12:false,timeZone:"America/Fortaleza"}).format(new Date());
-      return h>=6&&h<18;
-    }catch(e){return true;}
-  }
-  /* Enquanto a previsão carrega, a faixa já nasce na cor da hora local */
-  pintarCeu(ehDiaLocal()?"sol":"noite");
-  function diaSemana(iso){
-    var p=String(iso).split("-");
-    var d=new Date(+p[0],+p[1]-1,+p[2]);
-    var nome=d.toLocaleDateString("pt-BR",{weekday:"short"}).replace(".","");
-    return nome+" "+p[2]+"/"+p[1];
-  }
-  function grau(v){return (v==null||isNaN(v))?"—":Math.round(v)+"°";}
-  /* Monta a faixa rolando: itens do tempo + cópia pra volta sem emenda */
-  function faixa(itens){
-    function linha(dup){
-      return itens.map(function(html){
-        return '<span class="w-item'+(dup?' dup':'')+'"'+(dup?' aria-hidden="true"':'')+'>'+html+'</span>';
-      }).join("");
-    }
-    trackEl.innerHTML=linha(false)+linha(true);
-    /* Velocidade de leitura constante, seja qual for o tamanho do texto */
-    trackEl.style.animation="none";
-    void trackEl.offsetWidth;
-    trackEl.style.animation="";
-    var meia=trackEl.scrollWidth/2;
-    if(meia>0)trackEl.style.animationDuration=Math.max(24,Math.min(64,meia/72))+"s";
-  }
-  function mostrar(d){
-    card.classList.remove("is-loading");
-    pintarCeu(temaCeu(d.code,d.isDay,d.nuvens));
-    var c=condicao(d.code,d.isDay);
-    var itens=[ic(c.i,24)+' Tempo em Imperatriz – MA: <b>'+grau(d.temp)+'</b> '+c.t];
-    if(d.sensacao!=null&&isFinite(d.sensacao))itens.push('Sensação de '+grau(d.sensacao));
-    if(d.umidade!=null&&isFinite(d.umidade))itens.push('Umidade do ar '+Math.round(d.umidade)+'%');
-    if(d.maxHoje!=null&&isFinite(d.maxHoje)&&d.minHoje!=null&&isFinite(d.minHoje))
-      itens.push(ic("sol",20)+' Hoje: máxima '+grau(d.maxHoje)+' · mínima '+grau(d.minHoje));
-    if(d.chuvaHoje!=null&&isFinite(d.chuvaHoje))
-      itens.push('<span class="w-rain">'+drop+' Chance de chuva hoje: '+Math.round(d.chuvaHoje)+'%</span>');
-    d.dias.forEach(function(dia){
-      var cc=condicao(dia.code,1);
-      itens.push(ic(cc.i,20)+' '+diaSemana(dia.data)+': '+cc.t+' · '+grau(dia.max)+' / '+grau(dia.min)+
-        (dia.chuva!=null&&isFinite(dia.chuva)?' · <span class="w-rain">'+drop+Math.round(dia.chuva)+'% de chuva</span>':''));
-    });
-    /* No celular é uma linha só correndo: a fonte/horário vai como
-       último item do letreiro, sem linha separada embaixo. */
-    if(d.fonte&&window.matchMedia&&window.matchMedia("(max-width:600px)").matches)itens.push(d.fonte);
-    faixa(itens);
-    srcEl.innerHTML=d.fonte;
-  }
-  function falhou(){
-    card.classList.remove("is-loading");
-    pintarCeu(ehDiaLocal()?"nublado":"noite");
-    faixa([ic("nuvem",22)+' Previsão do tempo de Imperatriz indisponível agora — tente de novo daqui a pouco']);
-    srcEl.textContent="";
-  }
-  function buscar(url,limiteMs){
-    var ctrl=("AbortController" in window)?new AbortController():null;
-    var timer=ctrl?setTimeout(function(){ctrl.abort();},limiteMs||9000):null;
-    return fetch(url,ctrl?{signal:ctrl.signal}:undefined).then(function(r){
-      if(timer)clearTimeout(timer);
-      if(!r.ok)throw new Error("http "+r.status);
-      return r.json();
-    },function(e){if(timer)clearTimeout(timer);throw e;});
-  }
-
-  /* Fonte 1: Open-Meteo. Fonte 2: wttr.in. As duas são buscadas ao
-     mesmo tempo e vale a primeira que responder com dado válido:
-     antes era uma depois da outra, e se a primeira demorava (ou
-     recusava por limite diário do IP, comum no 4G), a faixa ficava
-     travada em "buscando" ou caía no "indisponível". */
-  function fonteOpenMeteo(){
-    var url="https://api.open-meteo.com/v1/forecast?latitude=-5.5265&longitude=-47.4917"+
-      "&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,cloud_cover"+
-      "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max"+
-      "&timezone=America%2FFortaleza&forecast_days=5";
-    return buscar(url,8000).then(function(j){
-      if(!j||!j.current||!j.daily||!j.daily.time||!j.daily.time.length)throw new Error("sem dados");
-      if(!isFinite(j.current.temperature_2m))throw new Error("sem temperatura");
-      var dias=[];
-      for(var i=1;i<j.daily.time.length&&dias.length<4;i++){
-        dias.push({data:j.daily.time[i],code:j.daily.weather_code[i],
-          max:j.daily.temperature_2m_max[i],min:j.daily.temperature_2m_min[i],
-          chuva:j.daily.precipitation_probability_max?j.daily.precipitation_probability_max[i]:null});
-      }
-      var hora=String(j.current.time||"").slice(11,16).replace(":", "h");
-      return {
-        temp:j.current.temperature_2m,sensacao:j.current.apparent_temperature,
-        umidade:j.current.relative_humidity_2m,code:j.current.weather_code,isDay:j.current.is_day,
-        nuvens:j.current.cloud_cover,
-        maxHoje:j.daily.temperature_2m_max[0],minHoje:j.daily.temperature_2m_min[0],
-        chuvaHoje:j.daily.precipitation_probability_max?j.daily.precipitation_probability_max[0]:null,
-        dias:dias,
-        fonte:(hora?"Atualizado às "+hora+" · ":"")+'Fonte: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>'
-      };
-    });
-  }
-  function fonteWttr(){
-    /* wttr.in é mais lento: ganha um prazo maior pra responder */
-    return buscar("https://wttr.in/-5.5265,-47.4917?format=j1",14000).then(function(j){
-      var atual=j.current_condition&&j.current_condition[0];
-      if(!atual||!j.weather||!j.weather.length)throw new Error("sem dados");
-      if(!isFinite(parseFloat(atual.temp_C)))throw new Error("sem temperatura");
-      function codigoWttr(code){
-        code=+code;
-        if(code===113)return 0; if(code===116)return 2;
-        if(code===119||code===122)return 3;
-        if(code===143||code===248||code===260)return 45;
-        if(code===200||code===386||code===389||code===392||code===395)return 95;
-        if(code===176||code===353||code===356||code===359)return 80;
-        if(code>=263&&code<=284)return 51;
-        if(code>=293&&code<=314)return 61;
-        return 3;
-      }
-      function chuvaDoDia(dia){
-        var max=null;
-        (dia.hourly||[]).forEach(function(h){
-          var v=parseFloat(h.chanceofrain);
-          if(!isNaN(v)&&(max==null||v>max))max=v;
-        });
-        return max;
-      }
-      /* A lista do wttr.in vem na data UTC: à noite em Imperatriz ela
-         já virou o dia seguinte. Acha o dia de hoje no fuso da cidade
-         pra máxima/mínima de "hoje" não virem trocadas. */
-      var hojeLocal="";
-      try{hojeLocal=new Intl.DateTimeFormat("en-CA",{year:"numeric",month:"2-digit",day:"2-digit",timeZone:"America/Fortaleza"}).format(new Date());}catch(e){}
-      var ini=0;
-      for(var k=0;k<j.weather.length;k++){if(j.weather[k].date===hojeLocal){ini=k;break;}}
-      var dias=[];
-      for(var i=ini+1;i<j.weather.length&&dias.length<4;i++){
-        var d=j.weather[i],meio=d.hourly&&d.hourly[4];
-        dias.push({data:d.date,code:codigoWttr(meio?meio.weatherCode:119),
-          max:parseFloat(d.maxtempC),min:parseFloat(d.mintempC),chuva:chuvaDoDia(d)});
-      }
-      return {
-        temp:parseFloat(atual.temp_C),sensacao:parseFloat(atual.FeelsLikeC),
-        umidade:parseFloat(atual.humidity),code:codigoWttr(atual.weatherCode),
-        nuvens:parseFloat(atual.cloudcover),
-        isDay:ehDiaLocal()?1:0,
-        maxHoje:parseFloat(j.weather[ini].maxtempC),minHoje:parseFloat(j.weather[ini].mintempC),
-        chuvaHoje:chuvaDoDia(j.weather[ini]),dias:dias,
-        fonte:'Fonte: <a href="https://wttr.in/Imperatriz" target="_blank" rel="noopener">wttr.in</a>'
-      };
-    });
-  }
-
-  var jaMostrou=false;
-  function carregar(tentativa){
-    var fontes=[fonteOpenMeteo(),fonteWttr()], falhas=0, pronto=false;
-    fontes.forEach(function(p){
-      p.then(function(d){
-        if(pronto)return;
-        pronto=true; jaMostrou=true; mostrar(d);
-      },function(){
-        falhas++;
-        if(pronto||falhas<fontes.length)return;
-        /* as duas falharam: tenta de novo uma vez, sem pressa;
-           se já tinha previsão na tela, mantém a que está */
-        if(tentativa<1)setTimeout(function(){carregar(tentativa+1);},5000);
-        else if(!jaMostrou)falhou();
-      });
-    });
-  }
-  carregar(0);
-  /* Quem deixa o portal aberto vê o tempo atualizar sozinho */
-  setInterval(function(){carregar(0);},30*60*1000);
 })();
 
 /* Fileira correndo pro lado sem tremer — Stories das empresas e
@@ -8530,7 +8253,7 @@ function responderChat(pergunta){
       +'<div class="pv-acoes"><button type="button" class="pv-btn ouro" data-cia-ir="#empregos">Ver empregos e vagas →</button></div>';
   }
   if(/\b(cadastrar minha empresa|cadastro gratis|anunciar|destaque|area do empresario|meu cadastro|minha empresa)\b/.test(qn)){
-    return '<p>Empresa no guia é <b>grátis e aparece na hora</b>: é só preencher o cadastro aqui no portal. Na <b>Área do empresário</b>, o dono entra com e-mail e senha, reivindica a própria empresa e, depois da aprovação da equipe do Imperatriz Conecta, cuida do cadastro e dos produtos dela. Pra aparecer nos <b>Destaques da cidade</b>, chama a gente no WhatsApp <b>(99) 98406-9677</b>.</p>'
+    return '<p>Empresa no guia é <b>grátis e aparece na hora</b>: é só preencher o cadastro aqui no portal. Na <b>Área do empresário</b>, o dono entra com e-mail e senha, reivindica a própria empresa que já está no guia (inclusive ficha fixa) e, depois da aprovação da equipe do Imperatriz Conecta, altera a mesma ficha — sem duplicar — e cuida dos produtos dela. Pra aparecer nos <b>Destaques da cidade</b>, chama a gente no WhatsApp <b>(99) 98406-9677</b>.</p>'
       +'<div class="pv-acoes"><button type="button" class="pv-btn ouro" data-cia-ir="#anuncie">Cadastrar minha empresa grátis</button>'
       +'<button type="button" class="pv-btn" data-pv-open="empresario">Conhecer a área do empresário</button></div>';
   }
@@ -8741,6 +8464,23 @@ function capturar(p){
 function empresaBancoPorId(id){
   return empEmpresasBanco.filter(function(e){return e.id===id;})[0]||null;
 }
+/* Ficha fixa do guia: a marca [ic-guia:<slug>] no fim da descrição da
+   linha em empresas liga a linha à ficha original do guia. Sem
+   aprovação (dono_id vazio) a linha fica escondida no guia; aprovada,
+   ela substitui a ficha fixa sem duplicar. A marca nunca aparece
+   nas telas: sai da descrição ao mostrar e volta ao salvar. */
+function slugGuiaEmp(nome){return norm(nome).replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");}
+function marcaGuiaEmp(desc){var m=String(desc||"").match(/\[ic-guia:([a-z0-9-]+)\]/);return m?m[1]:"";}
+function semMarcaGuiaEmp(desc){return String(desc||"").replace(/\s*\[ic-guia:[a-z0-9-]+\]\s*/g," ").trim();}
+function fichaFixaPorMarca(marca){
+  return LISTA.filter(function(x){return slugGuiaEmp(x.nome)===marca;})[0]||null;
+}
+function linhaGuiaFixa(marca){
+  var candidatas=empEmpresasBanco.filter(function(e){return marcaGuiaEmp(e.descricao)===marca;});
+  if(!candidatas.length)return null;
+  var aprovada=candidatas.filter(function(e){return e.dono_id;})[0];
+  return aprovada||candidatas[candidatas.length-1];
+}
 function minhasEmpresas(){
   if(!empAuth.user)return [];
   return empEmpresasBanco.filter(function(e){return e.dono_id&&e.dono_id===empAuth.user.id;});
@@ -8858,19 +8598,22 @@ function abrirPainelEmpresa(row,silencioso){
     }
     return;
   }
-  var item=LISTA.filter(function(x){return x.sbId===row.id;})[0]||null;
+  var marcaFixa=marcaGuiaEmp(row.descricao);
+  var item=LISTA.filter(function(x){return x.sbId===row.id;})[0]
+    ||(marcaFixa?fichaFixaPorMarca(marcaFixa):null);
+  if(item){item.sbId=row.id;if(marcaFixa)item.guiaFixa=marcaFixa;}
   empRef=item||{cat:catById[row.categoria]?row.categoria:"profissionais",
-    nome:row.nome,desc:row.descricao||"",end:row.endereco||"",hora:row.horario||"",
+    nome:row.nome,desc:semMarcaGuiaEmp(row.descricao),end:row.endereco||"",hora:row.horario||"",
     fone:String(row.whatsapp||""),insta:handleInsta(row.instagram),bairro:row.bairro||"",
-    comunidade:true,sbId:row.id,tags:row.bairro?[row.bairro]:[]};
+    comunidade:!marcaFixa,guiaFixa:marcaFixa,sbId:row.id,tags:row.bairro?[row.bairro]:[]};
   empAtual={
     sbId:row.id,
-    cat:item?item.cat:(catById[row.categoria]?row.categoria:"profissionais"),
+    cat:catById[row.categoria]?row.categoria:(item?item.cat:"profissionais"),
     categoriaBanco:row.categoria||"",
-    nome:row.nome||"",desc:row.descricao||"",end:row.endereco||"",
+    nome:row.nome||"",desc:semMarcaGuiaEmp(row.descricao),end:row.endereco||"",
     bairro:row.bairro||"",hora:row.horario||"",
     fone:String(row.whatsapp||""),insta:handleInsta(row.instagram),
-    foto:fotoValidaBanco(row.foto),comunidade:true
+    foto:fotoValidaBanco(row.foto),comunidade:!marcaFixa,guiaFixa:marcaFixa
   };
   empAtual.catInicial=empAtual.cat;
   empTab="cadastro";empFotoNova=null;empRemoverFoto=false;empRascunhoCadastro=null;empRascunhoProduto=null;
@@ -8916,9 +8659,9 @@ function renderLoginEmpresario(corpo){
       :"Entrar")+'</button></form>'
     +'<div class="pv-card" style="margin-top:16px"><h3>Como funciona a proteção</h3>'
     +'<p><b>1.</b> Você cria a conta com e-mail e senha.</p>'
-    +'<p><b>2.</b> Escolhe a sua empresa cadastrada e toca <b>“Essa empresa é minha”</b>.</p>'
+    +'<p><b>2.</b> Escolhe a sua empresa <b>que já está no guia</b> — cadastrada pelo formulário ou ficha fixa do guia — e toca <b>“Essa empresa é minha”</b>.</p>'
     +'<p><b>3.</b> <b>A equipe do Imperatriz Conecta aprova</b> a reivindicação.</p>'
-    +'<p style="margin-bottom:0"><b>4.</b> Aprovado, o painel abre <b>só da sua empresa</b>: cadastro com foto, Instagram opcional e produtos com até 3 fotos. Sem login ou sem aprovação, ninguém abre painel de empresa alheia.</p></div>'
+    +'<p style="margin-bottom:0"><b>4.</b> Aprovado, o painel abre <b>só da sua empresa</b>: você altera nome, categoria, WhatsApp, endereço, bairro, horário, descrição, Instagram e foto da <b>mesma ficha do guia, sem duplicar</b>, e cadastra produtos com até 3 fotos. Sem login ou sem aprovação, ninguém abre painel de empresa alheia.</p></div>'
     +'<p class="pv-meta" style="margin:14px 0 0">Ainda não tem empresa no portal? O cadastro no guia é grátis e aparece na hora — depois você reivindica ela aqui.</p>'
     +'<div class="pv-acoes"><button type="button" class="pv-btn" data-emp-ir="#anuncie">Cadastrar minha empresa grátis</button></div>';
   corpo.innerHTML=html;
@@ -8949,13 +8692,24 @@ function renderContaEmpresario(corpo){
     html+=pendentes.length?pendentes.map(function(r){
       var emp=empresaBancoPorId(r.empresa_id);
       var chaveA=r.id+"|1", chaveR=r.id+"|0";
-      return '<div class="pv-card"><div class="pv-selos"><span class="pv-badge">Pendente</span></div>'
+      var marcaAdm=emp?marcaGuiaEmp(emp.descricao):"";
+      var fixaAdm=marcaAdm?fichaFixaPorMarca(marcaAdm):null;
+      var jaTemDonoFixa=marcaAdm&&empEmpresasBanco.some(function(e){
+        return e.id!==r.empresa_id&&e.dono_id&&marcaGuiaEmp(e.descricao)===marcaAdm;
+      });
+      return '<div class="pv-card"><div class="pv-selos"><span class="pv-badge">Pendente</span>'
+        +(marcaAdm?'<span class="pv-badge">Ficha fixa do guia</span>':"")+'</div>'
         +'<h3>'+esc(emp?emp.nome:"Empresa "+String(r.empresa_id).slice(0,8))+'</h3>'
         +'<p class="pv-meta">Quem pediu: usuário <b>'+esc(String(r.user_id).slice(0,8))+'…</b>'
         +(r.criado_em?" · "+esc(dataCurta(r.criado_em)):"")
-        +(emp&&emp.whatsapp?"<br>WhatsApp da ficha: "+esc(foneFmt(String(emp.whatsapp))):"")
+        +(fixaAdm&&fixaAdm.fone?"<br>WhatsApp que já estava na ficha do guia: "+esc(foneFmt(String(fixaAdm.fone)))
+          :emp&&emp.whatsapp?"<br>WhatsApp informado no pedido: "+esc(foneFmt(String(emp.whatsapp))):"")
         +(emp&&emp.endereco?"<br>📍 "+esc(emp.endereco):"")+'</p>'
-        +'<p class="pv-meta">Confere com o lojista pelo WhatsApp da ficha antes de aprovar — o pedido guarda só o código do usuário, sem e-mail. Aprovar grava essa pessoa como dona da empresa e recusa as outras reivindicações pendentes dela.</p>'
+        +(marcaAdm?'<p class="pv-meta">É uma <b>ficha fixa do guia</b>: aprovar torna essa mesma ficha editável pelo dono aprovado, <b>sem duplicar</b> a empresa no guia.'
+          +(fixaAdm&&!fixaAdm.fone?" A ficha não tinha WhatsApp no guia, então o número acima foi informado por quem pediu — confirma a identidade por outro caminho (Instagram da ficha, ligação, presencial) antes de aprovar.":"")
+          +(jaTemDonoFixa?" <b>Atenção:</b> essa ficha já tem outro dono aprovado; aprovar aqui passaria a edição pra esta pessoa.":"")
+          +'</p>':"")
+        +'<p class="pv-meta">Confere com o lojista antes de aprovar — o pedido guarda só o código do usuário, sem e-mail. Aprovar grava essa pessoa como dona da empresa e recusa as outras reivindicações pendentes dela.</p>'
         +'<div class="pv-acoes">'
         +'<button type="button" class="pv-btn ouro" data-emp-decidir="'+esc(r.id)+'" data-aprovar="1"'+(empOcupado?" disabled":"")+'>'
         +(empConfirmarDecisao===chaveA?"Confirmar aprovação":"Aprovar dono")+'</button>'
@@ -8969,7 +8723,8 @@ function renderContaEmpresario(corpo){
   if(minhas.length){
     html+='<h3 style="color:#ffd60a;margin:18px 0 10px">Sua empresa aprovada</h3>'
       +minhas.map(function(e){
-        return '<div class="pv-card"><div class="pv-selos"><span class="pv-badge aberto">Dono aprovado</span></div>'
+        return '<div class="pv-card"><div class="pv-selos"><span class="pv-badge aberto">Dono aprovado</span>'
+          +(marcaGuiaEmp(e.descricao)?'<span class="pv-badge">Ficha do guia</span>':"")+'</div>'
           +'<h3>'+esc(e.nome)+'</h3>'
           +'<p class="pv-meta">'+(e.endereco?"📍 "+esc(e.endereco):"")+'</p>'
           +'<div class="pv-acoes"><button type="button" class="pv-btn ouro" data-emp-abrir="'+esc(e.id)+'">Abrir o painel da minha empresa</button></div></div>';
@@ -8993,31 +8748,48 @@ function renderContaEmpresario(corpo){
           +'<h3>'+esc(nome)+'</h3><p class="pv-meta" style="margin:0">Essa reivindicação foi recusada. Se a empresa é sua mesmo, chama no WhatsApp (99) 98406-9677 pra gente conferir.</p></div>';
       }).join("");
   }
-  var ordenadas=empEmpresasBanco.slice().sort(function(a,b){
-    return String(a.nome||"").localeCompare(String(b.nome||""),"pt-BR");
+  /* A lista junta as empresas do banco (cadastro grátis) e TODAS as
+     fichas fixas do guia que ainda não têm linha no banco: o dono de
+     qualquer empresa do guia reivindica a própria ficha aqui. */
+  var marcasComLinha={};
+  empEmpresasBanco.forEach(function(e){
+    var m=marcaGuiaEmp(e.descricao); if(m)marcasComLinha[m]=true;
   });
+  var opcoesReivindicar=empEmpresasBanco.map(function(e){
+    var pedido=minhaReivindicacao(e.id), motivo="";
+    if(e.dono_id&&empAuth.user&&e.dono_id===empAuth.user.id)motivo=" — já é sua (dono aprovado)";
+    else if(e.dono_id)motivo=" — já tem dono aprovado";
+    else if(pedido&&pedido.status==="pendente")motivo=" — aguardando aprovação";
+    else if(pedido&&pedido.status==="recusado")motivo=" — reivindicação recusada";
+    var rotulo=esc(e.nome)+(e.bairro?" — "+esc(e.bairro):"")
+      +(marcaGuiaEmp(e.descricao)?" — ficha do guia":"")+esc(motivo);
+    return {nome:String(e.nome||""),html:'<option value="'+esc(e.id)+'" data-nome="'+esc(norm(e.nome||""))+'"'+(motivo?" disabled":"")+'>'+rotulo+'</option>'};
+  });
+  LISTA.forEach(function(x){
+    if(x.comunidade||x.sbId)return;
+    var slug=slugGuiaEmp(x.nome);
+    if(marcasComLinha[slug])return;
+    var bairroFixo=(typeof bairroDoItem==="function")?bairroDoItem(x):"";
+    opcoesReivindicar.push({nome:String(x.nome||""),
+      html:'<option value="guia:'+esc(slug)+'" data-nome="'+esc(norm(x.nome||""))+'">'
+        +esc(x.nome)+(bairroFixo?" — "+esc(bairroFixo):"")+' — ficha do guia</option>'});
+  });
+  opcoesReivindicar.sort(function(a,b){return a.nome.localeCompare(b.nome,"pt-BR");});
   html+='<h3 style="color:#ffd60a;margin:18px 0 10px">Essa empresa é minha</h3>'
-    +'<p class="pv-meta" style="margin:0 0 12px">Escolha a <b>sua empresa já cadastrada no portal</b> e envie a reivindicação. Ela fica <b>pendente</b> até a equipe do Imperatriz Conecta aprovar — ninguém ganha acesso só por pedir.</p>'
+    +'<p class="pv-meta" style="margin:0 0 12px">Escolha a <b>sua empresa que já está no guia</b> — tanto faz se entrou pelo cadastro grátis ou se é uma <b>ficha fixa do guia</b> — e envie a reivindicação. Ela fica <b>pendente, aguardando aprovação da equipe do Imperatriz Conecta</b>: ninguém ganha acesso só por pedir, e nada muda no guia antes da aprovação. Depois de aprovado, você altera a <b>mesma ficha</b>, sem duplicar a empresa.</p>'
     +'<form id="empReivindicarForm">'
     +'<label class="pv-campo"><span>Buscar sua empresa</span><input type="search" id="empBuscaEmpresa" placeholder="Digite o nome da sua empresa…" autocomplete="off"></label>'
-    +'<label class="pv-campo"><span>Sua empresa cadastrada</span><select id="empEscolha" required>'
+    +'<label class="pv-campo"><span>Sua empresa no guia</span><select id="empEscolha" required>'
     +'<option value="">Escolha a empresa…</option>'
-    +ordenadas.map(function(e){
-      var pedido=minhaReivindicacao(e.id), motivo="";
-      if(e.dono_id&&empAuth.user&&e.dono_id===empAuth.user.id)motivo=" — já é sua (dono aprovado)";
-      else if(e.dono_id)motivo=" — já tem dono aprovado";
-      else if(pedido&&pedido.status==="pendente")motivo=" — aguardando aprovação";
-      else if(pedido&&pedido.status==="recusado")motivo=" — reivindicação recusada";
-      return '<option value="'+esc(e.id)+'" data-nome="'+esc(norm(e.nome||""))+'"'+(motivo?" disabled":"")+'>'
-        +esc(e.nome)+(e.bairro?" — "+esc(e.bairro):"")+esc(motivo)+'</option>';
-    }).join("")
+    +opcoesReivindicar.map(function(o){return o.html;}).join("")
     +'</select></label>'
+    +'<label class="pv-campo"><span>WhatsApp da empresa (só se a ficha ainda não tiver um no guia)</span><input id="empWhatsReivindicacao" inputmode="tel" placeholder="(99) 90000-0000" autocomplete="tel"><small class="pv-meta">Se a sua ficha já mostra um WhatsApp no guia, deixa vazio: a equipe confere por aquele número. Se escrever um número aqui, ele fica gravado no cadastro da ficha pra equipe conferir e, aprovado, vira o WhatsApp público dela. Não quer deixar o número antes da aprovação? Chama a equipe no WhatsApp (99) 98406-9677.</small></label>'
     +'<label class="emp-check"><input type="checkbox" id="empConfirmoDono" required><span>Confirmo que sou o dono ou responsável por essa empresa e que a equipe do Imperatriz Conecta pode conferir antes de aprovar.</span></label>'
     +'<button type="submit" class="pv-btn ouro bloco" id="empReivindicarBtn"'+((empOcupado||empProtecaoAtiva===false)?" disabled":"")+'>'
     +(empOcupado?"Enviando…":"Essa empresa é minha — pedir aprovação")+'</button>'
     +(empProtecaoAtiva===false?notaReivindicacaoTravadaHTML():"")
     +'</form>'
-    +'<p class="pv-meta" style="margin:14px 0 0">Não achou sua empresa na lista? Empresas fixas do guia precisam primeiro do <b>cadastro grátis</b> pra entrar no banco e poderem ser reivindicadas. Cadastra, toca em <b>Atualizar</b> aqui em cima e ela aparece na lista.</p>'
+    +'<p class="pv-meta" style="margin:14px 0 0">Sua empresa <b>ainda não está no guia</b>? Aí sim: faz o <b>cadastro grátis</b> (aparece na hora, como sempre), toca em <b>Atualizar</b> aqui em cima e reivindica ela nesta lista. Se ela já está no guia, <b>não cadastra de novo</b> — reivindica a ficha que já existe, pra não duplicar.</p>'
     +'<div class="pv-acoes"><button type="button" class="pv-btn" data-emp-ir="#anuncie">Cadastrar minha empresa grátis</button></div>';
   corpo.innerHTML=html;
 }
@@ -9386,23 +9158,65 @@ $("pvEmpresario").addEventListener("submit",function(ev){
   }
   if(ev.target.id==="empReivindicarForm"){
     if(empOcupado)return;
-    var empresaId=$("empEscolha").value;
+    var escolha=$("empEscolha").value;
     empLimparMensagens();
-    if(!empresaId){empErro="Escolhe a sua empresa na lista primeiro.";renderEmpresario();return;}
+    if(!escolha){empErro="Escolhe a sua empresa na lista primeiro.";renderEmpresario();return;}
     if(!$("empConfirmoDono").checked){
       empErro="Marca a confirmação de que você é o dono ou responsável pela empresa.";renderEmpresario();return;
     }
-    var empresa=empresaBancoPorId(empresaId);
+    /* Ficha fixa do guia (valor "guia:<slug>"): ainda não tem linha no
+       banco. A linha nasce agora, marcada e escondida no guia, só pra
+       segurar a reivindicação — a ficha continua igual pra todo mundo
+       até a equipe aprovar. Aprovada, essa linha vira a própria ficha
+       editável, sem duplicar a empresa. */
+    var marcaEscolhida=escolha.indexOf("guia:")===0?escolha.slice(5):"";
+    var fixaEscolhida=marcaEscolhida?fichaFixaPorMarca(marcaEscolhida):null;
+    if(marcaEscolhida&&!fixaEscolhida){
+      empErro="Não achei essa ficha no guia. Toca em Atualizar e escolhe de novo.";renderEmpresario();return;
+    }
+    var whatsDaFicha=fixaEscolhida?validarWhatsAppEmp(fixaEscolhida.fone||""):"";
+    var whatsDigitado=validarWhatsAppEmp($("empWhatsReivindicacao")?$("empWhatsReivindicacao").value:"");
+    if(fixaEscolhida&&!whatsDaFicha&&!whatsDigitado){
+      empErro="Essa ficha ainda não tem WhatsApp no guia. Escreve o WhatsApp da sua empresa no campo acima pra equipe poder conferir e aprovar.";
+      renderEmpresario();return;
+    }
+    var empresa=marcaEscolhida?null:empresaBancoPorId(escolha);
+    var nomePedido=fixaEscolhida?fixaEscolhida.nome:(empresa?empresa.nome:"sua empresa");
     empOcupado=true;renderEmpresario();
     garantirSessao().then(function(){
+      if(!marcaEscolhida)return escolha;
+      var existente=linhaGuiaFixa(marcaEscolhida);
+      if(existente)return existente.id;
+      var sufixoMarca="\n\n[ic-guia:"+marcaEscolhida+"]";
+      var descFixa=semMarcaGuiaEmp(fixaEscolhida.desc||"");
+      return sbPedido("/rest/v1/empresas",{
+        method:"POST",prefer:"return=representation",
+        body:{
+          nome:String(fixaEscolhida.nome||"").slice(0,80),
+          categoria:fixaEscolhida.cat,
+          whatsapp:whatsDaFicha||whatsDigitado,
+          instagram:fixaEscolhida.insta?"@"+fixaEscolhida.insta:null,
+          endereco:String(fixaEscolhida.end||"Imperatriz – MA").slice(0,200),
+          bairro:((typeof bairroDoItem==="function")?bairroDoItem(fixaEscolhida):"")||null,
+          horario:String(fixaEscolhida.hora||"").slice(0,80)||null,
+          descricao:descFixa.slice(0,500-sufixoMarca.length)+sufixoMarca,
+          foto:(fixaEscolhida.foto&&fixaEscolhida.foto.indexOf("data:image/")===0)?fixaEscolhida.foto:null
+        }}).then(function(rows){
+        if(!Array.isArray(rows)||!rows.length)
+          throw new Error("o banco não gravou a ficha pra reivindicação (permissão recusada). Nada mudou no guia.");
+        empEmpresasBanco.unshift(rows[0]);
+        return rows[0].id;
+      });
+    }).then(function(empresaId){
       return sbPedido("/rest/v1/reivindicacoes",{
         method:"POST",prefer:"return=representation",
         body:{empresa_id:empresaId,user_id:empAuth.user.id,status:"pendente"}});
     }).then(function(rows){
       empOcupado=false;
       if(Array.isArray(rows)&&rows.length)empReivindicacoes.unshift(rows[0]);
-      empSucesso="Pedido enviado pra "+(empresa?empresa.nome:"sua empresa")
-        +". Agora é aguardando aprovação da equipe do Imperatriz Conecta — o painel só abre depois que ela aprovar.";
+      empSucesso="Pedido enviado pra "+nomePedido
+        +". Agora é aguardando aprovação da equipe do Imperatriz Conecta — o painel só abre depois que ela aprovar"
+        +(fixaEscolhida?", e aí você altera essa mesma ficha do guia, sem duplicar a empresa.":".");
       renderEmpresario();
       empDadosCarregados=false;
       return carregarDadosEmpresario();
@@ -9431,13 +9245,19 @@ $("pvEmpresario").addEventListener("submit",function(ev){
     var categoriaBanco=catEscolhida===empAtual.catInicial
       ?empAtual.categoriaBanco
       :(catById[catEscolhida]&&catById[catEscolhida].comunidade?catById[catEscolhida].nome:catEscolhida);
+    /* ficha fixa: a marca que liga a linha à ficha do guia volta pra
+       descrição ao salvar (invisível nas telas), mesmo se o dono
+       mudar nome ou categoria — assim nunca duplica no guia */
+    var sufixoGuia=empAtual.guiaFixa?"\n\n[ic-guia:"+empAtual.guiaFixa+"]":"";
+    var descDigitada=semMarcaGuiaEmp($("empDesc").value.trim());
     var corpo={
       nome:nome,categoria:categoriaBanco,whatsapp:whats,
       instagram:insta?"@"+insta:null,
       endereco:$("empEnd").value.trim()||null,
       bairro:$("empBairro").value.trim()||null,
       horario:$("empHora").value.trim()||null,
-      descricao:$("empDesc").value.trim()||null,
+      descricao:descDigitada?descDigitada.slice(0,500-sufixoGuia.length)+sufixoGuia
+        :(sufixoGuia?sufixoGuia.trim():null),
       foto:empFotoNova||(empRemoverFoto?null:(empAtual.foto||null))
     };
     empOcupado=true;renderEmpresario();
@@ -9457,7 +9277,7 @@ $("pvEmpresario").addEventListener("submit",function(ev){
       empAtual.fone=String(row.whatsapp||whats);
       empAtual.insta=handleInsta(row.instagram);
       empAtual.end=row.endereco||"";empAtual.bairro=row.bairro||"";
-      empAtual.hora=row.horario||"";empAtual.desc=row.descricao||"";
+      empAtual.hora=row.horario||"";empAtual.desc=semMarcaGuiaEmp(row.descricao);
       empAtual.foto=fotoValidaBanco(row.foto);
       empFotoNova=null;empRemoverFoto=false;empRascunhoCadastro=null;
       if(empRef){
@@ -9465,7 +9285,8 @@ $("pvEmpresario").addEventListener("submit",function(ev){
         empRef.fone=empAtual.fone;empRef.insta=empAtual.insta;
         empRef.end=empAtual.end;empRef.bairro=empAtual.bairro;
         empRef.hora=empAtual.hora;empRef.desc=empAtual.desc;
-        if(empAtual.foto)empRef.foto=empAtual.foto;
+        empRef.foto=empAtual.foto;
+        if(empAtual.guiaFixa){empRef.guiaFixa=empAtual.guiaFixa;empRef.comunidade=false;}
         if(typeof render==="function")render();
       }
       empSucesso="Alterações salvas no banco, na ficha da sua empresa.";
@@ -9731,7 +9552,7 @@ function renderMarketplace(){
     var temReal=produtosPrev.some(function(p){return !p.demo;});
     corpo.innerHTML='<p class="pv-aviso"><b>Prévia em modelo, sem publicar.</b> '
       +(temReal?'Produtos sem selo são de <b>lojas reais</b>, cadastrados pelo dono aprovado; os com selo “Exemplo” são <b>demonstração fictícia</b>. '
-               :'A prateleira abaixo é <b>demonstração fictícia</b> pra Sheik e Cello avaliarem. ')
+               :'A prateleira abaixo é <b>demonstração fictícia</b> pra equipe do Imperatriz Conecta avaliar. ')
       +'O pedido fecha no <b>WhatsApp da loja</b> — entrega ou retirada e pagamento combinados direto com ela. Nada é cobrado aqui dentro.</p>'
       +regrasMarketplace()
       +'<label class="pv-campo"><span>Buscar produto ou loja</span><input id="mktBusca" type="search" placeholder="Ex.: pizza, bolo, camiseta…" value="'+esc(mktBusca)+'"></label>'
