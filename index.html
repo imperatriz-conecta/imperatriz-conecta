@@ -10059,5 +10059,28 @@ $("pvMarketplace").addEventListener("click",cliqueMarketplace);
 window.ConectaIA={buscar:buscarEmpresas,abrir:abrirPrevia,responder:responderChat};
 })();
 </script>
+
+<script>
+(function(){
+  var SB='https://rgpndbkzbwmqsfjnwbse.supabase.co/rest/v1/eventos_portal';
+  var KEY='sb_publishable_RULVEkEgDtXC3xM5DoHctQ_9nHXWrUi';
+  function registrar(tipo,empresa){
+    try{fetch(SB,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({tipo:tipo,empresa:empresa||null}),keepalive:true}).catch(function(){});}catch(e){}
+  }
+  try{
+    if(!sessionStorage.getItem('ic-visita')){sessionStorage.setItem('ic-visita','1');registrar('visita',null);}
+  }catch(e){registrar('visita',null);}
+  document.addEventListener('click',function(ev){
+    var a=ev.target.closest?ev.target.closest('a'):null;
+    if(!a||!a.href)return;
+    var card=a.closest('article,.hcard,.mini-card,li,section');
+    var nome='';
+    if(card){var h=card.querySelector('h3,h2');if(h)nome=h.textContent.trim().slice(0,120);}
+    if(/wa\.me|api\.whatsapp/.test(a.href))registrar('clique_whatsapp',nome);
+    else if(/instagram\.com/.test(a.href))registrar('clique_instagram',nome);
+    else if(nome)registrar('clique_empresa',nome);
+  },true);
+})();
+</script>
 </body>
 </html>
