@@ -6751,7 +6751,33 @@ window.__corridaSuave=criarCorridaSuave;
     detalhe:"Proibido para menores de 18 anos",
     bilheteria:"https://www.lovetickets.com.br/event/juicce-na-099/fWjb26"
   }];
-    function ehVideoAgenda(midia){
+    function separarExtrasAgenda(foto){
+    var t=String(foto||"");
+    var i=t.indexOf(MARCA_EXTRAS_AGENDA);
+    if(i===-1)return {foto:t,extras:{}};
+    var extras={};
+    try{
+      var lido=JSON.parse(t.slice(i+MARCA_EXTRAS_AGENDA.length));
+      if(lido&&typeof lido==="object")extras=lido;
+    }catch(e){}
+    return {foto:t.slice(0,i),extras:extras};
+  }
+  /* foto ou vídeo do card: imagem diminuída, vídeo curto, ou o
+     arquivo do próprio portal (evento fixo) */
+  function limparMidiaAgenda(s){
+    var t=String(s||"").trim();
+    if(!t)return "";
+    if(/^assets\/[a-z0-9._-]+\.(mp4|webm|jpg|jpeg|png|webp)$/i.test(t))return t;
+    if(t.length<=600000&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(t))return t;
+    if(t.length<=3600000&&/^data:video\/(mp4|webm|quicktime);base64,[A-Za-z0-9+/=]+$/.test(t))return t;
+    /* no link publicado o vídeo do evento fixo entra embutido na página
+       como data:application/octet-stream: sem trocar o tipo pra
+       data:video/mp4 o navegador não toca (era o vídeo que não aparecia) */
+    if(t.length<=3600000&&/^data:application\/octet-stream;base64,[A-Za-z0-9+/=]+$/.test(t))
+      return "data:video/mp4"+t.slice("data:application/octet-stream".length);
+    return "";
+  }
+  function ehVideoAgenda(midia){
     return /^data:video\//.test(midia)||/\.(mp4|webm)$/i.test(midia);
   }
   function showValido(s,fixo){
