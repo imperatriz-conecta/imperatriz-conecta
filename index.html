@@ -6742,7 +6742,7 @@ window.__corridaSuave=criarCorridaSuave;
   /* Eventos reais já confirmados na cidade, com o vídeo de cada um
      e o botão dourado da bilheteria: entram na agenda e saem
      sozinhos depois do dia, igual aos anunciados. */
-  var EVENTOS_FIXOS=[{
+    var EVENTOS_FIXOS=[{
     artista:"JUICCE na 099 Lounge",tipo:"festa",
     artistas:"Matevs, Juicce, Padox",
     local:"099 Lounge",bairro:"",data:"2027-01-16",hora:"23:30",hora_fim:"",
@@ -6751,6 +6751,42 @@ window.__corridaSuave=criarCorridaSuave;
     detalhe:"Proibido para menores de 18 anos",
     bilheteria:"https://www.lovetickets.com.br/event/juicce-na-099/fWjb26"
   }];
+    function ehVideoAgenda(midia){
+    return /^data:video\//.test(midia)||/\.(mp4|webm)$/i.test(midia);
+  }
+  function showValido(s,fixo){
+    if(!s)return null;
+    var separado=separarExtrasAgenda(s.foto), ex=separado.extras;
+    var artista=textoSeguro(s.artista,80), local=textoSeguro(s.local,90);
+    var bairro=textoSeguro(s.bairro,60), hora=textoSeguro(s.hora,10);
+    var data=String(s.data||"").slice(0,10);
+    var tipoBruto=s.tipo||ex.tipo;
+    var tipo=TIPO_AGENDA[tipoBruto]?tipoBruto:"show";
+    var artistas=textoSeguro(s.artistas||ex.artistas,240);
+    if(temLinkOuCodigo(artistas))artistas="";
+    var endereco=textoSeguro(s.endereco||ex.endereco,120);
+    if(temLinkOuCodigo(endereco))endereco="";
+    var horaFim=textoSeguro(s.hora_fim||ex.hora_fim,10);
+    if(!/^\d{1,2}:\d{2}$/.test(horaFim))horaFim="";
+    if(!artista||!local||temLinkOuCodigo(artista)||temLinkOuCodigo(local)||
+       temLinkOuCodigo(bairro))return null;
+    /* passou o dia, fora da agenda — vale pro anunciado e pro fixo */
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(data)||data<hojeFortaleza())return null;
+    return {artista:artista,tipo:tipo,artistas:artistas,
+      local:local,endereco:endereco,bairro:bairro,data:data,hora:hora,hora_fim:horaFim,
+      whatsapp:foneBanco(s.whatsapp),
+      instagram:limparInstagramAgenda(s.instagram||ex.instagram),
+      bilheteria:limparBilheteria(s.bilheteria||ex.bilheteria)||"",
+      foto:limparMidiaAgenda(separado.foto),
+      poster:(function(){
+        var pl=limparMidiaAgenda(fixo?s.poster:ex.poster);
+        return (/^data:image\//.test(pl)||/\.(jpg|jpeg|png|webp)$/i.test(pl))?pl:"";
+      })(),
+      detalhe:fixo?textoSeguro(s.detalhe,160):"",
+      link:fixo&&/^https:\/\//.test(String(s.link||""))?String(s.link):"",
+      linkTxt:fixo?textoSeguro(s.linkTxt,40):"",
+      criado_em:s.criado_em||new Date().toISOString()};
+  }
   function listaAgenda(){
     var vistos={}, lista=[];
     EVENTOS_FIXOS.concat(shows).forEach(function(bruto,i){
