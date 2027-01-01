@@ -6751,7 +6751,8 @@ window.__corridaSuave=criarCorridaSuave;
     detalhe:"Proibido para menores de 18 anos",
     bilheteria:"https://www.lovetickets.com.br/event/juicce-na-099/fWjb26"
   }];
-    function separarExtrasAgenda(foto){
+    var MARCA_EXTRAS_AGENDA="\nIC-AGENDA-1\n";
+  function separarExtrasAgenda(foto){
     var t=String(foto||"");
     var i=t.indexOf(MARCA_EXTRAS_AGENDA);
     if(i===-1)return {foto:t,extras:{}};
