@@ -6912,6 +6912,7 @@ window.__corridaSuave=criarCorridaSuave;
     if(d.charAt(0)==="0"||+d.slice(0,2)<11)return null;
     return "55"+d;
   }
+  var DIAS_SEMANA=["domingo","segunda","terça","quarta","quinta","sexta","sábado"];var MESES_CURTOS=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];var ENCURTADORES_AGENDA=["bit.ly","tinyurl.com","t.co","goo.gl","ow.ly","is.gd","cutt.ly","rebrand.ly","s.id","encurtador.dev","shorte.st","rb.gy","v.gd"];
   function listaAgenda(){
     var vistos={}, lista=[];
     EVENTOS_FIXOS.concat(shows).forEach(function(bruto,i){
